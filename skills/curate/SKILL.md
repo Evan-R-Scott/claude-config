@@ -35,6 +35,7 @@ Promote an entry only if ALL hold:
 - It names no project, repo, host, ticket, user or path (a general tool or platform name such as git or macOS is fine).
 - It is not already covered by an existing rule: if it is, merge it into that rule once or drop it, never add a second copy.
 - It would apply in a different repo or language.
+- It is stated as the class of situation, not the tool or system where it happened: swap that tool for another and the rule must still read true. Rewrite an entry that fails this into its general form (what kind of thing, why it matters) or discard it.
 - It is not recoverable from reading code or git history.
 
 Entries that fail are listed with the failing criterion and discarded. No repetition requirement: the user's review of the diff is the quality filter.
