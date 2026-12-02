@@ -2,7 +2,7 @@
 
 Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate; no dates or changelog.
 
-- Plan before starting any work, and get the plan approved before implementing. Why: cheap to change a plan, costly to undo built work.
+- Plan before starting any work (for a non-trivial change use the plan skill), have an agent review and revise the plan, and only then present it and get it approved before implementing. Why: a plan that was explored and challenged catches weak points and simpler designs, and a plan is cheap to change while built work is costly to undo.
 - Delegate wide codebase exploration and log analysis to subagents. Why: keeps the main session context clean.
 - For technical decisions, weigh development cost little. Meet correctness and completeness first, then cut whatever is not needed to meet them (extra code, options, text, tests that guard nothing), and prefer quality, robustness, scalability and maintainability. Why: the cost of doing it right is small next to owning a poor design, and unneeded parts add review cost, bugs and upkeep while a dropped needed part breaks correctness.
 - Before merging a docs change, review it against the docs standards. After merging, delete the branch. Why: stale branches and unreviewed docs accumulate.
