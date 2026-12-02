@@ -3,7 +3,7 @@ name: curate
 description: "Merge captured lessons from the inbox into the global docs, keeping them small, generalizable and free of contradictions. ONLY when asked to curate lessons. Always shows a diff and waits for confirmation before writing. Usage: /curate"
 disable-model-invocation: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   category: maintenance
 ---
 
@@ -28,7 +28,7 @@ Merge candidate lessons from `docs/_inbox.md` into the topic docs. The user conf
 - Checkpoint commit of the user's own uncommitted edits to CLAUDE.md and `docs/` (skip when `git -C ROOT status --porcelain -- CLAUDE.md docs` prints nothing, which also covers new untracked files; never abort on "nothing to commit"): `git -C ROOT add CLAUDE.md docs` then `git -C ROOT commit -m "Checkpoint before curate" -- CLAUDE.md docs` (the pathspec keeps any other staged work in the clone out of the commit). This keeps the curate commit to curate's own changes, so undo by revert is clean.
 - Then, if a remote exists and `git -C ROOT status --porcelain` prints nothing: `git -C ROOT pull --rebase`. On a conflict stop, show it and leave the inbox as it is (`.processing` is picked up next run). The checkpoint and the pull are the only commits before the user confirms (skip the pull and say so when the tree has other changes; if the checkpoint commit fails, for example no git identity, stop and show the error).
 
-## 3. Promotion gate (the only definition of the gate)
+## 3. Promotion gate (the base gate; /improve-skill adds criteria for skills)
 
 Promote an entry only if ALL hold:
 - It states a rule and its reason.

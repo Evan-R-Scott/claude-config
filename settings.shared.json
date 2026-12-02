@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(~/.claude/bin/capture-lesson.sh *)"
+      "Bash(~/.claude/bin/capture-lesson.sh *)",
+      "Bash(~/.claude/bin/capture-skill-outcome.sh *)"
     ]
   },
   "hooks": {

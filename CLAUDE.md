@@ -31,3 +31,4 @@ Read the file BEFORE the action, not after.
 
 - When the user corrects your approach or states a durable preference, or a non-obvious approach worked after a failure, record one general lesson: `~/.claude/bin/capture-lesson.sh -- '<rule> | why: <reason>'`. Use single quotes (write a literal single quote as '\''). One line, no project, repo, host, ticket or path names, at most 2 per session. If unsure, capture when general, skip when it names a project.
 - Run /curate to merge captured lessons into docs/. The promotion gate lives in the curate skill.
+- When the user says a skill missed something, flagged something wrongly, gave a wrong step or lacked an instruction, record one general outcome: `~/.claude/bin/capture-skill-outcome.sh -- '<skill> | <kind> | <general cause>'` (kind: missed, false-alarm, wrong-step, gap, other). No project, repo, host, ticket or path names, at most 2 per session. Run /improve-skill to review and apply them to the skills.
