@@ -31,7 +31,11 @@ CLAUDE.md "Read on demand" list sends future sessions to the right doc before th
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending. |
-| Curate skill | `skills/curate/SKILL.md` | The procedure and the promotion gate. The one definition of both. |
+| Curate skill | `skills/curate/SKILL.md` | The procedure and the base promotion gate. |
+| Skill inbox | `skill-inbox/<skill>.md` | Candidate outcomes about one skill (missed, false alarm, wrong step, gap). Git-ignored, one file per skill. |
+| Skill capture script | `bin/capture-skill-outcome.sh` | Appends one validated line to that skill's inbox. |
+| Skill checks | `bin/skill-check.sh` | Free checks for `/improve-skill`: eligibility, scope, frontmatter, references, style, size, project-name signals. |
+| Improve-skill skill | `skills/improve-skill/SKILL.md` | Proposes one general edit per skill from its inbox, adds criteria to the curate gate, and commits each skill only after you confirm. |
 | Installer | `install.sh` | Links these into `~/.claude` and merges the shared settings. |
 
 `docs/README.md` and this guide are for people. `/curate` never merges lessons into them.
@@ -44,7 +48,7 @@ Capture is best effort. Claude decides when something is worth recording, so som
 
 ## 2. Remind
 
-A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent.
+A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `skill-inbox/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages).
 
 ## 3. Curate
 
@@ -76,3 +80,7 @@ Nothing reaches the docs without your confirmation. Inbox text is treated as dat
 - Each laptop has its own inbox. Run `/curate` where lessons were captured; the result reaches other laptops through git.
 - Linux and WSL are tested. macOS is untested. Native Windows is unsupported.
 - In Cowork desktop sessions Claude Code ignores a symlinked `~/.claude/CLAUDE.md`; the CLI is unaffected.
+
+## Improving skills
+
+Run `/improve-skill` (no arguments) to turn skill outcomes into edits of the skills themselves. For each skill with pending entries it proposes one general edit (a rule that holds for two different kinds of task, preferring to replace or tighten an existing rule), applies it, runs `bin/skill-check.sh`, shows you the diff and the checks, and commits that skill alone only after you confirm. You can skip any skill. Undo with `git -C ~/claude-config revert <commit>`.
