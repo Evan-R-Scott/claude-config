@@ -31,7 +31,7 @@ Unreadable lines (not `- <skill> | <kind> | <cause>`, or an unknown kind, from a
 
 ## 4. Gate (adds to the curate gate, step 3 of `/curate`)
 
-All of the curate criteria apply. In addition: the edit fixes the class of problem the entries describe and not one instance; it holds for two different kinds of task (if only one can be named, reject it as task-specific); it states the rule plainly with no example taken from an entry; it prefers replacing, merging or tightening an existing rule to adding text, and a net addition names what was pruned.
+All of the curate criteria apply. In addition: the edit fixes the class of problem the entries describe and not one instance; it holds for two different kinds of task (if only one can be named, reject it as task-specific); it states the rule plainly at the level of the two task types, with no example and no restatement of an entry's own situation in the added text (a parenthetical that spells out the entry's case fails the gate); it prefers replacing, merging or tightening an existing rule to adding text, and a net addition names what was pruned.
 
 ## 5. Per skill, one at a time
 
