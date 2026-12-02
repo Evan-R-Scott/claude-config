@@ -25,7 +25,7 @@ Read the file BEFORE the action, not after.
 - Fixing a bug: `~/.claude/docs/debugging.md`
 - Writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
 - Writing or editing a README, docs, a CLAUDE.md or a skill (skills in `~/.claude/skills` are general, never company or project specific; see the rule in that doc): `~/.claude/docs/communication.md`
-- Merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
+- Committing, opening or merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
 - Using a tool or CLI in an unfamiliar way, or after a tool surprises you: `~/.claude/docs/tooling.md`
 
 ## Learning loop
