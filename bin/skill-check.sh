@@ -12,7 +12,7 @@ ROOT=${SKILL_ROOT:-$(CDPATH= cd -- "$HERE/.." && pwd -P)} || exit 1
 
 # Editable defaults (documented, not hard caps).
 GROWTH_FLAG_LINES=0    # flag any file that grows by more than this many lines
-STANDARD_TOKENS='UTF-8|UTF-16|UTF-32|SHA-1|SHA-256|SHA-384|SHA-512|ISO-8601|MD-5|X-Y|AES-128|AES-256'
+STANDARD_TOKENS='UTF-8|UTF-16|UTF-32|SHA-1|SHA-256|SHA-384|SHA-512|ISO-8601|MD-5|AES-128|AES-256'
 
 EMDASH=$(printf '\342\200\224')
 

@@ -35,6 +35,8 @@ All of the curate criteria apply. In addition: the edit fixes the class of probl
 
 ## 5. Per skill, one at a time
 
+Tell the user not to edit the skill's folder while a diff waits: a restore (step 3) discards uncommitted changes under `skills/<s>`, and the checkpoint only protects edits made before the run.
+
 1. `mv ROOT/skill-inbox/<s>.md ROOT/skill-inbox/<s>.processing` now (a leftover `.processing` with entries is processed first, never `mv` over it, and when this skill's turn ends tell the user to run `/improve-skill` again for the newer entries in its `.md`; a leftover with no entry lines is deleted; a stop leaves later skills untouched in their `.md`).
 2. `sh ROOT/bin/skill-check.sh snapshot <scratch file>`, then apply the diff with `git -C ROOT apply --recount` (proposers often get hunk line counts wrong; `--recount` recomputes them). If it does not apply, change nothing, say so and go on.
 3. `sh ROOT/bin/skill-check.sh check <skill> <scratch file>`. A FAIL, or a "no" below, restores the skill: `git -C ROOT checkout -- skills/<s>` and delete any new untracked file under it; keep `.processing`.

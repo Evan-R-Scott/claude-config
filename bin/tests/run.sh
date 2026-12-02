@@ -203,7 +203,16 @@ $G revert --no-edit HEAD~1 >/dev/null 2>&1
 ! grep -q '^edit$' "$T/skills/fixture-skill/SKILL.md" && grep -q '^edit$' "$T/skills/other-skill/SKILL.md" && ok || bad "revert undoes one skill only"
 rm -rf "$T" "$T.snap"
 
+# ---- a diff that does not apply changes nothing (--recount fixes only wrong counts)
+mk; printf -- '--- a/skills/fixture-skill/SKILL.md\n+++ b/skills/fixture-skill/SKILL.md\n@@ -1,3 +1,3 @@\n-no such line\n+x\n' > "$T.diff"
+tn "a non-applying diff is refused" git -C "$T" apply --recount "$T.diff"
+[ -z "$(git -C "$T" status --porcelain)" ] && ok || bad "a non-applying diff changes nothing"
+rm -rf "$T" "$T.diff"
+
 # ---- install (temp HOME, temp copy of the repo)
+if [ -z "$(ls -A "$SRC/vendor/claude-code-owasp" 2>/dev/null)" ]; then
+  printf 'SKIP install tests: vendor submodule not checked out (git submodule update --init)\n'
+else
 H=$(mktemp -d); R=$(mktemp -d)
 cp -R "$SRC/." "$R/" 2>/dev/null; rm -rf "$R/.git" "$R/skill-inbox"
 mkdir -p "$R/skills/zz-fixture" && cp "$SRC/bin/tests/fixtures/fixture-skill/SKILL.md" "$R/skills/zz-fixture/SKILL.md"
@@ -216,6 +225,7 @@ echo keep > "$R/skill-inbox/keep.md"; HOME=$H sh "$R/install.sh" >/dev/null 2>&1
 HOME=$H sh "$R/install.sh" --list 2>/dev/null | grep -q '^improve-skill' && ok || bad "--list shows improve-skill"
 HOME=$H sh "$R/install.sh" improve-skill >/dev/null 2>&1 && bad "named install of improve-skill must be refused" || ok
 rm -rf "$H" "$R"
+fi
 
 printf '%s passed, %s failed\n' "$PASS" "$FAILN"
 [ "$FAILN" = 0 ]
