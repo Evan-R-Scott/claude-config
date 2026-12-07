@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(~/.claude/bin/capture-lesson.sh *)",
-      "Bash(~/.claude/bin/capture-skill-outcome.sh *)"
+      "Bash(~/.claude/bin/capture-skill-outcome.sh *)",
+      "Edit(~/claude-work/**)",
+      "Write(~/claude-work/**)",
+      "Bash(~/.claude/bin/work-clean.sh)"
     ]
   },
   "hooks": {
@@ -13,6 +16,16 @@
           {
             "type": "command",
             "command": "$HOME/.claude/bin/lesson-check.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/bin/work-check.sh\"",
             "timeout": 5
           }
         ]
