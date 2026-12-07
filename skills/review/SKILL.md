@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Full senior-engineer review of technical work: local uncommitted changes (git or svn), a GitHub pull request, or any files, folders, docs or plans. Checks correctness, security, performance, docs accuracy, test coverage and production-readiness. Runs in a Sonnet subagent and returns the complete report. ONLY when asked to review; NOT for explaining code or planning. Usage: /review [path | pr-url | --files <path>...] [diff-selection flags]; --recheck <report-file> verifies earlier findings first; --trust lets the review run code from an unverified source."
+description: "Full senior-engineer review of technical work: local uncommitted changes (git or svn), a GitHub pull request, or any files, folders, docs or plans. Checks correctness, security, performance, docs accuracy, test coverage and production-readiness. Runs in a Sonnet subagent (Opus when the target is a plan, design or spec) and returns the complete report. ONLY when asked to review; NOT for explaining code or planning. Usage: /review [path | pr-url | --files <path>...] [diff-selection flags]; --recheck <report-file> verifies earlier findings first; --trust lets the review run code from an unverified source."
 argument-hint: "[path | pr-url] [--files <path>... [--base-dir <dir>]] [--only <path>...] [--staged | --unstaged | --base <ref> | --commit <id> | --range <a>..<b>] [--recheck <report-file>] [--trust]"
 metadata:
   version: "3.0.0"
@@ -11,7 +11,7 @@ compatibility:
 
 # Review
 
-One review for any technical work. You resolve the target, run the review in a Sonnet subagent so the heavy reading stays out of this conversation, show the full report, and, for a pull request, handle posting. This skill only knows how to review (`references/`: the engine, one lens per kind of file, the report format). How to get the content out of your local changes (git or svn), a pull request or plain paths lives in the `source-*` skills, so adding a source (for example Mercurial or a URL) is one new skill and one row in this table.
+One review for any technical work. You resolve the target, run the review in a Sonnet subagent (an Opus one when the target is a plan, design or spec, where a missed flaw costs the most) so the heavy reading stays out of this conversation, show the full report, and, for a pull request, handle posting. This skill only knows how to review (`references/`: the engine, one lens per kind of file, the report format). How to get the content out of your local changes (git or svn), a pull request or plain paths lives in the `source-*` skills, so adding a source (for example Mercurial or a URL) is one new skill and one row in this table.
 
 **When this skill is overkill:** for a small trusted change in your own working copy (about 50 lines or fewer), a plain careful review (read the diff, run the tests) found the same defects at about half the cost in our trials. Use `/review` when you want the proven findings (mutation checks, executed reproductions), the untouched-tree guarantee and the saved report, or when the target is a pull request, an outside contributor's work, or large.
 
@@ -29,7 +29,7 @@ If a bare `path` is not inside a git or svn working copy, say so and suggest `/r
 
 ## 2. Run the review in a subagent
 
-Use the Agent tool: `subagent_type: general-purpose`, `model: sonnet`, in the foreground. The agent cannot see this conversation, so give it everything in the prompt:
+Use the Agent tool: `subagent_type: general-purpose`, `model: sonnet` (`model: opus` when the target is a plan, design or spec, judged by what the file is, not by its name), in the foreground. The agent cannot see this conversation, so give it everything in the prompt:
 
 ```
 You are the review agent. Read these files in full and follow them exactly:
