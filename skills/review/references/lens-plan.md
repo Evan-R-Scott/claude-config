@@ -1,13 +1,16 @@
 # Lens: plans, designs, specs and proposals
 
-Judge whether following this would produce the intended result, safely.
+Judge whether following this would produce the intended result, safely. Take a hostile stance: assume the plan is wrong until the plan and the evidence show otherwise, and give no credit for what is merely asserted. Ask every question below, check the checkable answers against the code, the system or the docs, and report each question that is unanswered or answered wrongly as a finding. A plan that only sounds plausible has not passed.
 
-- **Goal and scope:** is the goal stated, measurable and actually what is needed? What is explicitly out of scope? Does the plan solve the stated problem, or a neighboring one?
-- **Assumptions:** list each one, and check the checkable ones against the code, the system or the docs. An unverified assumption that the plan depends on is a finding.
-- **Completeness:** are all steps, owners, inputs and outputs present? What happens at each failure? Migration, rollout, rollback, monitoring, and the docs and tests that must change.
-- **Ordering and dependencies:** does any step need something a later step creates? What can be done independently, and what must not be?
-- **Alternatives:** was a simpler option considered? Is there a cheaper way to get most of the value? Is anything over-built for the need?
-- **Risk:** what is the worst realistic outcome, how would it be noticed, and how is it undone? Security, data loss, outages, cost.
-- **Evidence:** claims about performance, cost, compatibility or user need should have a source or a measurement. Flag the ones that do not.
-- **Decisions and open questions:** are open questions listed with who decides? Is the recommendation clear?
-- **Generality:** apply `lens-general.md`: is each rule derived from a contract or principle rather than a few observed samples, is product-specific data kept out of logic, and do the planned tests vary the case or only repeat the examples?
+- **Premises:** list every fact the plan states or relies on (what exists, how a tool behaves, what a limit is). Verify each one. Which would break the design if false? An unverified premise that carries weight is a finding; a false one is a must-fix.
+- **Goal and scope:** is the goal stated, measurable and actually what is needed? Does the plan solve the stated problem or a neighboring one? What would the requester expect that the plan does not give, and what does it do that nobody asked for?
+- **Design:** why this design? Name two simpler or different designs and say why the plan beats them; if you cannot, it is probably over-built or under-explored. Where is the complexity, and does a stated or measured need justify it? What does it make hard to change later?
+- **Failure and edge cases:** for each step ask what happens if it fails halfway, runs twice, runs at the same time as itself or another session, gets empty, huge or hostile input, or runs after the world changed (stale state, renamed thing, missing permission). Is the safe outcome the one the plan picks? State outside the repo (data, config, other machines): how is it undone?
+- **Ordering and dependencies:** does any step need something a later step creates? What can run independently, and what must not?
+- **Security and data loss:** what can this delete, expose or allow that was not possible before? Least privilege, untrusted input, secrets, and the blast radius of the worst bug.
+- **Tests:** for each test, name the defect that would make it fail. If the feature were silently broken or off by one, would it still pass? Tests that repeat the plan's own examples say nothing about the class of input. Are there negative cases, boundaries, a baseline to diff against, and an end-to-end check of each user-visible behavior? Is each outcome concrete and observable by someone who did not write the plan? What is not tested, and does the plan admit it?
+- **Rollout and rollback:** staged or all at once, what gates each stage, how is it noticed when it goes wrong, and how is it undone, including state a revert does not cover?
+- **What it does not say:** missing steps, owners, inputs and outputs, docs and tests that must change, decisions left implicit, open questions with no one named to decide.
+- **Evidence and generality:** claims about performance, cost, compatibility or user need need a source or a measurement. Apply `lens-general.md`: is each rule derived from a contract or principle rather than a few samples, is product-specific data kept out of logic, and do the tests vary the case?
+
+End with a verdict (approve, revise or reject). Separate must-fix items (the plan would fail or do harm) from nits, give the exact change for each, and list the questions the author must answer. Every finding names the step and the way it fails; do not pad.
