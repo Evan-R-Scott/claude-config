@@ -36,6 +36,7 @@ CLAUDE.md "Read on demand" list sends future sessions to the right doc before th
 | Skill capture script | `bin/capture-skill-outcome.sh` | Appends one validated line to that skill's inbox. |
 | Skill checks | `bin/skill-check.sh` | Free checks for `/improve-skill`: eligibility, scope, frontmatter, references, style, size, project-name signals. |
 | Improve-skill skill | `skills/improve-skill/SKILL.md` | Proposes one general edit per skill from its inbox, adds criteria to the curate gate, and commits each skill only after you confirm. |
+| Work files | `docs/work-files.md`, `bin/work-check.sh`, `bin/work-clean.sh` | Where agent plans, reviews and handoffs live (`~/claude-work`, not in git), the hook that lists active tasks, and the cleanup script. |
 | Installer | `install.sh` | Links these into `~/.claude` and merges the shared settings. |
 
 `docs/README.md` and this guide are for people. `/curate` never merges lessons into them.
@@ -73,6 +74,10 @@ Nothing reaches the docs without your confirmation. Inbox text is treated as dat
 - A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md docs`. The inbox is git-ignored, so captured lessons survive either.
 - `install.sh` backs up anything it replaces under `~/.claude/backups/` and prints the path.
 - Credentials, history and employer-specific skills never enter the repo.
+
+## Working files
+
+Separate from the learning loop: plans, reviews, findings and handoffs for the current task live in `~/claude-work/<project>/<task>/`, outside every repo. Agents pass each other file paths instead of pasted text. A session-start hook lists the project's active tasks, and `bin/work-clean.sh` deletes finished or idle ones after you read its dry run. Nothing there is promoted to the rules automatically. See [work-files.md](../work-files.md).
 
 ## Limits
 
