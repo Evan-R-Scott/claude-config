@@ -10,5 +10,5 @@ case $n in ''|*[!0-9]*) n=0 ;; esac
 if [ -z "$active" ] && [ "$n" -eq 0 ]; then exit 0; fi
 printf 'Work files: %s/claude-work\n' "$HOME"
 [ -n "$active" ] && printf 'Active tasks for this project, newest first:\n%s\n' "$active"
-[ "$n" -gt 0 ] && printf '%s tasks eligible for cleanup (done, abandoned or idle 14+ days): run ~/.claude/bin/work-clean.sh\n' "$n"
+[ "$n" -gt 0 ] && printf '%s task(s) eligible for cleanup (done, abandoned or idle 14+ days): run ~/.claude/bin/work-clean.sh\n' "$n"
 exit 0
