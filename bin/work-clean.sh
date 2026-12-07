@@ -1,6 +1,6 @@
 #!/bin/sh
 # Clean up finished or idle task folders under ~/claude-work, and list active ones.
-#   work-clean.sh           dry run: list what --apply would delete
+#   work-clean.sh           dry run: list what --apply would delete, and the task-like folders it skips
 #   work-clean.sh --count   print how many tasks are eligible
 #   work-clean.sh --apply   delete the eligible tasks
 #   work-clean.sh --active  list up to 5 newest active tasks of the current project
@@ -82,6 +82,23 @@ eligible() {
   return 1
 }
 
+# skipped: task-like folders (they hold a state.md) that are left alone, each with the reason.
+skipped() {
+  for _pd in "$rootreal"/*/; do
+    _pd=${_pd%/}; _p=${_pd##*/}
+    valid "$_p" || continue
+    realdir "$_pd" "$rootreal/$_p" || continue
+    for _td in "$_pd"/*/; do
+      _td=${_td%/}; _t=${_td##*/}
+      [ -e "$_td/state.md" ] || continue
+      if [ -L "$_td" ]; then echo "skipped (symlink): $_td"; continue; fi
+      if ! valid "$_t"; then echo "skipped (name must use only a-z 0-9 -): $_td"; continue; fi
+      if [ -L "$_td/state.md" ] || [ ! -f "$_td/state.md" ]; then echo "skipped (state.md is not a regular file): $_td"; continue; fi
+      [ -n "$(status_of "$_td/state.md")" ] || echo "skipped (no valid status line): $_td"
+    done
+  done
+}
+
 # project: the current project name (main checkout, so worktrees share it), else the folder name.
 project() {
   _c=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || _c=
@@ -131,6 +148,6 @@ EOT
 
 case $mode in
   count) echo "$n" ;;
-  list) echo "$n task(s) eligible. Run with --apply to delete them." ;;
+  list) skipped; echo "$n task(s) eligible. Run with --apply to delete them." ;;
   apply) echo "deleted $n task(s)." ;;
 esac
