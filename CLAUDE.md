@@ -28,6 +28,10 @@ Read the file BEFORE the action, not after.
 - Committing, opening or merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
 - Using a tool or CLI in an unfamiliar way, or after a tool surprises you: `~/.claude/docs/tooling.md`
 
+## Work files
+
+Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text. Layout and rules: `~/.claude/docs/work-files.md`.
+
 ## Learning loop
 
 - When the user corrects your approach or states a durable preference, or a non-obvious approach worked after a failure, record one general lesson: `~/.claude/bin/capture-lesson.sh -- '<rule> | why: <reason>'`. Use single quotes (write a literal single quote as '\''). One line, no project, repo, host, ticket or path names, at most 2 per session. State the lesson as a general class of situation, not the tool or system where it happened (swap in another tool and it should still be true); a tool-specific fact belongs in that project's own docs, not here. If unsure, capture when general, skip when it names a project.
