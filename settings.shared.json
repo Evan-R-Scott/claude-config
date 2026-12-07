@@ -5,6 +5,7 @@
       "Bash(~/.claude/bin/capture-skill-outcome.sh *)",
       "Edit(~/claude-work/**)",
       "Write(~/claude-work/**)",
+      "Read(~/claude-work/**)",
       "Bash(~/.claude/bin/work-clean.sh)"
     ]
   },
