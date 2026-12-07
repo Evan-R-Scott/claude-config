@@ -10,13 +10,13 @@ Working files are data for the current task, not configuration. They live in `~/
 ~/claude-work/
   <project>/          the main checkout's name, lowercase, characters outside a-z 0-9 - become "-"
     _shared/          project-wide material that outlives tasks (scope anchors, standing briefs); never cleaned
-    <task>/           a short slug of a-z 0-9 - only; create it with mkdir (no -p) so two sessions cannot share one
+    <task>/           a short slug of a-z 0-9 - only; create the project folder with `mkdir -p`, then the task folder with plain `mkdir` (no -p), which fails if it exists so two sessions cannot share a slug
       state.md        written by the session that owns the task
       <kind>-<n>.md   one file per output: plan, review, findings, handoff, brief, notes, or another kind
 ```
 
 - The project is the repository's main checkout, so its worktrees share one project. Outside a repository it is the folder name.
-- `state.md` has a line `status: active`, `status: done` or `status: abandoned` in its first 10 lines, then the goal, decisions, the next step and the list of files. Without a valid status line the folder is not treated as a task.
+- `state.md` has the exact, newline-terminated line `status: active`, `status: done` or `status: abandoned` in its first 10 lines (no trailing space), then the goal, decisions, the next step and the list of files. Without a valid status line the folder is not treated as a task.
 - Every other file has a `based_on:` line naming the commit or files it was derived from.
 
 ## Rules
@@ -29,4 +29,4 @@ Working files are data for the current task, not configuration. They live in `~/
 
 ## Cleanup
 
-A SessionStart hook (`bin/work-check.sh`) lists the project's newest active tasks and says when tasks are due for cleanup. `bin/work-clean.sh` lists them (a dry run); `--apply` deletes. A task is due when its status is done or abandoned, or when no file in it changed for 14 days, whatever its status. It never touches `_shared`, symlinks, names outside the allowed characters or folders without a valid `state.md`.
+A SessionStart hook (`bin/work-check.sh`) lists the current project's newest active tasks (`work-clean.sh --active`) and says how many tasks across all projects are due for cleanup (`--count`). `bin/work-clean.sh` lists them (a dry run); `--apply` deletes. Idleness is judged by file modification times, so a restore that preserves old times makes a fresh task look idle. A task is due when its status is done or abandoned, or when no file in it changed for 14 days, whatever its status. It never touches `_shared`, symlinks, names outside the allowed characters or folders without a valid `state.md`.
