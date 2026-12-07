@@ -82,6 +82,10 @@ eligible() {
   return 1
 }
 
+# safe STRING: prints it with every non-printable character replaced by ?, so a folder name
+# cannot forge extra lines in output a model reads.
+safe() { printf '%s' "$1" | LC_ALL=C tr -c '[:print:]' '?'; }
+
 # skipped: task-like folders (they hold a state.md) that are left alone, each with the reason.
 skipped() {
   for _pd in "$rootreal"/*/; do
@@ -90,11 +94,12 @@ skipped() {
     realdir "$_pd" "$rootreal/$_p" || continue
     for _td in "$_pd"/*/; do
       _td=${_td%/}; _t=${_td##*/}
+      [ "$_t" = _shared ] && continue
       [ -e "$_td/state.md" ] || continue
-      if [ -L "$_td" ]; then echo "skipped (symlink): $_td"; continue; fi
-      if ! valid "$_t"; then echo "skipped (name must use only a-z 0-9 -): $_td"; continue; fi
-      if [ -L "$_td/state.md" ] || [ ! -f "$_td/state.md" ]; then echo "skipped (state.md is not a regular file): $_td"; continue; fi
-      [ -n "$(status_of "$_td/state.md")" ] || echo "skipped (no valid status line): $_td"
+      if [ -L "$_td" ]; then printf '%s: %s\n' "skipped (symlink)" "$(safe "$_td")"; continue; fi
+      if ! valid "$_t"; then printf '%s: %s\n' "skipped (name must use only a-z 0-9 -)" "$(safe "$_td")"; continue; fi
+      if [ -L "$_td/state.md" ] || [ ! -f "$_td/state.md" ]; then printf '%s: %s\n' "skipped (state.md is not a regular file)" "$(safe "$_td")"; continue; fi
+      [ -n "$(status_of "$_td/state.md")" ] || printf '%s: %s\n' "skipped (no valid status line)" "$(safe "$_td")"
     done
   done
 }
@@ -131,6 +136,7 @@ if [ "$mode" = active ]; then
 fi
 
 n=0
+failed=0
 while IFS= read -r td; do
   [ -n "$td" ] || continue
   why=$(eligible "$td") || continue
@@ -139,7 +145,10 @@ while IFS= read -r td; do
     list) printf 'would delete (%s): %s\n' "$why" "$td" ;;
     apply)
       case $td in
-        "$rootreal"/?*/?*) rm -rf -- "$td" && printf 'deleted (%s): %s\n' "$why" "$td" ;;
+        "$rootreal"/?*/?*)
+          [ -e "$td" ] || { n=$((n - 1)); continue; }
+          if rm -rf -- "$td" 2>/dev/null && [ ! -e "$td" ]; then printf 'deleted (%s): %s\n' "$why" "$td"
+          else failed=$((failed + 1)); printf 'FAILED to delete (%s): %s\n' "$why" "$td"; fi ;;
       esac ;;
   esac
 done <<EOT
@@ -149,5 +158,7 @@ EOT
 case $mode in
   count) echo "$n" ;;
   list) skipped; echo "$n task(s) eligible. Run with --apply to delete them." ;;
-  apply) echo "deleted $n task(s)." ;;
+  apply)
+    echo "deleted $((n - failed)) task(s)."
+    [ "$failed" -eq 0 ] || { echo "$failed task(s) could not be deleted." >&2; exit 1; } ;;
 esac
