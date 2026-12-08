@@ -42,7 +42,7 @@ If the purpose is unclear, ask the user one question before round 1.
 ## 3. Stop when
 
 - the verdict is approved, **or** every remaining finding is a nit (LOW, style, wording); or
-- `--max-rounds` is reached (default 4); or
+- `--max-rounds` is reached (default 4), unless the last round still fixed in-scope findings with no repeats or drift: then say so and run one more loop of the same length on the same anchor, and stop at that cap; or
 - a round finds nothing new in scope, or the same finding comes back after a fix: stop and tell the user, do not loop
   again (a repeat means the finding is wrong, the fix is wrong, or it needs a decision).
 
