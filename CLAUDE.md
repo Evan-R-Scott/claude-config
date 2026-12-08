@@ -11,7 +11,7 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 ## Output
 
-Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps.
+Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked.
 
 ## Standing Permissions
 
