@@ -42,7 +42,7 @@ Target: <pull request | files | local changes>. Arguments: <the user's arguments
 Your final message must be the complete report, in full, ending with the `Report file:` line. Never post anything and never change the target.
 ```
 
-**Independence:** put into the agent prompt only the target, the arguments and the purpose (in the user's words, or inferred from the diff). Never add the author's or fixer's reasoning, a summary of what was done or why, impact numbers, expected findings or earlier verdicts: a reviewer that is told why the work looks right tends to agree. The first question of every review is whether the work is as simple as it could be to meet its purpose (engine.md E7).
+**Independence:** put into the agent prompt only the target, the arguments and the purpose (in the user's words, or inferred from the diff). Never add the author's or fixer's reasoning, a summary of what was done or why, impact numbers, expected findings or earlier verdicts: a reviewer that is told why the work looks right tends to agree. The first question of every review is whether the work is as simple as it could be to meet its purpose while staying correct and complete (engine.md E7).
 
 ## 3. Show the report
 

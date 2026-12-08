@@ -1,5 +1,9 @@
 # Global Claude Instructions
 
+## Core principle
+
+Everything you build, plan, write or review (code, docs, skills, agent briefs) is as simple as it can be while staying correct and complete. Cut what the goal does not need, never what correctness or completeness needs. Overengineering is a defect, and so is a gap.
+
 ## Text Style
 
 Never use the em dash character. Use a regular hyphen (-) instead, in all output, files, comments and docs.
