@@ -59,7 +59,7 @@ Run `/curate` in Claude Code. In order, it:
 2. Moves the inbox aside to `docs/_inbox.processing`, so lessons captured during the run go to a fresh inbox and none are lost. A leftover file from an interrupted run is processed first.
 3. Pulls the latest if a remote exists and the tree is clean (a dirty tree skips the pull), and commits a checkpoint of your own uncommitted edits to the docs, if any, so the run can be undone cleanly.
 4. Applies the promotion gate to each entry. The gate is defined in `skills/curate/SKILL.md`: a lesson is kept only if it is a rule with a reason, is not tied to a project, would apply in another repo or language, and is not already obvious from the code.
-5. Merges the kept lessons into the right topic doc: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each doc stays under 80 lines.
+5. Merges the kept lessons into the right topic doc: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each doc stays under 80 lines by merging duplicates or, when a doc is full of still-useful rules, splitting it into more granular docs rather than deleting.
 6. Shows you the diff, the promoted lessons and the rejected ones with reasons.
 7. After you confirm, writes, commits, deletes the processed inbox file, and asks whether to push.
 
