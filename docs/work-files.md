@@ -16,13 +16,13 @@ Working files are data for the current task, not configuration. They live in `~/
 ```
 
 - The project is the repository's main checkout, so its worktrees share one project. Outside a repository it is the folder name.
-- `state.md` has the exact, newline-terminated line `status: active`, `status: done` or `status: abandoned` in its first 10 lines (no trailing space), then the goal, decisions, the next step and the list of files. Without a valid status line the folder is not treated as a task.
+- `state.md` has the exact, newline-terminated line `status: active`, `status: done` or `status: abandoned` in its first 10 lines (no trailing space), then the goal, decisions with their reasons, what is done and what is open, the exact next steps, blockers and the list of files: enough for a fresh session to continue from it alone. Without a valid status line the folder is not treated as a task.
 - Every other file has a `based_on:` line naming the commit or files it was derived from.
 
 ## Rules
 
 1. Hand over absolute file paths, never the task folder. A subagent returns the path it wrote plus at most 3 lines, not the content.
-2. Need-to-know: give an agent only the files meant for it. A reviewer gets the work under review and the scope anchor, not the author's notes or the plan's rationale. A re-review gets the new work and the same anchor, not earlier rounds. This is a convention, not a guarantee.
+2. Need-to-know: give an agent only the files meant for it, per the subagent-context rule in `workflow.md`. A re-review gets the new work and the same anchor, not earlier rounds. This is a convention, not a guarantee.
 3. Use a file only for long content or when more than one session reads it; short content goes inline.
 4. Write to `state.md` at milestones (a decision is made, a step finishes, before a handoff, before long or risky work), as short appended entries, not every turn. Whatever stays only in the conversation is lost at /compact or a new session.
 5. A file whose `based_on` no longer matches the current commit or sources is suspect: verify it before trusting it.
