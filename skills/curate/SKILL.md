@@ -37,6 +37,7 @@ Promote an entry only if ALL hold:
 - It would apply in a different repo or language.
 - It is stated as the class of situation, not the tool or system where it happened: swap that tool for another and the rule must still read true. Rewrite an entry that fails this into its general form (what kind of thing, why it matters) or discard it.
 - It is not recoverable from reading code or git history.
+- It adds something a capable model would not already do unprompted: drop a rule that only restates common best practice, unless the user had to correct its absence repeatedly.
 
 Entries that fail are listed with the failing criterion and discarded. No repetition requirement: the user's review of the diff is the quality filter.
 
