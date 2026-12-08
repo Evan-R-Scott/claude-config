@@ -48,7 +48,7 @@ Extract: what needs to be built/changed/fixed, why, which repos/services are in 
 
 ### Both modes: clarification threshold
 
-Most context is already in the session. Before asking anything, check whether Step 2 repo context, Step 3 codebase reading or Step 4 web research would answer it. Only prompt if a gap would fork the plan into meaningfully different designs and can't be resolved from the codebase. Batch all questions into one AskUserQuestion call. If something is unknowable, note it as an open question in the plan rather than blocking.
+Most context is already in the session. Before asking anything, check whether Step 2 repo context, Step 3 codebase reading or Step 4 web research would answer it. Only prompt if a gap would fork the plan into meaningfully different designs and can't be resolved from the codebase. Batch all questions into one AskUserQuestion call. If something is unknowable from the code, docs or stated principles, note it as an open question with your recommended answer in the plan rather than blocking.
 
 ---
 
@@ -80,6 +80,8 @@ In PR fix mode with no Implement verdicts, skip this step: there is nothing to d
 
 For each significant choice record the decision, the rationale (from Steps 2-4), the alternatives considered, and the tradeoffs that matter for it (correctness, simplicity, and scalability only where growth is a real concern). Check against the code: conventions followed, interfaces to interoperate with, tests that need updating, anything working that this change could break.
 
+**Simplicity pass (before writing):** for every step, option, file, test and document in the draft, ask whether the goal is still met without it; if so, cut it, or move it to a short "deferred, not needed now" list with the trigger that would make it needed. Keep what the edge cases and failure paths of the stated goal require, so the plan stays simple, correct and complete. Prefer reusing what exists to adding something new.
+
 ---
 
 ## Step 6: Write the plan
@@ -90,7 +92,7 @@ Always present: Summary, Implementation Steps, Testing and Validation, Documenta
 - **Implementation Steps:** atomic, reversible where possible, specific (exact files, functions, values), foundational pieces first. Each step: repo and files, purpose (why it sits at this point in the order), the exact change (snippets or pseudocode where non-obvious), and a revert note only when it is not a plain git revert.
 - **Testing and Validation:** a baseline to diff against (the current suite results; with no suite, capture the current behavior of the affected commands to a file and diff it after), a check per step (what to run, the concrete expected outcome), and one end-to-end check per user-visible behavior including a failure or edge case and a regression check against the baseline. With no code changes there is nothing to test: say so.
 - **Documentation Changes:** the files to create, update or delete and what changes in each. A CLAUDE.md or AGENTS.md trigger entry only when the repo uses trigger-style files.
-- **Optional, only when they add information:** Context and Current State; Design Decisions with alternatives; for a non-trivial change a component diagram, correctness design (invalid inputs, partial failures, concurrency) and scalability design; Prerequisites (dependencies, config, required state, approvals); a Rollback procedure (only when the change is not a clean git revert: data, config, infrastructure, external state, migrations); Sources (decision, link, what it contributed, or "none needed"); Open Questions (question, impact, options).
+- **Optional, only when they add information:** Context and Current State; Design Decisions with alternatives; for a non-trivial change a component diagram, correctness design (invalid inputs, partial failures, concurrency) and scalability design; Prerequisites (dependencies, config, required state, approvals); a Rollback procedure (only when the change is not a clean git revert: data, config, infrastructure, external state, migrations); Sources (decision, link, what it contributed, or "none needed"); Open Questions (question, impact, options, recommendation).
 - In PR fix mode do not repeat in Context or Design Decisions what the per-comment records already say.
 - If you cannot run or check something the plan depends on (no toolchain, no access, state outside the repo), say so in the plan, mark the affected steps "unverified", and make getting that access a prerequisite: do not block and do not pretend it was checked.
 
