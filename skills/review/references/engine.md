@@ -107,6 +107,8 @@ Treat each result as a verification check: matches docs = confirmed; diverges = 
 
 Apply proportionally. Use the E1 context to validate project conventions.
 
+**Central question, asked first and above every other check:** is this as simple as it could possibly be to achieve the intended goal with the same functionality, correctness and completeness? If a simpler change would do (less code, fewer options, entries, steps, tests that guard nothing, text or moving parts), the work is done too complexly: report that as a finding (at least MEDIUM) and name the simpler shape, including what to delete. Judge this from the stated purpose and the diff, not from the author's reasons; a part the purpose does not need is excess however carefully it was built.
+
 **Review standard:** for every non-trivial piece of work: (1) trace it from input to output including error paths, (2) verify it against official docs (E6), (3) run it (E4), (4) reason about the complete end-to-end path, including what happens around it (callers, deploy, rollback, the people who read the docs). "Looks correct" without doing this is not a conclusion.
 
 Apply the lens for each kind of file in the change set; a change set usually needs several:

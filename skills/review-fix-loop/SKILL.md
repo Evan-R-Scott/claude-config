@@ -15,7 +15,7 @@ Save it to a file in the scratchpad (`scope.md`) and put its text in every revie
 
 - **Purpose:** one or two sentences: what the change is for, in the user's words.
 - **Target:** the exact files, folders or diff under review (the same `/review` arguments every round).
-- **In scope:** defects in that target that affect its purpose, plus gaps the purpose itself requires (for example "does the set
+- **In scope:** excess complexity (anything the purpose does not need, or a simpler way to get the same result), defects in that target that affect its purpose, plus gaps the purpose itself requires (for example "does the set
   of runbooks cover what a maintainer needs").
 - **Out of scope:** everything else, stated as a rule: problems in files outside the target, pre-existing issues the change did
   not introduce or touch, style preferences, and improvements nobody asked for.
@@ -24,7 +24,7 @@ If the purpose is unclear, ask the user one question before round 1.
 
 ## 2. Each round
 
-1. **Review.** Round 1: `/review` with the target. Later rounds: `/review --recheck <last report file>` with the same
+1. **Review.** The reviewer gets the anchor and the target only, never the fixer's notes on why a finding was rejected or how it was fixed. Round 1: `/review` with the target. Later rounds: `/review --recheck <last report file>` with the same
    arguments, and add the anchor to the prompt with these rules for the reviewer:
    - Part A first: mark each earlier finding Resolved or Still open.
    - Part B (new findings) only when the problem is **in the target** and either **introduced by the last round's fixes** or
