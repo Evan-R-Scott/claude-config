@@ -16,7 +16,7 @@ Target: under 40 lines for a task, under 50 for a failure. Over that, split the 
 6. **If it fails** (only for failures you have seen): a table Symptom | Fix, using the exact error text.
 
 A failure page puts the quick checks first (check, what a bad result looks like, next step) and restores service before
-finding the cause: restart, roll back or fail over come before diagnosis.
+finding the cause: restart, roll back or fail over come before diagnosis. Its symptom table stays short and each row links the one page that fixes that cause: a failure page never grows into a troubleshooting guide.
 
 ## Style
 
