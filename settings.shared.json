@@ -4,7 +4,6 @@
       "Bash(~/.claude/bin/capture-lesson.sh *)",
       "Bash(~/.claude/bin/capture-skill-outcome.sh *)",
       "Edit(~/claude-work/**)",
-      "Write(~/claude-work/**)",
       "Read(~/claude-work/**)",
       "Bash(~/.claude/bin/work-clean.sh)"
     ]
@@ -17,6 +16,16 @@
           {
             "type": "command",
             "command": "$HOME/.claude/bin/lesson-check.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/bin/work-check.sh\"",
             "timeout": 5
           }
         ]
