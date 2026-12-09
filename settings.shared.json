@@ -1,11 +1,17 @@
 {
+  "bashOutputMaxChars": 10000,
+  "statusLine": {
+    "type": "command",
+    "command": "$HOME/.claude/bin/statusline.py"
+  },
   "permissions": {
     "allow": [
       "Bash(~/.claude/bin/capture-lesson.sh *)",
       "Bash(~/.claude/bin/capture-skill-outcome.sh *)",
       "Edit(~/claude-work/**)",
       "Read(~/claude-work/**)",
-      "Bash(~/.claude/bin/work-clean.sh)"
+      "Bash(~/.claude/bin/work-clean.sh)",
+      "Bash(~/.claude/bin/cost-report.py *)"
     ]
   },
   "hooks": {

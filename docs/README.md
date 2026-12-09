@@ -24,6 +24,23 @@ Read this to maintain the learning loop, set up a new laptop, or undo a curation
 
 Pending lessons: `cat ~/claude-config/docs/_inbox.md` (local to each laptop, not in git). Lessons are captured automatically when you correct Claude or state a preference. Curation is deliberately manual so nothing is written to your global rules without your review.
 
+## Session cost
+
+`./install.sh` sets up a status line, one setting and a cost check that keep session cost visible and low (needs `python3`; `bashOutputMaxChars` needs Claude Code 2.1.261 or newer):
+
+- **Status line** (`bin/statusline.py`, runs by itself): shows `$<estimated cost> | <N>% context` for the current session. Nothing to run. When the percentage is high or the cost climbs, finish the task and `/clear` before an unrelated one: every request re-reads the whole context.
+- **Setting** (in `settings.shared.json`, applied by the installer): Bash output past 10,000 characters is cut to a 2,000-character preview plus a file path (`bashOutputMaxChars`). Edit the value in `~/.claude/settings.json` to change it on one machine.
+- **Cost check** (`/cost-check [days]`, default 7): run it to see whether cost moved and what drives it. It runs the cost report for the last N days against the N before, checks a few indicators (context length, tool-result size, subagent share, model mix), names the costliest sessions and suggests a fix only for an indicator that is too high. Use it after you change a rule or setting, when usage or a bill looks high, and about monthly.
+- **Cost report** (`bin/cost-report.py`, the script behind it, also runnable by hand): prices every request in dollars by its own model and cache lifetime from your local transcripts (`~/.claude/projects`), main sessions and subagents separately. Edit the `PRICES` table at the top of the script when prices change or a new model appears; requests on an unlisted model are left out of the dollar figures, and the report says so.
+
+```
+~/.claude/bin/cost-report.py --days 7                            # last 7 days vs the 7 before
+~/.claude/bin/cost-report.py --until 2026-12-09                  # everything up to a date
+~/.claude/bin/cost-report.py --since 2026-12-10 --out after.txt  # from a date on, also saved
+```
+
+Dates are UTC and inclusive. The figures are list-price estimates, not a bill, and a busy week moves them on its own, so read the indicators and the costliest sessions first and the week-over-week change second. To test one change, compare cost per request (not totals) across two similar periods.
+
 ## New laptop
 
 1. Install `git` and `python3`, then clone this repo anywhere and run `./install.sh`.
