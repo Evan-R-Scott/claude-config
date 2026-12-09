@@ -17,7 +17,7 @@ Read when the destination is a Markdown file (`SKILL.md` section 2).
 | Tip panel | `> [!TIP]` |
 | Status lozenge | Bold text: `**New failure**` (no colour dependence). When rendering to Confluence pick the colour by meaning: failure or blocked is Red, success or done is Green, warning, pending or in progress is Yellow, anything else is Grey |
 | Tables, lists, headings, code | Standard Markdown; code fences with a language |
-| Page metadata line | A line under the summary (for example `Status: Draft, Owner: team, Last reviewed: date` for a design doc or `Type: Procedure, Owner: team, Last tested: date (run end to end), Review: quarterly` for a runbook, separated by commas because a pipe splits a table cell), or front matter when the repo uses it |
+| Page metadata line | A line under the summary (for example `Status: Draft, Owner: team, Last reviewed: date`, separated by commas because a pipe splits a table cell; a runbook page has none), or front matter when the repo uses it |
 | Diagram | A fenced `mermaid` block (renders on GitHub and most docs sites); fall back to a text diagram only if the destination cannot render it |
 | Procedure step with command and result | Numbered list item with an indented code fence and an `Expected:` line |
 

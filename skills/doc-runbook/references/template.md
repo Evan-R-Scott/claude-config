@@ -1,49 +1,27 @@
 # Runbook / how-to page: template
 
-Structure follows operations practice (one shared template with consistent metadata, ordered steps, verification, recovery, escalation, and a test and review record, as in the AWS Well-Architected runbook guidance and incident-response runbooks) and the Diataxis "how-to guide" type: action-focused, for a reader who already knows what they want to achieve. It does not teach concepts (link to the design page) and does not mix several tasks. One task or one alert per page.
+For a reader who wants to do one thing or fix one failure, often tired or in a hurry. Action only: no teaching and no
+explanation of how the system works (link a reference page). Keep a sentence only if the reader would act differently without it.
+Target: under 40 lines for a task, under 50 for a failure. Over that, split the page or move the explanation to a reference page.
 
-Choose the type first, because it changes the layout:
+## Layout (drop any part with nothing real to say)
 
-- **Procedure** (use a tool, perform a routine or planned task): steps run in a fixed order.
-- **Alert response** (an alert fired, something is failing): triage first, then mitigate, then fix; the reader is under pressure and may be paged at night.
+1. **Title** in the reader's words ("Update the plugin", "Engineers cannot reach the server").
+2. **Use this when ...** one line: the task, or the symptom that sends the reader here.
+3. **Before you start**: only what must be true (access, a tool, a value to have ready), each with how to check it if not obvious.
+4. **Steps**: numbered, one action each. The action in bold, the exact command or click in a code block, and "Expected:" with what the reader sees.
+   A warning line immediately before a destructive or irreversible step, with its undo. Real names in commands (host, job, folder);
+   capital placeholders only for values the reader supplies. Never a secret on a command line or in the page.
+5. **Done when**: one check with its expected output, not "it should work".
+6. **If it fails** (only for failures you have seen): a table Symptom | Fix, using the exact error text.
 
-**For an Alert response read `~/.claude/skills/doc-runbook/references/alert-response.md` first**: it changes sections 2, 4, 5, 6, 8 and 9. A Procedure follows the sections below as written.
-
-Order is fixed. Sections marked (optional) are dropped when empty. Short sections; numbered lists and tables over prose.
-
-## Sections
-
-1. **Summary** (info panel, first thing on the page). What the page lets the reader do and when to use it, in 1-2 sentences. Alert response: the alert name or symptom that sends the reader here, and the impact.
-
-2. **Page metadata** (one line): Type (Procedure or Alert response), Status (Draft until someone approves it), Owner (team or role), Last tested (a date and how: "run end to end" or "reviewed only"; write "not run end to end" with no date when nobody ran it), Review cadence, Applies to (system, environment, version), Time needed (Procedure only, and only if someone timed it).
-
-3. **Table of contents** (levels 2-3), for pages longer than a screen.
-
-4. **Purpose and context** (h2, short). Why this procedure exists, what it achieves, and where it fits in the wider operation (what runs before or after). Link to the design page for background; do not explain the system here. Say if it is **safe to repeat** (idempotent) and whether it is automated in part (link the script or pipeline).
-
-5. **Before you start** (h2). Prerequisites as a checklist: access and permissions, tools and versions, information to have ready, who to tell before starting (for changes with impact). Say how to check each one when it is not obvious. Leave out an item that does not apply instead of writing "N/A".
-
-6. **Procedure** or **Triage and mitigation** (h2). The core.
-   - *Procedure:* numbered steps, one action each. Per step: the action in bold, a code block with the exact command if any, and "Expected:" with what the reader sees on success. Group long procedures under h3 phases (Prepare, Run; verification is its own section 7, not a phase here). A maintainer-only final stage of the same task (publish, announce) may be a last h3 "For the maintainer"; a different task is a different page. A warning panel immediately before every destructive or irreversible step, with its undo. Branches are explicit ("If X, go to Troubleshooting: X"), never buried in prose. For a tool how-to, treat installation as a prerequisite (link the tool's README for install and concepts; tutorials and tool onboarding belong there, not here), and write one procedure per common task, the first of which is the shortest useful one.
-   - *Alert response:* first check impact and severity, then a short decision list of quick checks (check, command, what a bad result looks like, next step), then **mitigation first** (restore service: restart, fail over, roll back, scale) before root cause, with the exact commands and expected results. Who to notify and when (incident channel, stakeholders) is a step, not an afterthought.
-
-7. **Verify it worked** (h2). Observable checks that prove the task is done or service is restored: a command and its expected output, a dashboard value, a message. Not "it should work".
-
-8. **Troubleshooting** (h2). A table Symptom or error text | Likely cause | Fix. Use the exact error text readers will search for, but only text you have seen (copied from a log, the tool or its documentation): if you cannot reproduce it safely, describe the failure in words and tag it "(inferred)"; never invent an error string. Link a deeper page instead of explaining at length.
-
-9. **Roll back** (optional, h2). How to undo the whole procedure and verify the undo. When undoing is not possible, say so here and in the warning panel. An undo you did not verify is marked "(unverified)" or left out; never present an untested undo as safe.
-
-10. **Escalation** (h2). When to stop and escalate (a stated time or condition), whom (roles and channels, not private contact details), and what to include (logs, ticket, times, what was already tried).
-
-11. **Follow-up** (optional, h2). What to do after: ticket or post-incident review, cleanup, updating this page when a step was wrong or missing.
-
-12. **Open questions and assumptions** (optional, h2). What you could not confirm (owner, escalation contact, whether it is safe to repeat, a command you could not source): each as one line, so the next person knows what to check. Use it when you could not ask the user.
-13. **Related** (optional, h2). Design page, source repository, dashboards, neighbouring runbooks.
+A failure page puts the quick checks first (check, what a bad result looks like, next step) and restores service before
+finding the cause: restart, roll back or fail over come before diagnosis.
 
 ## Style
 
-- A reader should be able to do the task using only bold actions, code blocks and "Expected" lines.
-- No background or history beyond Purpose and context; link out. No step that needs judgment without a stated criterion.
-- State values that drift (hostnames, versions, limits) once; mark anything environment specific. Prefer a link to the source of truth over a copy.
-- Leave out: commands with no source at all (a command taken from the repo or the tool's own help but not run stays, tagged "(inferred, not run)"), secrets, advice for cases the owner has not seen.
-- A runbook is only as good as its last test: record how it was tested, walk it through once with someone who has not used it, and fix the page where they hesitate.
+- A reader can do the task using only the bold actions, code blocks and "Expected" lines.
+- No background, history or design. State a value that may drift (host, version, limit) once, or link its source.
+- Mark a step not run on the real system once, at the top of the page, not on every line. Never invent an error string.
+- Leave out commands with no source, secrets, and advice for cases nobody has seen.
+- A page is only as good as its last cold read: someone with no context follows it against the real system and the page is fixed where they hesitate.
