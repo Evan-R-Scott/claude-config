@@ -22,6 +22,6 @@ finding the cause: restart, roll back or fail over come before diagnosis. Its sy
 
 - A reader can do the task using only the bold actions, code blocks and "Expected" lines.
 - No background, history or design. State a value that may drift (host, version, limit) once, or link its source.
-- Mark a step not run on the real system once, at the top of the page, not on every line. Never invent an error string.
+- Report untested steps to the user, not in the page, unless they ask for a notice. Never invent an error string.
 - Leave out commands with no source, secrets, and advice for cases nobody has seen.
 - A page is only as good as its last cold read: someone with no context follows it against the real system and the page is fixed where they hesitate.
