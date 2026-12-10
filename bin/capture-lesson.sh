@@ -16,4 +16,5 @@ if [ "${#line}" -gt 500 ]; then
   exit 1
 fi
 inbox=$(dirname -- "$0")/../docs/_inbox.md
+[ -s "$inbox" ] && [ "$(tail -c 1 "$inbox" | wc -l)" -eq 0 ] && echo >> "$inbox"
 printf -- '- %s\n' "$line" >> "$inbox"
