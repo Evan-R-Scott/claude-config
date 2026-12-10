@@ -41,6 +41,14 @@ Promote an entry only if ALL hold:
 
 Entries that fail are listed with the failing criterion and discarded. No repetition requirement: the user's review of the diff is the quality filter.
 
+## 3b. Enforce before documenting
+
+For every entry that passes the gate, first ask: can a script check this mechanically (a tool call, file content or command that is wrong)? If yes, the fix is a guard, not a doc line:
+- Add `bin/guards/<rule>.sh` (see the header of `bin/guard.py` for the env it gets; exit 2 with a short stderr message to block). The existing guards are the pattern. Test it with a passing and a failing input before showing it.
+- Do not also add the rule to a topic doc. Remove any existing doc line the guard now replaces.
+- Only rules that need judgment (design choices, how to communicate, when to ask) go to a topic doc.
+- Show each new guard in full in the step 5 confirmation, and `git add bin/guards` with the docs.
+
 ## 4. Merge
 
 - Merge only into topic docs: `docs/workflow.md`, `debugging.md`, `testing.md`, `communication.md`, `tooling.md`, and any this skill adds. `docs/README.md` and `docs/guide/` are for people and are never merge targets.
@@ -53,7 +61,7 @@ Entries that fail are listed with the failing criterion and discarded. No repeti
 ## 5. Confirm, write, finish
 
 - Show: the diff (`git -C ROOT diff -- CLAUDE.md docs` for edits, plus every `??` file in `git -C ROOT status --porcelain -- CLAUDE.md docs` printed in full, since a diff omits new files; the step 4 edits are in the tree but uncommitted), the promoted entries and where they went, the rejected entries with reasons.
-- Commit only after the user confirms; on a no, or when nobody can confirm (a non-interactive run), run the Undo command for an unfinished run and leave `_inbox.processing` for the next run. To commit: `git -C ROOT add CLAUDE.md docs` and, only if `git -C ROOT status --porcelain -- CLAUDE.md docs` shows changes, commit (`git -C ROOT commit -m "Curate lessons" -- CLAUDE.md docs`, no co-author or generated-with lines) and delete `ROOT/docs/_inbox.processing`.
+- Commit only after the user confirms; on a no, or when nobody can confirm (a non-interactive run), run the Undo command for an unfinished run and leave `_inbox.processing` for the next run. To commit: `git -C ROOT add CLAUDE.md docs bin/guards` and, only if `git -C ROOT status --porcelain -- CLAUDE.md docs bin/guards` shows changes, commit (`git -C ROOT commit -m "Curate lessons" -- CLAUDE.md docs bin/guards`, no co-author or generated-with lines) and delete `ROOT/docs/_inbox.processing`.
 - Ask "push now?" and push only on yes.
 
 ## Undo
