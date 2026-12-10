@@ -5,3 +5,4 @@ docs/_inbox.processing
 .zshrc.local
 *.local
 skill-inbox/
+__pycache__/

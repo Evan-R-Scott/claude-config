@@ -10,8 +10,12 @@
       "Bash(~/.claude/bin/capture-skill-outcome.sh *)",
       "Edit(~/claude-work/**)",
       "Read(~/claude-work/**)",
+      "Read(~/claude-projects/**)",
       "Bash(~/.claude/bin/work-clean.sh)",
       "Bash(~/.claude/bin/cost-report.py *)"
+    ],
+    "deny": [
+      "Edit(//**/CHANGELOG.md)"
     ]
   },
   "hooks": {
@@ -49,7 +53,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Write|Edit",
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
         "hooks": [
           {
             "type": "command",

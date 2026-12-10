@@ -39,7 +39,7 @@ Promote an entry only if ALL hold:
 - It is not recoverable from reading code or git history.
 - It adds something a capable model would not already do unprompted: drop a rule that only restates common best practice, unless the user had to correct its absence repeatedly.
 
-Entries that fail are listed with the failing criterion and discarded. No repetition requirement: the user's review of the diff is the quality filter.
+Entries that fail are listed with the failing criterion and discarded. An entry that fails only because it names a project, host, ticket or path is project knowledge: list it in full as "save to that project's memory" (the user does it, or runs /curate-project there) instead of losing it. No repetition requirement: the user's review of the diff is the quality filter.
 
 ## 3b. Enforce before documenting
 
@@ -47,13 +47,14 @@ For every entry that passes the gate, first ask: can a script check this mechani
 - Write the guard in the scratchpad first, never straight into `bin/guards/`: the hook reads that folder live, so an untested guard can misfire on every tool call. See the header of `bin/guard.py` for its inputs and the exit-10 block signal; the existing guards are the pattern. Test it with `GUARD_TOOL=<tool> GUARD_PATH=<path> sh <guard> < <input file>` for a passing input (expect exit 0) and a failing one (expect exit 10) (a literal bad string inside a command is blocked by the live hook, so feed inputs from a file), then copy it into `bin/guards/`.
 - Do not also add the rule to a topic doc. Remove any existing doc line the guard now replaces.
 - Only rules that need judgment (design choices, how to communicate, when to ask) go to a topic doc.
+- A guard sees only the text of Bash, Write, Edit, MultiEdit and NotebookEdit calls, and other write paths (a script writing a file, `sed -i`) get past it. When the rule matters on those paths too, keep the doc line next to the guard.
 - Show each new guard in full in the step 5 confirmation.
 
 ## 4. Merge
 
 - Merge only into topic docs: `docs/workflow.md`, `debugging.md`, `testing.md`, `communication.md`, `tooling.md`, and any this skill adds. `docs/README.md` and `docs/guide/` are for people and are never merge targets.
 - Pick the right topic doc; add a new topic doc only when none fits and add its trigger to the "Read on demand" list in CLAUDE.md.
-- Rewrite in place: merge duplicates, resolve contradictions by rewriting the rule (never keep both), prune rules that are obsolete or too specific. No dates, no changelog lines.
+- Rewrite in place: merge duplicates, resolve contradictions by rewriting the rule (never keep both; when an entry contradicts a rule, show both in the confirmation and let the user pick which stands), prune rules that are obsolete or too specific. No dates, no changelog lines.
 - Each topic doc stays at or under 80 lines, each rule one or two sentences with its reason. Over the cap: first merge duplicates, then look for a natural split into a more granular topic doc (with its trigger in CLAUDE.md) and split when one exists; never delete or compress a rule that is still true and useful just to fit, prune only what is obsolete or wrong. If no good split exists, tell the user instead of cutting.
 - CLAUDE.md stays lean (about 60 lines). Do not add lessons to it; only keep its trigger list in step with the docs.
 - Never use the em dash character; use a hyphen.

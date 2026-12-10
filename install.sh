@@ -168,6 +168,14 @@ for key, val in sh.items():
         hooks = new.setdefault("hooks", {})
         for event, entries in val.items():
             local = hooks.setdefault(event, [])
+            # this repo owns its hook commands: one left under a matcher the shared file no longer uses is moved, not duplicated
+            owned = {}
+            for sh_entry in entries:
+                for h in sh_entry.get("hooks", []):
+                    owned.setdefault(h.get("command"), set()).add(sh_entry.get("matcher"))
+            for e in local:
+                e["hooks"] = [lh for lh in e.get("hooks", []) if e.get("matcher") in owned.get(lh.get("command"), {e.get("matcher")})]
+            local[:] = [e for e in local if e.get("hooks")]
             for sh_entry in entries:
                 matcher = sh_entry.get("matcher")
                 same = [e for e in local if e.get("matcher") == matcher]
@@ -283,6 +291,23 @@ EOF
     if [ "$DRY" = 1 ]; then say "would: create $ROOT/skill-inbox"; else mkdir -p "$ROOT/skill-inbox" && say "created: $ROOT/skill-inbox"; fi
   fi
   [ "$DRY" = 1 ] || chmod +x "$ROOT"/bin/*.sh "$ROOT"/bin/*.py
+  # Name check: this repo stays general, so block private project names (see bin/check-private-names.sh).
+  # Installed as pre-commit (staged text and paths) and commit-msg (the message). An existing hook of
+  # yours is left alone: the line to add to it is printed instead.
+  hooks=$(git -C "$ROOT" rev-parse --git-path hooks 2>/dev/null); gitdir=$(git -C "$ROOT" rev-parse --absolute-git-dir 2>/dev/null)
+  case $hooks in /*) ;; *) hooks=$ROOT/$hooks ;; esac
+  if [ -n "$gitdir" ]; then
+    for h in pre-commit commit-msg; do
+      line='f="$(git rev-parse --show-toplevel)/bin/check-private-names.sh"; [ ! -f "$f" ] || sh "$f"'
+      [ "$h" = commit-msg ] && line="$line \"\$1\""
+      line="$line || exit 1"
+      if grep -qs check-private-names "$hooks/$h"; then :
+      elif [ -e "$hooks/$h" ] || case $hooks in "$gitdir"/*|"$ROOT"/*) false ;; *) true ;; esac; then
+        say "left $hooks/$h alone (yours, or shared with other repos); to add the name check, put this line in it: $line"
+      elif [ "$DRY" = 1 ]; then say "would: install $hooks/$h"
+      else mkdir -p "$hooks" && printf '#!/bin/sh\n%s\n' "$line" > "$hooks/$h" && chmod +x "$hooks/$h" && say "installed: $hooks/$h"; fi
+    done
+  fi
   if [ "$DRY" = 1 ]; then merge_settings dry || exit 1; else merge_settings apply || exit 1; fi
 fi
 

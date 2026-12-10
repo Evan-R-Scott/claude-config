@@ -30,8 +30,10 @@ CLAUDE.md "Read on demand" list sends future sessions to the right doc before th
 | Topic docs | `docs/workflow.md`, `debugging.md`, `testing.md`, `communication.md`, `tooling.md` | General lessons, each capped at 80 lines, rewritten in place. Read before the matching action. |
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
-| Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending. |
+| Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending, or when this project's saved notes need tidying. |
 | Guards | `bin/guard.py`, `bin/guards/*.sh`, registered as a PreToolUse hook in `settings.shared.json` | Rules a script can check, enforced by blocking the tool call. A "Blocked:" message comes from a guard; delete its script to remove the rule. |
+| CHANGELOG deny rule | `permissions.deny` in `settings.shared.json` | `Edit(//**/CHANGELOG.md)` blocks Claude's file tools and shell writes (`>`, `sed -i`) to any CHANGELOG.md anywhere on the machine, in every permission mode, which the guard alone could not (it cannot see shell writes). To allow it, remove the entry from `settings.shared.json` and from `~/.claude/settings.json` (a local delete alone is added back by the next `./install.sh`). |
+| Project layer | `bin/project-init.sh`, `bin/project-name.sh`, `skills/curate-project`, `bin/check-private-names.sh` | Project facts, guards and scripts live outside every repo: facts in Claude Code's auto memory, the rest in a private store `~/claude-projects/<project>/` (its own git repo). `guard.py` also runs `<project>/guards/*.sh`. Topic skills sit in `~/claude-projects/_topics/`. Run `project-init.sh` once per checkout, `/curate-project` to tidy. A pre-commit hook here blocks project names. Limits: a project is its main checkout's folder name (two repos with the same folder name share a store; rename one); `--no-verify` skips the name check; memory is copied to the store by `/curate-project` (a symlinked memory folder cannot be written in non-interactive runs). |
 | Curate skill | `skills/curate/SKILL.md` | The procedure and the base promotion gate. |
 | Skill inbox | `skill-inbox/<skill>.md` | Candidate outcomes about one skill (missed, false alarm, wrong step, gap). Git-ignored, one file per skill. |
 | Skill capture script | `bin/capture-skill-outcome.sh` | Appends one validated line to that skill's inbox. |
@@ -50,7 +52,7 @@ Capture is best effort. Claude decides when something is worth recording, so som
 
 ## 2. Remind
 
-A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `skill-inbox/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages).
+A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `skill-inbox/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages). It also says "project notes need tidying, run /curate-project" when this project (one that ran `project-init.sh`) has a saved index over 40 lines or none was curated for 30 days.
 
 ## 3. Curate
 
@@ -82,6 +84,7 @@ Separate from the learning loop: plans, reviews, findings and handoffs for the c
 
 ## Limits
 
+- Guards see only the text of tool calls: commit messages, `sed -i` or script writes, `--bare` sessions and a project's `disableAllHooks` are not checked, and the prose rules cover those.
 - Curation is manual by design. Nothing updates your rules without your review.
 - Each laptop has its own inbox. Run `/curate` where lessons were captured; the result reaches other laptops through git.
 - Linux and WSL are tested. macOS is untested. Native Windows is unsupported.
