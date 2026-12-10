@@ -282,7 +282,7 @@ EOF
   if [ ! -d "$ROOT/skill-inbox" ]; then
     if [ "$DRY" = 1 ]; then say "would: create $ROOT/skill-inbox"; else mkdir -p "$ROOT/skill-inbox" && say "created: $ROOT/skill-inbox"; fi
   fi
-  [ "$DRY" = 1 ] || chmod +x "$ROOT"/bin/*.sh "$ROOT"/bin/*.py "$ROOT"/bin/guards/*.sh
+  [ "$DRY" = 1 ] || chmod +x "$ROOT"/bin/*.sh "$ROOT"/bin/*.py
   if [ "$DRY" = 1 ]; then merge_settings dry || exit 1; else merge_settings apply || exit 1; fi
 fi
 

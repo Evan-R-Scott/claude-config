@@ -1,5 +1,5 @@
 #!/bin/sh
 # Rule: never manually modify CHANGELOG.md.
-case "$GUARD_PATH" in
-  */CHANGELOG.md|CHANGELOG.md) echo "Blocked: CHANGELOG.md is not edited by hand." >&2; exit 2 ;;
+case $(printf '%s' "$GUARD_PATH" | tr 'A-Z' 'a-z') in
+  */changelog.md|changelog.md) echo "Blocked: CHANGELOG.md is not edited by hand." >&2; exit 2 ;;
 esac

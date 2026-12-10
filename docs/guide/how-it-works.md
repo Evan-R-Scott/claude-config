@@ -16,7 +16,7 @@ capture-lesson.sh  -->  docs/_inbox.md          (local to this laptop, not in gi
 session start shows "N lessons pending, run /curate"
         |
         v
-/curate: promotion gate -> merge into topic docs -> you review the diff -> commit -> push
+/curate: promotion gate -> script-checkable lessons become guards, the rest merge into topic docs -> you review the diff -> commit -> push
         |
         v
 CLAUDE.md "Read on demand" list sends future sessions to the right doc before they act
@@ -31,6 +31,7 @@ CLAUDE.md "Read on demand" list sends future sessions to the right doc before th
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending. |
+| Guards | `bin/guard.py`, `bin/guards/*.sh`, registered as a PreToolUse hook in `settings.shared.json` | Rules a script can check, enforced by blocking the tool call. A "Blocked:" message comes from a guard; delete its script to remove the rule. |
 | Curate skill | `skills/curate/SKILL.md` | The procedure and the base promotion gate. |
 | Skill inbox | `skill-inbox/<skill>.md` | Candidate outcomes about one skill (missed, false alarm, wrong step, gap). Git-ignored, one file per skill. |
 | Skill capture script | `bin/capture-skill-outcome.sh` | Appends one validated line to that skill's inbox. |

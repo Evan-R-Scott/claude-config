@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """PreToolUse hook: run every bin/guards/*.sh; any guard exiting 2 blocks the call.
 
-A guard sees env GUARD_TOOL, GUARD_PATH (file path, if any) and GUARD_TEXT
-(Bash command, or the text being written). Its stderr is shown to Claude.
-To enforce a new rule, add a guard script; no settings change is needed.
+A guard is run with `sh`, so it needs no exec bit. It gets env GUARD_TOOL and
+GUARD_PATH (file path, if any), and the Bash command or the text being written
+on stdin. Its stderr is shown to Claude. A guard that fails any other way is
+reported but does not block. To enforce a new rule, add a guard script; no
+settings change is needed.
 """
 import json, os, subprocess, sys
 
@@ -14,15 +16,19 @@ except ValueError:
 inp = data.get("tool_input") or {}
 text = inp.get("command") or inp.get("content") or inp.get("new_string") or ""
 env = dict(os.environ, GUARD_TOOL=data.get("tool_name", ""),
-           GUARD_PATH=inp.get("file_path", ""), GUARD_TEXT=text)
+           GUARD_PATH=inp.get("file_path", ""))
 gdir = os.path.join(os.path.dirname(os.path.realpath(__file__)), "guards")
-msgs = []
+blocked, notes = [], []
 for name in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
-    p = os.path.join(gdir, name)
-    if name.endswith(".sh") and os.access(p, os.X_OK):
-        r = subprocess.run([p], env=env, capture_output=True, text=True)
+    if name.endswith(".sh"):
+        r = subprocess.run(["sh", os.path.join(gdir, name)], input=text, env=env,
+                           capture_output=True, text=True)
         if r.returncode == 2:
-            msgs.append(r.stderr.strip())
-if msgs:
-    print("\n".join(msgs), file=sys.stderr)
+            blocked.append(r.stderr.strip())
+        elif r.returncode != 0:
+            notes.append("guard %s failed (exit %d): %s" % (name, r.returncode, r.stderr.strip()))
+if notes:
+    print("\n".join(notes), file=sys.stderr)
+if blocked:
+    print("\n".join(blocked), file=sys.stderr)
     sys.exit(2)
