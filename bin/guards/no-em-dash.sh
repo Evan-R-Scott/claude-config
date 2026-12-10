@@ -4,5 +4,5 @@
 case "$GUARD_TOOL" in Write|Edit) ;; *) exit 0 ;; esac
 if grep -q "$(printf '\342\200\224')"; then
   echo "Blocked: text contains an em dash. Use a hyphen (-)." >&2
-  exit 2
+  exit 10
 fi

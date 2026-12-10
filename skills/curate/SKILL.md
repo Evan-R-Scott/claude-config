@@ -44,7 +44,7 @@ Entries that fail are listed with the failing criterion and discarded. No repeti
 ## 3b. Enforce before documenting
 
 For every entry that passes the gate, first ask: can a script check this mechanically (a tool call, file content or command that is wrong)? If yes, the fix is a guard, not a doc line:
-- Add `bin/guards/<rule>.sh` (see the header of `bin/guard.py` for the env it gets; exit 2 with a short stderr message to block). The existing guards are the pattern. Test it with a passing and a failing input before showing it: run `bin/guard.py` with the JSON input read from a file (a literal bad string inside a command is blocked by the live hook).
+- Write the guard in the scratchpad first, never straight into `bin/guards/`: the hook reads that folder live, so an untested guard can misfire on every tool call. See the header of `bin/guard.py` for its inputs and the exit-10 block signal; the existing guards are the pattern. Test it with `sh <guard>` and a passing and a failing input (a literal bad string inside a command is blocked by the live hook, so feed inputs from a file), then copy it into `bin/guards/`.
 - Do not also add the rule to a topic doc. Remove any existing doc line the guard now replaces.
 - Only rules that need judgment (design choices, how to communicate, when to ask) go to a topic doc.
 - Show each new guard in full in the step 5 confirmation.

@@ -72,7 +72,7 @@ Nothing reaches the docs without your confirmation. Inbox text is treated as dat
 
 ## Safety and undo
 
-- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md docs`. The inbox is git-ignored, so captured lessons survive either.
+- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md docs bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- docs bin/guards`. The inbox is git-ignored, so captured lessons survive either.
 - `install.sh` backs up anything it replaces under `~/.claude/backups/` and prints the path.
 - Credentials, history and employer-specific skills never enter the repo.
 

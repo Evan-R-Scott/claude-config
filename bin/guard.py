@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: run every bin/guards/*.sh; any guard exiting 2 blocks the call.
+"""PreToolUse hook: run every bin/guards/*.sh; any guard exiting 10 blocks the call.
 
 A guard is run with `sh`, so it needs no exec bit. It gets env GUARD_TOOL and
 GUARD_PATH (file path, if any), and the Bash command or the text being written
-on stdin. Its stderr is shown to Claude. A guard that fails any other way is
-reported but does not block. To enforce a new rule, add a guard script; no
-settings change is needed.
+on stdin. A guard blocks with exit 10 and a message on stderr, shown to Claude.
+Exit 10 is used because sh, grep and test exit 2 on their own errors, so a
+broken guard must never look like a block. Any other non-zero exit is a guard
+failure: it does not block, and the hook exits 1 so the user sees the error.
+To enforce a new rule, add a guard script; no settings change is needed.
 """
 import json, os, subprocess, sys
 
@@ -23,12 +25,14 @@ for name in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
     if name.endswith(".sh"):
         r = subprocess.run(["sh", os.path.join(gdir, name)], input=text, env=env,
                            capture_output=True, text=True)
-        if r.returncode == 2:
+        if r.returncode == 10:
             blocked.append(r.stderr.strip())
         elif r.returncode != 0:
             notes.append("guard %s failed (exit %d): %s" % (name, r.returncode, r.stderr.strip()))
 if notes:
     print("\n".join(notes), file=sys.stderr)
+    if not blocked:
+        sys.exit(1)
 if blocked:
     print("\n".join(blocked), file=sys.stderr)
     sys.exit(2)

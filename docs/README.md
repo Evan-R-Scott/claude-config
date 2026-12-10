@@ -20,7 +20,7 @@ Read this to maintain the learning loop, set up a new laptop, or undo a curation
 | Now and then (monthly) | Skim the topic docs, delete or fix rules that no longer hold | `~/claude-config/docs/*.md`, `~/claude-config/CLAUDE.md` |
 | Another laptop | `git -C ~/claude-config pull --recurse-submodules` | that laptop |
 | Session start says "N tasks eligible for cleanup" | Run `~/.claude/bin/work-clean.sh`, read the list, then `~/.claude/bin/work-clean.sh --apply` | any folder |
-| Curate result looks wrong | Finished run: `git -C ~/claude-config revert <commit>`. Unfinished run: `git -C ~/claude-config checkout -- CLAUDE.md docs` | `~/claude-config` |
+| Curate result looks wrong | Finished run: `git -C ~/claude-config revert <commit>`. Unfinished run: `git -C ~/claude-config checkout -- CLAUDE.md docs bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- docs bin/guards` | `~/claude-config` |
 
 Pending lessons: `cat ~/claude-config/docs/_inbox.md` (local to each laptop, not in git). Lessons are captured automatically when you correct Claude or state a preference. Curation is deliberately manual so nothing is written to your global rules without your review.
 
