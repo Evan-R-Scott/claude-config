@@ -250,7 +250,7 @@ link() { # $1 = source (absolute), $2 = destination
   fi
   if [ -e "$dst" ]; then
     if [ "$DRY" = 1 ]; then say "would: back up $dst, then link $dst -> $src"; return 0; fi
-    mkdir -p "$BK" || die "cannot create $BK"
+    (umask 077; mkdir -p "$BK") || die "cannot create $BK"
     mv "$dst" "$BK/" || die "cannot back up $dst"
     backup_made=1
     ln -s "$src" "$dst" && say "linked (original backed up): $dst -> $src"

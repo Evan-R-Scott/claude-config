@@ -33,7 +33,7 @@ Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate;
 
 ## Working with the user
 
-- Treat an approval given for a kind of action as covering the rest of the task unless a rule requires confirmation each time; record it with its limits in the task's state file. Why: asking again stalls the work, and an unrecorded approval is lost at /compact.
+- Treat an approval given for a kind of local, reversible action as covering the rest of the task; outward-facing steps (push, post, merge, dispatch) need a yes each time, and so does anything a rule says to confirm; record it with its limits in the task's state file. Why: asking again stalls the work, and an unrecorded approval is lost at /compact.
 - Before each new revision of a file the user may also edit, re-read its current state and keep their edits and earlier agreed points; never regenerate from your own earlier copy. Why: a stale copy silently discards their work.
 - For anything long-running or acting for a user, report progress as it happens with the real links, paths and ids, and check that output yourself. Why: a quiet or placeholder-filled run looks like a hang and its results cannot be reached.
 
