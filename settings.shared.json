@@ -27,7 +27,9 @@
       "Read(~/.netrc)",
       "Read(~/.aws/**)",
       "Read(~/.docker/config.json)",
-      "Read(~/.zshrc.secrets)"
+      "Read(~/.zshrc.secrets)",
+      "Read(~/.zshrc.*)",
+      "Read(~/.dotfiles-backups/**)"
     ],
     "ask": [
       "Bash(gh pr merge *)",
@@ -35,7 +37,9 @@
       "Bash(git push -f*)",
       "Bash(git push * --force*)",
       "Bash(git push * -f*)",
-      "Bash(git push * +*)"
+      "Bash(git push * +*)",
+      "Bash(git -C * push *)",
+      "Bash(git -c * push *)"
     ]
   },
   "hooks": {

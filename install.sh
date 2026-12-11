@@ -155,6 +155,7 @@ if exists:
             sys.exit("settings.json is not a JSON object")
 
 new = json.loads(json.dumps(cur))
+notes = []
 
 for key, val in sh.items():
     if key == "permissions" and isinstance(val, dict):
@@ -199,7 +200,11 @@ for key, val in sh.items():
                             same = [entry]
     elif key not in new:
         new[key] = val
+    elif new[key] != val:
+        notes.append(key)
 
+if notes and mode != "check":
+    print("note: settings.json keeps its own value for %s (differs from settings.shared.json; edit it by hand to change)" % ", ".join(notes))
 changed = (not exists) or new != cur
 if mode == "check":
     sys.exit(0)
