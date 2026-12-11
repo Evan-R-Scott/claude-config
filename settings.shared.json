@@ -26,12 +26,16 @@
       "Read(~/.git-credentials)",
       "Read(~/.netrc)",
       "Read(~/.aws/**)",
-      "Read(~/.docker/config.json)"
+      "Read(~/.docker/config.json)",
+      "Read(~/.zshrc.secrets)"
     ],
     "ask": [
       "Bash(gh pr merge *)",
       "Bash(git push --force*)",
-      "Bash(git push -f*)"
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)"
     ]
   },
   "hooks": {

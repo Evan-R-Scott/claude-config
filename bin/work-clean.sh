@@ -86,7 +86,7 @@ eligible() {
 # cannot forge extra lines in output a model reads.
 safe() { printf '%s' "$1" | LC_ALL=C tr -c '[:print:]' '?'; }
 
-# skipped: task-like folders (they hold a state.md) that are left alone, each with the reason.
+# skipped: project folders with an invalid name, and task-like folders (they hold a state.md) that are left alone, each with the reason.
 skipped() {
   for _pd in "$rootreal"/*/; do
     _pd=${_pd%/}; _p=${_pd##*/}
