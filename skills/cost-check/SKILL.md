@@ -5,8 +5,6 @@ metadata:
   version: "1.1.0"
   category: tooling
   tags: ["cost", "tokens", "usage"]
-compatibility:
-  universal: true
 ---
 
 # Cost check

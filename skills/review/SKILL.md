@@ -5,8 +5,6 @@ argument-hint: "[path | pr-url] [--files <path>... [--base-dir <dir>]] [--only <
 metadata:
   version: "3.0.0"
   category: code-quality
-compatibility:
-  universal: true
 ---
 
 # Review

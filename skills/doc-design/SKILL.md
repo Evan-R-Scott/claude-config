@@ -5,8 +5,6 @@ metadata:
   version: "1.0.0"
   category: documentation
   tags: ["confluence", "design", "architecture", "documentation"]
-compatibility:
-  universal: true
 ---
 
 # Design doc
