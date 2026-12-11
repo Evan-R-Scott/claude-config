@@ -69,7 +69,9 @@ if [ "$HOOK" = 1 ]; then
   if [ "$DRY" = 1 ]; then say "would: write $hook"; exit 0; fi
   line='"$(git rev-parse --show-toplevel)/install-dotfiles.sh" --scan || exit 1'
   if grep -qs 'install-dotfiles.sh' "$hook"; then say "already installed: $hook"; exit 0; fi
-  if [ -e "$hook" ]; then printf '\n%s\n' "$line" >> "$hook"; else printf '#!/bin/sh\n%s\n' "$line" > "$hook"; fi
+  if [ ! -e "$hook" ]; then printf '#!/bin/sh\n%s\n' "$line" > "$hook"
+  elif head -n1 "$hook" | grep -q '^#!/bin/sh' && ! grep -q '^exec ' "$hook"; then printf '\n%s\n' "$line" >> "$hook"
+  else say "left $hook alone (not a plain sh hook, or it ends in exec); add this line to it: $line"; exit 0; fi
   chmod +x "$hook"
   say "installed: $hook"
   exit 0
@@ -163,7 +165,7 @@ else
   link "$SRC/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
 fi
 
-# Machine-local, untracked file for secrets and per-machine tweaks.
+# Machine-local, untracked file for per-machine tweaks (tokens and passwords go in ~/.zshrc.secrets).
 LOCAL="$HOME/.zshrc.local"
 if [ ! -e "$LOCAL" ]; then
   if [ "$DRY" = 1 ]; then

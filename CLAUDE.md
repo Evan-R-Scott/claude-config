@@ -17,8 +17,8 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 - Run every review on the strongest model tier and give implementation of a settled plan to the cheapest tier that can follow it. Why: a missed flaw costs most in review, and a different tier has different blind spots.
 - Give each subagent only the context its role needs: an implementer the task and exact files, a reviewer the goal and target path (never the author's reasoning), a researcher the question. Why: surplus context makes the agent agree instead of check.
-- Before asking the user anything, check what you can reach yourself and decide what the goal or code settles. Ask only about preferences, access you lack, and outward-facing or irreversible steps, with your recommendation and a worth-doing verdict on each option. Why: needless questions stall the work.
-- Before calling work done, run it end to end the way its user will meet it, on realistic input with the real output shown. Why: reading code or a review misses what only a run shows.
+- Before asking the user anything, check what you can reach yourself and decide what the goal or code settles. Ask only about preferences, access you lack, and outward-facing or irreversible steps, with your recommendation, and give a worth-doing verdict on every option, finding or nit you list. Why: needless questions stall the work.
+- Before calling work done, run it end to end the way its user will meet it: realistic input, a clean setup rather than your own local config, and the real output shown. Keep anything the run creates in one throwaway place and remove it afterwards. Why: reading code or a review misses what only a run shows.
 - When you finish, say in one line what is reviewed, tested, committed, pushed and merged, then list only the steps the user must take as complete copy-paste commands with real values. Why: a vague or placeholder report costs a round trip.
 
 ## Output
@@ -29,7 +29,7 @@ Keep terminal output minimal. No narrating routine steps or restating plans and 
 
 Read the file BEFORE the action, not after.
 
-- Making a technical or design decision, planning, delegating or reviewing work: `~/.claude/docs/workflow.md`
+- Making a technical or design decision, planning, delegating, reviewing or finishing work, or revising a file the user also edits: `~/.claude/docs/workflow.md`
 - Fixing a bug, writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
 - Writing or editing a README, docs, a CLAUDE.md or a skill (skills in `~/.claude/skills` are general, never company or project specific; see the rule in that doc): `~/.claude/docs/communication.md`
 - Committing, opening or merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
