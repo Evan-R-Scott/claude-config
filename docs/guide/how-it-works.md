@@ -27,12 +27,12 @@ CLAUDE.md "Read on demand" list sends future sessions to the right doc before th
 | Piece | Where | Job |
 |---|---|---|
 | `CLAUDE.md` | repo root, linked to `~/.claude/CLAUDE.md` | Always-loaded rules, the "Read on demand" list, the capture rule. Kept lean. |
-| Topic docs | `docs/workflow.md`, `testing.md`, `communication.md` | General lessons, each capped at 80 lines, rewritten in place. Read before the matching action. |
+| Topic docs | `docs/workflow.md`, `testing.md`, `communication.md`, `git.md` | General lessons, each capped at 80 lines, rewritten in place. Read before the matching action. |
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending, or when this project's saved notes need tidying. |
 | Guards | `bin/guard.py`, `bin/guards/*.sh`, registered as a PreToolUse hook in `settings.shared.json` | Rules a script can check, enforced by blocking the tool call. A "Blocked:" message comes from a guard; delete its script to remove the rule. |
-| CHANGELOG deny rule | `permissions.deny` in `settings.shared.json` | `Edit(//**/CHANGELOG.md)` blocks Claude's file tools and shell writes (`>`, `sed -i`) to any CHANGELOG.md anywhere on the machine, in every permission mode, which the guard alone could not (it cannot see shell writes). To allow it, remove the entry from `settings.shared.json` and from `~/.claude/settings.json` (a local delete alone is added back by the next `./install.sh`). |
+| CHANGELOG deny rule | `permissions.deny` in `settings.shared.json` | `Edit(//**/CHANGELOG.md)` blocks Claude's file tools and the shell writes Claude Code can recognize (`>`, `sed -i`; not a script that writes the file) to any CHANGELOG.md anywhere on the machine, in every permission mode, which the guard alone could not (it cannot see shell writes). To allow it, remove the entry from `settings.shared.json` and from `~/.claude/settings.json` (a local delete alone is added back by the next `./install.sh`). |
 | Project layer | `bin/project-init.sh`, `bin/project-name.sh`, `skills/curate-project`, `bin/check-private-names.sh` | Project facts, guards and scripts live outside every repo: facts in Claude Code's auto memory, the rest in a private store `~/claude-projects/<project>/` (its own git repo). `guard.py` also runs `<project>/guards/*.sh`. Topic skills sit in `~/claude-projects/_topics/`. Run `project-init.sh` once per checkout, `/curate-project` to tidy. A pre-commit hook here blocks project names. Limits: a project is its main checkout's folder name (two repos with the same folder name share a store; rename one); `--no-verify` skips the name check; memory is copied to the store by `/curate-project` (a symlinked memory folder cannot be written in non-interactive runs). |
 | Curate skill | `skills/curate/SKILL.md` | The procedure and the base promotion gate. |
 | Skill inbox | `skill-inbox/<skill>.md` | Candidate outcomes about one skill (missed, false alarm, wrong step, gap). Git-ignored, one file per skill. |
@@ -70,7 +70,7 @@ Nothing reaches the docs without your confirmation. Inbox text is treated as dat
 
 ## 4. Use
 
-`CLAUDE.md` lists which doc to read before which action, for example the debugging doc before fixing a bug. Docs are read only when their trigger applies, so they cost nothing until then.
+`CLAUDE.md` lists which doc to read before which action, for example the testing doc before running tests. Docs are read only when their trigger applies, so they cost nothing until then.
 
 ## Safety and undo
 

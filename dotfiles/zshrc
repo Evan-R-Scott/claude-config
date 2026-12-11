@@ -34,3 +34,9 @@ export NVM_DIR="$HOME/.nvm"
 
 # --- Machine-local overrides (untracked): API keys, tokens, per-machine tweaks ---
 [ -f "$HOME/.zshrc.local" ] && . "$HOME/.zshrc.local"
+
+# --- Secrets (tokens, passwords): ~/.zshrc.secrets, untracked, read by interactive shells only ---
+# A program inherits the environment of the shell that starts it, so claude() starts Claude Code
+# without them (its Bash tool and MCP servers then never see them). `command claude` starts it with them.
+[ -f "$HOME/.zshrc.secrets" ] && . "$HOME/.zshrc.secrets"
+claude() ( unset -v $(sed -n 's/^[[:space:]]*export[[:space:]]\{1,\}\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$HOME/.zshrc.secrets" 2>/dev/null); command claude "$@" )

@@ -12,7 +12,8 @@
       "Read(~/claude-work/**)",
       "Read(~/claude-projects/**)",
       "Bash(~/.claude/bin/work-clean.sh)",
-      "Bash(~/.claude/bin/cost-report.py *)"
+      "Bash(~/.claude/bin/cost-report.py *)",
+      "WebSearch"
     ],
     "deny": [
       "Edit(//**/CHANGELOG.md)",
@@ -20,7 +21,17 @@
       "Read(~/.claude/.credentials.json)",
       "Read(//**/.env)",
       "Read(//**/.env.*)",
-      "Read(~/.ssh/**)"
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/.netrc)",
+      "Read(~/.aws/**)",
+      "Read(~/.docker/config.json)"
+    ],
+    "ask": [
+      "Bash(gh pr merge *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
     ]
   },
   "hooks": {
@@ -59,5 +70,9 @@
       }
     ]
   },
-  "attribution": false
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
 }

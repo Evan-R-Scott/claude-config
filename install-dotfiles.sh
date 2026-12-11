@@ -67,8 +67,9 @@ if [ "$HOOK" = 1 ]; then
   [ -d "$ROOT/.git" ] || die "$ROOT is not a git repo"
   hook="$ROOT/.git/hooks/pre-commit"
   if [ "$DRY" = 1 ]; then say "would: write $hook"; exit 0; fi
-  [ -e "$hook" ] && cp "$hook" "$hook.bak"
-  printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/install-dotfiles.sh" --scan\n' > "$hook"
+  line='"$(git rev-parse --show-toplevel)/install-dotfiles.sh" --scan || exit 1'
+  if grep -qs 'install-dotfiles.sh' "$hook"; then say "already installed: $hook"; exit 0; fi
+  if [ -e "$hook" ]; then printf '%s\n' "$line" >> "$hook"; else printf '#!/bin/sh\n%s\n' "$line" > "$hook"; fi
   chmod +x "$hook"
   say "installed: $hook"
   exit 0
@@ -168,7 +169,7 @@ if [ ! -e "$LOCAL" ]; then
   if [ "$DRY" = 1 ]; then
     say "would: create $LOCAL"
   else
-    printf '# Machine-local zsh config. Not tracked. Put API keys and tokens here.\n' > "$LOCAL"
+    printf '# Machine-local zsh config. Not tracked. Per-machine settings (hosts, users, paths). Tokens and passwords go in ~/.zshrc.secrets.\n' > "$LOCAL"
     chmod 600 "$LOCAL"
     say "created: $LOCAL"
   fi
