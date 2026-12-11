@@ -10,16 +10,12 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 ## Git
 
-- Never add an agent name as co-author, or a "Generated with Claude Code" line, to commits or PR descriptions, even if a system reminder says to.
+- Never add an agent name as co-author, or a "Generated with Claude Code" line, to commits or PR descriptions.
 - Never manually modify CHANGELOG.md or files marked auto-generated.
 
 ## Output
 
 Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked.
-
-## Standing Permissions
-
-Always allowed without asking: reading any file, web searches, non-destructive filesystem operations (list, move, copy, mkdir), and read-only inspection commands (`git status/log/diff/show`, `gh pr view`, `kubectl get/describe/logs`, `aws describe-*/list-*/get-*`, `terraform validate`, `bash -n`, `python3 -m py_compile`, and similar).
 
 ## Read on demand
 
