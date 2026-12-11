@@ -70,7 +70,7 @@ Nothing reaches the docs without your confirmation. Inbox text is treated as dat
 
 ## 4. Use
 
-`CLAUDE.md` lists which doc to read before which action, for example the debugging doc before fixing a bug. Docs load on demand, so they cost nothing until relevant.
+`CLAUDE.md` lists which doc to read before which action, for example the debugging doc before fixing a bug. Docs are read only when their trigger applies, so they cost nothing until then.
 
 ## Safety and undo
 
@@ -84,7 +84,7 @@ Separate from the learning loop: plans, reviews, findings and handoffs for the c
 
 ## Limits
 
-- Guards see only the text of tool calls: commit messages, `sed -i` or script writes, `--bare` sessions and a project's `disableAllHooks` are not checked, and the prose rules cover those.
+- Guards see only the text of tool calls: commit messages passed with `-F` (a file), `sed -i` or script writes, `--bare` sessions and a project's `disableAllHooks` are not checked, and the prose rules cover those.
 - Curation is manual by design. Nothing updates your rules without your review.
 - Each laptop has its own inbox. Run `/curate` where lessons were captured; the result reaches other laptops through git.
 - Linux and WSL are tested. macOS is untested. Native Windows is unsupported.
