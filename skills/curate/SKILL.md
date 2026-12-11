@@ -49,6 +49,7 @@ For every entry that passes the gate, first ask: can a script check this mechani
 - Only rules that need judgment (design choices, how to communicate, when to ask) go to a topic doc.
 - A guard sees only the text of Bash, Write, Edit, MultiEdit and NotebookEdit calls, and other write paths (a script writing a file, `sed -i`) get past it. When the rule matters on those paths too, keep the doc line next to the guard.
 - Show each new guard in full in the step 5 confirmation.
+- For each new guard, have a fresh agent that has not seen the guard's code write its test cases into `tests/guards.sh` from the rule text alone, run them, and triage each failure as a guard bug or a wrong test; never write the tests yourself.
 
 ## 4. Merge
 

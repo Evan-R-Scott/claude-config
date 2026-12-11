@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax checks
+        run: |
+          for f in bin/*.sh install.sh tests/*.sh; do sh -n "$f"; done
+          python3 -m py_compile bin/*.py
+      - name: Guard tests
+        run: sh tests/guards.sh
