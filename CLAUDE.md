@@ -13,6 +13,14 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 - Never add an agent name as co-author, or a "Generated with Claude Code" line, to commits or PR descriptions.
 - Never manually modify CHANGELOG.md or files marked auto-generated.
 
+## Always
+
+- Run every review on the strongest model tier and give implementation of a settled plan to the cheapest tier that can follow it. Why: a missed flaw costs most in review, and a different tier has different blind spots.
+- Give each subagent only the context its role needs: an implementer the task and exact files, a reviewer the goal and target path (never the author's reasoning), a researcher the question. Why: surplus context makes the agent agree instead of check.
+- Before asking the user anything, check what you can reach yourself and decide what the goal or code settles. Ask only about preferences, access you lack, and outward-facing or irreversible steps, with your recommendation and a worth-doing verdict on each option. Why: needless questions stall the work.
+- Before calling work done, run it end to end the way its user will meet it, on realistic input with the real output shown. Why: reading code or a review misses what only a run shows.
+- When you finish, say in one line what is reviewed, tested, committed, pushed and merged, then list only the steps the user must take as complete copy-paste commands with real values. Why: a vague or placeholder report costs a round trip.
+
 ## Output
 
 Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked. Never print the contents of shell rc or config files that may hold credentials; list variable names only, so tokens never land in the conversation.
@@ -21,7 +29,7 @@ Keep terminal output minimal. No narrating routine steps or restating plans and 
 
 Read the file BEFORE the action, not after.
 
-- Making a technical or design decision, planning, delegating, reviewing, asking the user something or wrapping up work: `~/.claude/docs/workflow.md`
+- Making a technical or design decision, planning, delegating or reviewing work: `~/.claude/docs/workflow.md`
 - Fixing a bug, writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
 - Writing or editing a README, docs, a CLAUDE.md or a skill (skills in `~/.claude/skills` are general, never company or project specific; see the rule in that doc): `~/.claude/docs/communication.md`
 - Committing, opening or merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
