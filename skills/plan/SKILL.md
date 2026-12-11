@@ -37,7 +37,7 @@ Extract: what needs to be built/changed/fixed, why, which repos/services are in 
 
 - **New feature:** define the interface first (flags, API, schema), how it interacts with existing options, and compatibility; then foundational pieces, then the layers that depend on them.
 - **Refactor:** behavior must stay identical. Capture a baseline of current behavior first (the existing tests, or a snapshot of the affected outputs to diff), change in small steps that each keep the baseline passing, and say how each step is verified.
-- **Bug fix without a PR:** reproduce first, find the root cause (use `~/.claude/docs/debugging.md` if it exists), then plan the fix and a regression test.
+- **Bug fix without a PR:** reproduce first, find the root cause, then plan the fix and a regression test.
 - **Infrastructure or configuration change:** blast radius; a dry run (the tool's plan or diff output, or the change running in a PR); a staged rollout with the gate that decides each stage; capturing the live state first as the baseline; and rollback as a first-class step that covers state outside the repo (a git revert does not undo it). State the repo cannot show (branch protection, cloud resources, external apps) is "not verifiable from the repo": list it under Open Questions and in the baseline. For a data migration add expand-then-contract ordering, a backup you have tested, and the point of no return.
 
 ---
@@ -96,6 +96,6 @@ Always present: Summary, Implementation Steps, Testing and Validation, Documenta
 
 ## Step 7: Present and wait for approval
 
-Present the plan in full in the conversation (unless the user named a file). Ask whether to proceed or revise (if you cannot ask, list the open questions instead and stop). Do not start implementation until the user explicitly approves. If the user requests changes: revise relevant sections, re-run affected web searches if the change materially alters the design, present updated plan.
+Write the plan to `~/claude-work/<project>/<task>/plan-<n>.md` (layout in `~/.claude/docs/work-files.md`; the user's named file wins). For a non-trivial plan have a fresh agent on the strongest model review it, given only the goal and the plan path, and revise it. Show the user the summary, the open questions and the path, not the whole plan. Ask whether to proceed or revise (if you cannot ask, list the open questions instead and stop). Do not start implementation until the user explicitly approves. If the user requests changes: revise relevant sections, re-run affected web searches if the change materially alters the design, present updated plan.
 
 ---
