@@ -18,8 +18,8 @@ cd ~/claude-config && ./install-dotfiles.sh
 
 ## Keeping credentials out
 
-- Put API keys, tokens and per-machine settings in `~/.zshrc.local`. The installer creates it (mode 600) and `dotfiles/zshrc` sources it. It is git-ignored.
-- `dotfiles/zshenv` (linked to `~/.zshenv`) also sources it. zsh reads `.zshenv` for every shell, so tools started from a non-interactive login shell, such as Claude Code, see your credentials; `.zshrc` alone is only read by interactive shells. Keep `~/.zshrc.local` to `export` lines. Check a clean shell with `env -i HOME=$HOME PATH=$PATH zsh -lc 'printenv VAR >/dev/null && echo set'`.
+- Put tokens and passwords in `~/.zshrc.secrets` (untracked, mode 600). `dotfiles/zshrc` sources it for interactive shells only, and its `claude()` function starts Claude Code without those variables, so Claude's shell commands and MCP servers never see them. Run `command claude` when a session really needs one.
+- Put other per-machine settings (hosts, user names, paths, the Claude login token) in `~/.zshrc.local`. The installer creates it (mode 600), and both `dotfiles/zshrc` and `dotfiles/zshenv` source it, so non-interactive shells see it too. Keep it to `export` lines, and never put a token or password in it.
 - `./install-dotfiles.sh --scan` checks `dotfiles/` for key and token patterns, private keys and URLs with embedded passwords, and warns about hardcoded home paths. The installer refuses to run if it finds anything.
 - `./install-dotfiles.sh --hook` installs a pre-commit hook that runs the scan. Run it once per clone.
 - The scan is pattern-based, so skim a diff before pushing. If a secret was ever committed, rotate it; deleting the file does not remove it from history.

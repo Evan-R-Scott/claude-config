@@ -5,7 +5,7 @@ Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate;
 ## Design decisions
 
 - Meet correctness and completeness first, then cut whatever the goal does not need (code, options, text, tests that guard nothing). Why: unneeded parts add review cost, bugs and upkeep, while a dropped needed part breaks correctness.
-- Prefer quality, robustness, scalability and maintainability over development cost. Why: doing it right costs little next to owning a poor design.
+- Prefer quality, robustness and maintainability over development cost, and scalability only where growth is real. Why: doing it right costs little next to owning a poor design.
 - Add complexity for a rare case only after measuring how often real data hits it and what the simple version loses; if the loss is small, keep the simple version and document the known limit. Why: fixes for imagined cases never converge, since each review finds the next one.
 - Derive each rule, default, check and test from a contract or stated principle, not from the examples at hand. Why: rules fitted to samples pass those samples and misclassify the next valid case.
 - Keep product-, machine- and user-specific values out of logic and config. Why: they make the rule wrong everywhere else.

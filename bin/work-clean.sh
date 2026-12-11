@@ -90,7 +90,7 @@ safe() { printf '%s' "$1" | LC_ALL=C tr -c '[:print:]' '?'; }
 skipped() {
   for _pd in "$rootreal"/*/; do
     _pd=${_pd%/}; _p=${_pd##*/}
-    valid "$_p" || continue
+    valid "$_p" || { printf '%s: %s\n' "skipped (project name must use only a-z 0-9 -)" "$(safe "$_pd")"; continue; }
     realdir "$_pd" "$rootreal/$_p" || continue
     for _td in "$_pd"/*/; do
       _td=${_td%/}; _t=${_td##*/}
