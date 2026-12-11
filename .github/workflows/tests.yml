@@ -7,9 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
       - name: Syntax checks
         run: |
           for f in bin/*.sh bin/guards/*.sh install.sh install-dotfiles.sh tests/*.sh; do sh -n "$f"; done
           python3 -m py_compile bin/*.py
       - name: Guard tests
         run: sh tests/guards.sh
+      - name: Installer and cleanup tests
+        run: sh tests/install.sh
