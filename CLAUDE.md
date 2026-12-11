@@ -15,18 +15,16 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 ## Output
 
-Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked.
+Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked. Never print the contents of shell rc or config files that may hold credentials; list variable names only, so tokens never land in the conversation.
 
 ## Read on demand
 
 Read the file BEFORE the action, not after.
 
-- Making a technical or design decision, or starting any work: `~/.claude/docs/workflow.md`
-- Fixing a bug: `~/.claude/docs/debugging.md`
-- Writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
+- Making a technical or design decision, planning, delegating, reviewing, asking the user something or wrapping up work: `~/.claude/docs/workflow.md`
+- Fixing a bug, writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
 - Writing or editing a README, docs, a CLAUDE.md or a skill (skills in `~/.claude/skills` are general, never company or project specific; see the rule in that doc): `~/.claude/docs/communication.md`
 - Committing, opening or merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
-- Using a tool or CLI in an unfamiliar way, or after a tool surprises you: `~/.claude/docs/tooling.md`
 
 ## Work files
 

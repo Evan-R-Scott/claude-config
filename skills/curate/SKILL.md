@@ -52,7 +52,7 @@ For every entry that passes the gate, first ask: can a script check this mechani
 
 ## 4. Merge
 
-- Merge only into topic docs: `docs/workflow.md`, `debugging.md`, `testing.md`, `communication.md`, `tooling.md`, and any this skill adds. `docs/README.md` and `docs/guide/` are for people and are never merge targets.
+- Merge only into topic docs: `docs/workflow.md`, `testing.md`, `communication.md`, and any this skill adds. `docs/README.md` and `docs/guide/` are for people and are never merge targets.
 - Pick the right topic doc; add a new topic doc only when none fits and add its trigger to the "Read on demand" list in CLAUDE.md.
 - Rewrite in place: merge duplicates, resolve contradictions by rewriting the rule (never keep both; when an entry contradicts a rule, show both in the confirmation and let the user pick which stands), prune rules that are obsolete or too specific. No dates, no changelog lines.
 - Each topic doc stays at or under 80 lines, each rule one or two sentences with its reason. Over the cap: first merge duplicates, then look for a natural split into a more granular topic doc (with its trigger in CLAUDE.md) and split when one exists; never delete or compress a rule that is still true and useful just to fit, prune only what is obsolete or wrong. If no good split exists, tell the user instead of cutting.

@@ -3,7 +3,7 @@
 Read this to maintain the learning loop, set up a new laptop, or undo a curation. Read [guide/how-it-works.md](guide/how-it-works.md) to understand how capture and curation work.
 
 - `CLAUDE.md` holds the always-on rules and a "Read on demand" list that points at the topic docs here.
-- Topic docs (`workflow`, `debugging`, `testing`, `communication`, `tooling`) hold general lessons, each capped at 80 lines. `work-files` is different: it is hand-maintained (the layout and rules for agent working files in `~/claude-work`) and is not a curate target.
+- Topic docs (`workflow`, `testing`, `communication`) hold general lessons, each capped at 80 lines. `work-files` is different: it is hand-maintained (the layout and rules for agent working files in `~/claude-work`) and is not a curate target.
 - While you work, Claude records general lessons with `bin/capture-lesson.sh` into `docs/_inbox.md` (local to each machine, not in git). A start-of-session reminder appears when 3 or more are pending.
 - Likewise, Claude records skill outcomes (a skill missed something, flagged wrongly, gave a wrong step or lacked an instruction) with `bin/capture-skill-outcome.sh` into `skill-inbox/<skill>.md` (local, not in git). Run `/improve-skill` to turn them into general edits of the skills: it shows each skill's diff and checks, and writes and commits one skill at a time only after you confirm. It takes no arguments; skip a skill at its prompt.
 - Run `/curate` to merge them into the topic docs. It shows a diff and writes lessons only after you confirm (before that it only pulls and commits a checkpoint of your own uncommitted edits to the docs). The promotion gate is defined in `skills/curate/SKILL.md`.
