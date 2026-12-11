@@ -69,7 +69,7 @@ if [ "$HOOK" = 1 ]; then
   if [ "$DRY" = 1 ]; then say "would: write $hook"; exit 0; fi
   line='"$(git rev-parse --show-toplevel)/install-dotfiles.sh" --scan || exit 1'
   if grep -qs 'install-dotfiles.sh' "$hook"; then say "already installed: $hook"; exit 0; fi
-  if [ -e "$hook" ]; then printf '%s\n' "$line" >> "$hook"; else printf '#!/bin/sh\n%s\n' "$line" > "$hook"; fi
+  if [ -e "$hook" ]; then printf '\n%s\n' "$line" >> "$hook"; else printf '#!/bin/sh\n%s\n' "$line" > "$hook"; fi
   chmod +x "$hook"
   say "installed: $hook"
   exit 0
@@ -172,6 +172,15 @@ if [ ! -e "$LOCAL" ]; then
     printf '# Machine-local zsh config. Not tracked. Per-machine settings (hosts, users, paths). Tokens and passwords go in ~/.zshrc.secrets.\n' > "$LOCAL"
     chmod 600 "$LOCAL"
     say "created: $LOCAL"
+  fi
+fi
+SECRETS="$HOME/.zshrc.secrets"
+if [ ! -e "$SECRETS" ]; then
+  if [ "$DRY" = 1 ]; then say "would: create $SECRETS"
+  else
+    printf '# Tokens and passwords, one `export NAME=value` per line. Not tracked; interactive shells only.\n' > "$SECRETS"
+    chmod 600 "$SECRETS"
+    say "created: $SECRETS"
   fi
 fi
 

@@ -38,5 +38,6 @@ export NVM_DIR="$HOME/.nvm"
 # --- Secrets (tokens, passwords): ~/.zshrc.secrets, untracked, read by interactive shells only ---
 # A program inherits the environment of the shell that starts it, so claude() starts Claude Code
 # without them (its Bash tool and MCP servers then never see them). `command claude` starts it with them.
+# Covers `claude` typed in an interactive zsh; one `export NAME=value` per line in ~/.zshrc.secrets.
 [ -f "$HOME/.zshrc.secrets" ] && . "$HOME/.zshrc.secrets"
-claude() ( unset -v $(sed -n 's/^[[:space:]]*export[[:space:]]\{1,\}\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$HOME/.zshrc.secrets" 2>/dev/null); command claude "$@" )
+claude() ( local -a n; n=(${(f)"$(sed -n 's/^[[:space:]]*export[[:space:]]\{1,\}\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$HOME/.zshrc.secrets" 2>/dev/null)"}); (( $#n )) && unset -v $n; command claude "$@" )

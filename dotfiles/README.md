@@ -18,8 +18,8 @@ cd ~/claude-config && ./install-dotfiles.sh
 
 ## Keeping credentials out
 
-- Put tokens and passwords in `~/.zshrc.secrets` (untracked, mode 600). `dotfiles/zshrc` sources it for interactive shells only, and its `claude()` function starts Claude Code without those variables, so Claude's shell commands and MCP servers never see them. Run `command claude` when a session really needs one.
-- Put other per-machine settings (hosts, user names, paths, the Claude login token) in `~/.zshrc.local`. The installer creates it (mode 600), and both `dotfiles/zshrc` and `dotfiles/zshenv` source it, so non-interactive shells see it too. Keep it to `export` lines, and never put a token or password in it.
+- Put tokens and passwords in `~/.zshrc.secrets` (untracked, mode 600; one `export NAME=value` per line). `dotfiles/zshrc` sources it for interactive shells only, and its `claude()` function starts Claude Code without those variables when you type `claude` in an interactive zsh, so its shell commands and MCP servers never see them. It does not cover `command claude` (use it when a session needs a secret), `nohup claude`, `env claude`, tmux or script launches, or a model that runs `zsh -ic env`; only the sandbox closes the last one.
+- Put other per-machine settings (hosts, user names, paths) in `~/.zshrc.local`. The installer creates it (mode 600), and both `dotfiles/zshrc` and `dotfiles/zshenv` source it, so non-interactive shells see it too. Keep it to `export` lines. The only tokens that belong there are the ones Claude Code or its own tools need, such as its login token and the Atlassian token for the Confluence and Jira skills; everything else goes in `~/.zshrc.secrets`.
 - `./install-dotfiles.sh --scan` checks `dotfiles/` for key and token patterns, private keys and URLs with embedded passwords, and warns about hardcoded home paths. The installer refuses to run if it finds anything.
 - `./install-dotfiles.sh --hook` installs a pre-commit hook that runs the scan. Run it once per clone.
 - The scan is pattern-based, so skim a diff before pushing. If a secret was ever committed, rotate it; deleting the file does not remove it from history.
