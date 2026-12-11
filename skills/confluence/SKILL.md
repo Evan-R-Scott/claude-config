@@ -14,7 +14,7 @@ Reads go through Atlassian's official `acli` when it is installed and logged in.
 ## Setup (once per machine)
 
 - Reads: `acli confluence auth login --web`, or `acli confluence auth login --site <site>.atlassian.net --email <email> --token < token.txt` (the token file is read from stdin so it never appears on a command line or in history; token from https://id.atlassian.com/manage-profile/security/api-tokens, without scopes).
-- Search, edit, create: set three environment variables, for example in the file your shell profile loads (such as `~/.zshrc.local`), with `chmod 600` on that file. `acli confluence auth` is a separate login from `acli jira auth`:
+- Search, edit, create: prefer the properties-file fallback below (no token in the environment). Alternative: set three environment variables in a file your shell profile loads, with `chmod 600` on it; then every command Claude runs can read the token, so use a Confluence-only token. `acli confluence auth` is a separate login from `acli jira auth`:
   `export ATLASSIAN_SITE=https://<site>.atlassian.net`, `export ATLASSIAN_EMAIL=<email>`, `export ATLASSIAN_API_TOKEN=<API token>`.
   Claude's shell must load them: put them in a file read by login shells (`~/.zprofile`, `~/.zshenv`, or a file those source), not only `.zshrc`. Check with `[ -n "$ATLASSIAN_API_TOKEN" ] && echo set` (never echo the value).
 - Fallback if the variables are unset: `~/.atlassian/confluence.properties` with `server=`, `user=`, `password=` (the token), one per line, `chmod 600`.

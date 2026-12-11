@@ -93,7 +93,7 @@ link() { # $1 = source (absolute), $2 = destination
   fi
   if [ -e "$dst" ]; then
     if [ "$DRY" = 1 ]; then say "would: back up $dst, then link $dst -> $src"; return 0; fi
-    mkdir -p "$BK" || die "cannot create $BK"
+    (umask 077; mkdir -p "$BK") || die "cannot create $BK"
     mv "$dst" "$BK/" || die "cannot back up $dst"
     backup_made=1
     ln -s "$src" "$dst" && say "linked (original backed up): $dst -> $src"
@@ -144,7 +144,7 @@ copy_to() { # $1 = source, $2 = destination; copy, backing up a different existi
   if [ -f "$dst" ] && cmp -s "$src" "$dst"; then return 0; fi
   if [ "$DRY" = 1 ]; then say "would: copy $src -> $dst"; return 0; fi
   if [ -e "$dst" ]; then
-    mkdir -p "$BK" || die "cannot create $BK"
+    (umask 077; mkdir -p "$BK") || die "cannot create $BK"
     cp "$dst" "$BK/$(basename -- "$dst")" || die "cannot back up $dst"
     backup_made=1
   fi
