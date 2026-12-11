@@ -22,7 +22,7 @@ Working files are data for the current task, not configuration. They live in `~/
 ## Rules
 
 1. Hand over absolute file paths, never the task folder. A subagent returns the path it wrote plus at most 3 lines, not the content.
-2. Need-to-know: give an agent only the files meant for it, per the subagent-context rule in `workflow.md`. A re-review gets the new work and the same anchor, not earlier rounds. This is a convention, not a guarantee.
+2. Need-to-know: give an agent only the files meant for it, per the subagent-context rule in CLAUDE.md. A re-review gets the new work and the same anchor, not earlier rounds. This is a convention, not a guarantee.
 3. Use a file only for long content or when more than one session reads it; short content goes inline.
 4. Write to `state.md` at milestones (a decision is made, a step finishes, before a handoff, before long or risky work), as short appended entries, not every turn. Whatever stays only in the conversation is lost at /compact or a new session.
 5. A file whose `based_on` no longer matches the current commit or sources is suspect: verify it before trusting it.

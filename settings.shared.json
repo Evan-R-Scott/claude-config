@@ -17,7 +17,6 @@
     ],
     "deny": [
       "Edit(//**/CHANGELOG.md)",
-      "Read(~/.zshrc.local)",
       "Read(~/.claude/.credentials.json)",
       "Read(//**/.env)",
       "Read(//**/.env.*)",
@@ -27,9 +26,11 @@
       "Read(~/.netrc)",
       "Read(~/.aws/**)",
       "Read(~/.docker/config.json)",
-      "Read(~/.zshrc.secrets)",
       "Read(~/.zshrc.*)",
-      "Read(~/.dotfiles-backups/**)"
+      "Read(~/.dotfiles-backups/**)",
+      "Read(~/.subversion/auth/**)",
+      "Read(~/.config/acli/**)",
+      "Read(~/.gnupg/**)"
     ],
     "ask": [
       "Bash(gh pr merge *)",
@@ -39,7 +40,8 @@
       "Bash(git push * -f*)",
       "Bash(git push * +*)",
       "Bash(git -C * push *)",
-      "Bash(git -c * push *)"
+      "Bash(git -c * push *)",
+      "Bash(gh pr merge)"
     ]
   },
   "hooks": {
