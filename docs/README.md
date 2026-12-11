@@ -63,3 +63,7 @@ Dates are UTC and inclusive. The figures are list-price estimates, not a bill, a
 - `./install-dotfiles.sh` is a separate installer for the shell and terminal config. See [../dotfiles/README.md](../dotfiles/README.md).
 - Claude Code ignores a symlinked `~/.claude/CLAUDE.md` in Cowork desktop sessions; the CLI is unaffected.
 - `./install.sh` backs up anything it replaces under `~/.claude/backups/` and prints the path.
+
+## Tests
+
+`tests/guards.sh` checks the guards against sample tool calls (`sh tests/guards.sh`); CI runs it on every push. It is not installed into `~/.claude`. New guard cases are written by an agent that has not seen the guard code (see `/curate`).
