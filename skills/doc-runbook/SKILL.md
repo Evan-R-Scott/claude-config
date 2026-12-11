@@ -5,8 +5,6 @@ metadata:
   version: "1.0.0"
   category: documentation
   tags: ["confluence", "runbook", "how-to", "documentation"]
-compatibility:
-  universal: true
 ---
 
 # Runbook doc

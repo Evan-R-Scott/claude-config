@@ -5,8 +5,6 @@ metadata:
   version: "3.0.0"
   category: devops
   tags: ["jira", "tickets", "context", "workflow"]
-compatibility:
-  universal: true
 ---
 
 # Jira

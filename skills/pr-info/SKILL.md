@@ -5,8 +5,6 @@ metadata:
   version: "2.0.0"
   category: devops
   tags: ["github", "pr", "review", "git", "workflow"]
-compatibility:
-  universal: true
 ---
 
 # PR Info

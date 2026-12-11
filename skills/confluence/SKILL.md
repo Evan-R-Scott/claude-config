@@ -5,8 +5,6 @@ metadata:
   version: "2.0.0"
   category: documentation
   tags: ["confluence", "atlassian", "wiki", "docs"]
-compatibility:
-  universal: true
 ---
 
 # Confluence
