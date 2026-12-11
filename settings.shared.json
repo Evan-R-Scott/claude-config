@@ -15,7 +15,12 @@
       "Bash(~/.claude/bin/cost-report.py *)"
     ],
     "deny": [
-      "Edit(//**/CHANGELOG.md)"
+      "Edit(//**/CHANGELOG.md)",
+      "Read(~/.zshrc.local)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(~/.ssh/**)"
     ]
   },
   "hooks": {
@@ -31,17 +36,7 @@
         ]
       },
       {
-        "matcher": "clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.claude/bin/work-check.sh\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "startup|resume|compact",
+        "matcher": "startup|resume|clear|compact",
         "hooks": [
           {
             "type": "command",
@@ -63,5 +58,6 @@
         ]
       }
     ]
-  }
+  },
+  "attribution": false
 }
