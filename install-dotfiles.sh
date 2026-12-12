@@ -65,7 +65,8 @@ if [ "$SCAN" = 1 ]; then scan; exit $?; fi
 
 if [ "$HOOK" = 1 ]; then
   [ -d "$ROOT/.git" ] || die "$ROOT is not a git repo"
-  hook="$ROOT/.git/hooks/pre-commit"
+  hp=$(git -C "$ROOT" rev-parse --git-path hooks); case $hp in /*) ;; *) hp=$ROOT/$hp ;; esac
+  hook="$hp/pre-commit"
   if [ "$DRY" = 1 ]; then say "would: write $hook"; exit 0; fi
   line='"$(git rev-parse --show-toplevel)/install-dotfiles.sh" --scan || exit 1'
   if grep -qs 'install-dotfiles.sh' "$hook"; then say "already installed: $hook"; exit 0; fi

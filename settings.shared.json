@@ -88,15 +88,16 @@
   "sandbox": {
     "enabled": true,
     "excludedCommands": [
-      "git *"
+      "git *",
+      "gh *",
+      "acli *",
+      "~/.claude/bin/capture-lesson.sh *",
+      "~/.claude/bin/capture-skill-outcome.sh *"
     ],
     "filesystem": {
-      "allowRead": [
-        "~/.config/gh",
-        "~/.config/acli"
-      ],
       "allowWrite": [
-        "~/claude-work"
+        "~/claude-work",
+        "~/claude-projects"
       ]
     },
     "network": {

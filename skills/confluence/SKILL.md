@@ -14,10 +14,7 @@ Reads go through Atlassian's official `acli` when it is installed and logged in.
 ## Setup (once per machine)
 
 - Reads: `acli confluence auth login --web`, or `acli confluence auth login --site <site>.atlassian.net --email <email> --token < token.txt` (the token file is read from stdin so it never appears on a command line or in history; token from https://id.atlassian.com/manage-profile/security/api-tokens, without scopes).
-- Search, edit, create: prefer the properties-file fallback below (no token in the environment). Alternative: set three environment variables in a file your shell profile loads, with `chmod 600` on it; then every command Claude runs can read the token, so use a Confluence-only token. `acli confluence auth` is a separate login from `acli jira auth`:
-  `export ATLASSIAN_SITE=https://<site>.atlassian.net`, `export ATLASSIAN_EMAIL=<email>`, `export ATLASSIAN_API_TOKEN=<API token>`.
-  Claude's shell must load them: put them in a file read by login shells (`~/.zprofile`, `~/.zshenv`, or a file those source), not only `.zshrc`. Check with `[ -n "$ATLASSIAN_API_TOKEN" ] && echo set` (never echo the value).
-- Fallback if the variables are unset: `~/.atlassian/confluence.properties` with `server=`, `user=`, `password=` (the token), one per line, `chmod 600`.
+- Search, edit, create: put the login in `~/.atlassian/confluence.properties` with `server=`, `user=` and `password=` (an API token, ideally Confluence-only), one per line, `chmod 600`. No token goes into the environment, so Claude's shell never carries it.
 - With neither, offer read-only help with `acli`, and show this setup for anything else. Never ask the user to paste a token into the conversation.
 
 ## Credentials in commands
@@ -30,7 +27,7 @@ get(){ [ -f "$p" ] && grep -E "^$1=" "$p" | head -1 | cut -d= -f2-; }
 S=${ATLASSIAN_SITE:-$(get server)}; S=${S%/}; S=${S%/wiki}; case $S in http*) ;; *) S=https://$S;; esac
 SCRATCH="${SCRATCH:-/tmp/confluence-$USER}"; mkdir -p "$SCRATCH" && chmod 700 "$SCRATCH"   # if the system prompt lists a scratchpad directory, set SCRATCH to it first
 [ -f "$p" ] && [ -n "$(find "$p" \( -perm -040 -o -perm -004 \) 2>/dev/null)" ] && echo "warning: $p is readable by others, run chmod 600 on it" >&2
-[ "$S" = https:// ] && echo "error: no site: set ATLASSIAN_SITE or run the dotfiles setup" >&2
+[ "$S" = https:// ] && echo "error: no site: create ~/.atlassian/confluence.properties" >&2
 cf(){ printf 'user = "%s:%s"\n' "${ATLASSIAN_EMAIL:-$(get user)}" "${ATLASSIAN_API_TOKEN:-$(get password)}" | curl -sS -K - -H 'Accept: application/json' -w '\nHTTP_STATUS:%{http_code}\n' "$@"; }
 ```
 

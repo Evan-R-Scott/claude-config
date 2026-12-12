@@ -172,7 +172,7 @@ Only when you were given a previous report: read `~/.claude/skills/review/refere
 
 ## Finish: save the report
 
-Write the complete report to `~/.claude/review-reports/review-<UTC timestamp>.md` (the timestamp from `date -u +%Y%m%dT%H%M%SZ`, taken before writing, because the file contains its own `Report file:` line) (create the directory with `mkdir -p -m 700`; it is outside the target and private) with the Write tool, and end your final message with the line `Report file: <that path>`. The saved file is the authoritative copy, used for the next re-check.
+Write the complete report to `~/claude-work/reviews/review-<UTC timestamp>.md` (the timestamp from `date -u +%Y%m%dT%H%M%SZ`, taken before writing, because the file contains its own `Report file:` line) (create the directory with `mkdir -p -m 700`; it is outside the target and private) with the Write tool, and end your final message with the line `Report file: <that path>`. The saved file is the authoritative copy, used for the next re-check.
 
 ## Rules
 

@@ -17,7 +17,7 @@ Find ROOT as in `/curate` step 0 (the repo behind the `~/.claude/CLAUDE.md` syml
 
 ## 1. Extract
 
-Run `python3 -I <this skill's folder>/extract.py <work>/msgs [--since D]`. Default `--since`: the date in `~/claude-work/<project>/_shared/history-audit-last` if it exists, else all history. Tell the user in one line what was covered and what was not: temp and scratch projects, subagent transcripts, assistant replies and tool output, other machines and the cloud, and anything Claude Code already deleted (it removes old transcripts after a retention period, 30 days by default, so audit at least monthly). Stop if there are no messages. Say how many chunk files there are (one strongest-model agent each) before launching.
+Run `python3 -I <this skill's folder>/extract.py <work>/msgs [--since D]`. Default `--since`: the date in `~/claude-work/<project>/_shared/history-audit-last` if it exists, else all history. Tell the user in one line what was covered and what was not: temp and scratch projects, subagent transcripts, assistant replies and tool output, other machines and the cloud, and anything Claude Code already deleted (it removes old transcripts after a retention period, 30 days by default, so audit at least monthly). Stop if there are no messages. Say how many chunk files there are (one Sonnet agent each) before launching.
 
 ## 2. Mine (parallel, Sonnet)
 
@@ -33,4 +33,4 @@ Show the ranked accepted list (change and target, one line each), the rejected c
 
 ## 5. Queue and finish
 
-For each approved item: a doc rule goes in with `ROOT/bin/capture-lesson.sh -- '<rule> | why: <reason>'`, a skill edit with `ROOT/bin/capture-skill-outcome.sh -- '<skill> | gap | <general cause>'` (a refused skill or a failed capture is reported, not forced). Write today's date to `~/claude-work/<project>/_shared/history-audit-last`. Tell the user to run `/curate` and `/improve-skill`.
+For each approved item: a doc rule goes in with `~/.claude/bin/capture-lesson.sh -- '<rule> | why: <reason>'`, a skill edit with `~/.claude/bin/capture-skill-outcome.sh -- '<skill> | gap | <general cause>'` (a refused skill or a failed capture is reported, not forced). Write today's date to `~/claude-work/<project>/_shared/history-audit-last`. Tell the user to run `/curate` and `/improve-skill`.
