@@ -100,8 +100,8 @@ c="full install into an empty HOME protects the repo's bin, skills, dotfiles, sh
 if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc: $(tail -3 "$OUT" | tr '\n' ' ')"
 elif sandbox_ok protected "$R"; then ok "$c"; else fail "$c" "$why"; fi
 
-c="first full install into an empty HOME prints no 'note:' line"
-if grep -q '^note:' "$OUT"; then fail "$c" "$(grep '^note:' "$OUT" | head -3 | tr '\n' ' ')"; else ok "$c"; fi
+c="first full install into an empty HOME does not claim the user changed their settings"
+if grep -q 'keeps its own value' "$OUT"; then fail "$c" "$(grep 'keeps its own value' "$OUT" | head -3 | tr '\n' ' ')"; else ok "$c"; fi
 
 c="second full install leaves settings.json unchanged (no duplicate denyWrite entries)"
 cp "$(settings)" "$WORK/settings.first" 2>/dev/null
@@ -111,8 +111,8 @@ elif ! cmp -s "$WORK/settings.first" "$(settings)"; then fail "$c" "settings.jso
 elif ! sandbox_ok protected "$R"; then fail "$c" "$why"
 else ok "$c"; fi
 
-c="second full install prints no 'note:' line and says 'settings: unchanged'"
-if grep -q '^note:' "$OUT"; then fail "$c" "$(grep '^note:' "$OUT" | head -3 | tr '\n' ' ')"
+c="second full install does not claim the user changed their settings and says 'settings: unchanged'"
+if grep -q 'keeps its own value' "$OUT"; then fail "$c" "$(grep 'keeps its own value' "$OUT" | head -3 | tr '\n' ' ')"
 elif ! grep -q 'settings: unchanged' "$OUT"; then fail "$c" "no 'settings: unchanged' line"
 else ok "$c"; fi
 
@@ -193,14 +193,14 @@ elif sandbox_ok keeps "$R" /srv/user-protected "~/user-scratch" /srv/user-data; 
 else fail "$c" "$why"; fi
 endhome
 
-c="a user's own different sandbox block makes the install print a 'note:' line about sandbox"
+c="a user's own different sandbox block makes the install say the user's own value was kept"
 newhome
 mkdir -p "$HOME/.claude"
 echo '{"sandbox": {"enabled": true, "filesystem": {"allowWrite": ["/srv/user-only"]}}}' >"$(settings)"
 inst
 if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc"
-elif grep '^note:' "$OUT" | grep -q sandbox; then ok "$c"
-else fail "$c" "no 'note:' line mentions sandbox: $(grep '^note:' "$OUT" | tr '\n' ' ')"; fi
+elif grep 'keeps its own value' "$OUT" | grep -q sandbox; then ok "$c"
+else fail "$c" "no 'note:' line mentions sandbox: $(grep 'keeps its own value' "$OUT" | tr '\n' ' ')"; fi
 endhome
 
 c="settings.json without a sandbox key gets the full shared sandbox block plus denyWrite"
