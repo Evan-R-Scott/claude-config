@@ -313,6 +313,7 @@ EOF
       else mkdir -p "$hooks" && printf '#!/bin/sh\n%s\n' "$line" > "$hooks/$h" && chmod +x "$hooks/$h" && say "installed: $hooks/$h"; fi
     done
   fi
+  { command -v bwrap >/dev/null 2>&1 && command -v socat >/dev/null 2>&1; } || say "note: the sandbox in settings.shared.json is inactive until you install its tools (Linux/WSL2: sudo apt-get install -y bubblewrap socat); until then commands run unsandboxed"
   if [ "$DRY" = 1 ]; then merge_settings dry || exit 1; else merge_settings apply || exit 1; fi
 fi
 

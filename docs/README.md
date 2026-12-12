@@ -69,3 +69,7 @@ Dates are UTC and inclusive. The figures are list-price estimates, not a bill, a
 `tests/guards.sh` checks the guards against sample tool calls, and `tests/install.sh` checks the installer and `work-clean.sh` in a throwaway home (`sh tests/guards.sh`, `sh tests/install.sh`); CI runs both on every push. It is not installed into `~/.claude`. New guard cases are written by an agent that has not seen the guard code (see `/curate`).
 
 Tip: `~/.claude` links into this clone, so whichever branch is checked out is your live global config. Keep the clone on `main` and develop in a worktree (`git worktree add ../claude-config-dev -b <task>`), then merge.
+
+## Sandbox
+
+`settings.shared.json` turns on Claude Code's Bash sandbox (needs `bubblewrap` and `socat` on Linux/WSL2; without them commands run unsandboxed). Bash commands can write only to the project and `~/claude-work`, reach only the listed hosts, and cannot read `~/.zshrc.secrets`. `git` runs outside it so the sandbox's placeholder files cannot reach a commit. Permission deny rules also bind sandboxed commands, so a tool that must read a denied credential or `.env` file fails until you add that path to `sandbox.filesystem.allowRead` in `~/.claude/settings.json`; add hosts your tools need to `sandbox.network.allowedDomains` there too (the installer never overwrites an existing `sandbox` block).

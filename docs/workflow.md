@@ -39,6 +39,5 @@ Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate;
 
 ## Finishing
 
-- List only the steps the user must take, in order, as complete copy-paste commands with real values (look them up, no placeholders), and do every follow-through step you can reach yourself. Why: a placeholder run as written fails, and leftover follow-through costs a round trip.
 - Re-read the plan or handoff and the remote state (branches, PRs; other sessions may have moved them), then name each open item with your recommended next step. Why: other sessions change state, so memory of it misreports what is open.
 - When a task finishes, tell the user it is a good moment for /clear before an unrelated task, or /compact if the next needs the context. Why: every request re-reads the whole context, so a finished task's context adds to later costs.
