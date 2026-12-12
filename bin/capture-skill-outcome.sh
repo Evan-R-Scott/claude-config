@@ -38,6 +38,6 @@ esac
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || exit 1
 sh "$here/skill-check.sh" eligible "$skill" || { echo "capture-skill-outcome: nothing written" >&2; exit 1; }
 root=$(CDPATH= cd -- "$here/.." && pwd -P) || exit 1
-dir=${SKILL_ROOT:-$root}/skill-inbox
+dir=${SKILL_ROOT:-$root}/inbox/skills
 mkdir -p "$dir" || exit 1
 printf -- '- %s | %s | %s\n' "$skill" "$kind" "$cause" >> "$dir/$skill.md"

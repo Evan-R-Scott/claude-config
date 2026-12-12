@@ -2,7 +2,7 @@
 # Rule: no agent co-author or "Generated with Claude Code" line in commits or PRs.
 # Only a command that itself runs a commit or PR command is checked (also behind env, time,
 # timeout, sudo, a brace group, then/do, KEY=val), so text that merely mentions the phrase
-# (a grep, a file being written) is not blocked. Not covered: code inside bash -c '...'.
+# (a grep, a file being written) is not blocked. Not covered: code inside bash -c '...', commands run through xargs, and -F / --body-file message files.
 [ "$GUARD_TOOL" = Bash ] || exit 0
 text=$(cat)
 start='(^|[;&|({]|[[:space:]](then|do|else)[[:space:]])[[:space:]]*'

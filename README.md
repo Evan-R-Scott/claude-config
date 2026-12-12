@@ -1,12 +1,12 @@
 # claude-config
 
-My portable Claude Code setup: global instructions, on-demand docs, generic skills, and a loop that turns lessons from sessions into those docs.
+My portable Claude Code setup: global instructions, generic skills (including the rule skills that load on demand), and a loop that turns lessons from sessions into those rules.
 
 ## What is in it
 
 | Part | What it is | Install | Options |
 |---|---|---|---|
-| Claude Code setup | Global instructions, docs, skills, shared settings | `./install.sh` | `./install.sh --help` |
+| Claude Code setup | Global instructions, skills, shared settings | `./install.sh` | `./install.sh --help` |
 | Skills | Plan, review, PR, Jira, Confluence and doc-writing skills | included above | `./install.sh --list` shows each skill, what it does and what it needs |
 | Shell and terminal | zsh and WezTerm config (optional) | `./install-dotfiles.sh` | `./install-dotfiles.sh --help` |
 
@@ -22,7 +22,7 @@ Both scripts take `--dry-run` to preview and change nothing.
 
 ## Keeping it up to date
 
-Claude captures lessons by itself. The few manual steps (`/curate`, `/improve-skill`, cleanup, updating another laptop) are in the routine table in [docs/README.md](docs/README.md#maintenance-routine).
+Claude captures lessons by itself. The few manual steps (`/curate`, `/improve-skill`, cleanup, updating another laptop with `git pull` then `./install.sh`) are in the routine table in [docs/README.md](docs/README.md#maintenance-routine).
 
 ## Learn more
 

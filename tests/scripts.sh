@@ -18,7 +18,7 @@ mkdir "$WORK/repo" && cp -a "$SRC/." "$WORK/repo" 2>/dev/null
 R=$WORK/repo
 OUT=$WORK/out
 # Start from empty inboxes (the copy may carry this machine's pending entries).
-rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/skill-inbox"
+rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/inbox/skills"
 unset CLAUDE_CONFIG_DIR WSL_DISTRO_NAME WSL_INTEROP WSLENV
 mkdir "$WORK/stub"
 for t in cmd.exe powershell.exe pwsh.exe wslpath wslvar wslview; do
@@ -179,8 +179,8 @@ endhome
 # ------------------------------------------------------------ capture-skill-outcome.sh
 
 newhome
-O=$R/skill-inbox
-c="capture-skill-outcome creates skill-inbox/<skill>.md and appends the entry"
+O=$R/inbox/skills
+c="capture-skill-outcome creates inbox/skills/<skill>.md and appends the entry"
 outcome -- 'review | gap | lacked a step for X'
 if [ "$rc" -eq 0 ] && [ "$(lines "$O/review.md")" -eq 1 ] && grep -qF 'review | gap | lacked a step for X' "$O/review.md"
 then ok "$c"; else fail "$c" "exit $rc: $(head -2 "$OUT" | tr '\n' ' ')"; fi
@@ -198,7 +198,7 @@ rejects outcome "$O/x" "-- 'review | bogus | x'" "-- 'review | GAP | x'" "-- 'no
   "-- 'review | gap'" "-- 'review | gap | '" "-- ' | gap | x'" "-- ''" "--" ""
 if [ -z "$bad" ]; then ok "$c"; else fail "$c" "accepted:$bad"; fi
 
-c="capture-skill-outcome never writes outside skill-inbox/ for a skill name with path characters"
+c="capture-skill-outcome never writes outside inbox/skills/ for a skill name with path characters"
 touch "$WORK/marker"
 before=$(snapshot "$O")
 for s in '../review' '../../escaped' 'review/../review' '../docs/x' "$WORK/abs" '.' '..'; do

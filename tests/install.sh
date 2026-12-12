@@ -90,6 +90,12 @@ for p in sys.argv[2:]:
             for x in hooks(spec):
                 if x not in t:
                     errs.append("missing hook %s" % (x,))
+        elif k == "sandbox":
+            got = json.loads(json.dumps(res.get(k)))
+            if isinstance(got, dict):
+                got.get("filesystem", {}).pop("denyWrite", None)  # added by the installer for the repo's own files
+            if got != v:
+                errs.append("key %s differs" % k)
         elif res.get(k) != v:
             errs.append("key %s differs" % k)
 print("; ".join(errs))

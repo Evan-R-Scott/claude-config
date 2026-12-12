@@ -24,3 +24,5 @@ jobs:
         run: sh tests/scripts.sh
       - name: Bin script tests
         run: sh tests/bin.sh
+      - name: Sandbox and skill-link tests
+        run: sh tests/upgrade.sh

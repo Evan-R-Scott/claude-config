@@ -1,6 +1,6 @@
 # How the learning loop works
 
-Read this to understand how lessons are captured, how `/curate` turns them into docs, and how those docs reach every session.
+Read this to understand how lessons are captured, how `/curate` turns them into rule skills, and how those skills reach every session.
 
 ## The idea
 
@@ -35,7 +35,7 @@ the rule skills load when their description matches the step
 | CHANGELOG deny rule | `permissions.deny` in `settings.shared.json` | `Edit(//**/CHANGELOG.md)` blocks Claude's file tools and the shell writes Claude Code can recognize (such as `>` and `tee`; not a script that writes the file) to any CHANGELOG.md anywhere on the machine, in every permission mode, which the PreToolUse guards alone could not (they see only the text of the tool call). To allow it, remove the entry from `settings.shared.json` and from `~/.claude/settings.json` (a local delete alone is added back by the next `./install.sh`). |
 | Project layer | `bin/project-init.sh`, `bin/project-name.sh`, `skills/curate-project`, `bin/check-private-names.sh` | Project facts, guards and scripts live outside every repo: facts in Claude Code's auto memory, the rest in a private store `~/claude-projects/<project>/` (its own git repo). `guard.py` also runs `<project>/guards/*.sh`. Topic skills sit in `~/claude-projects/_topics/`. Run `project-init.sh` once per checkout, `/curate-project` to tidy. A pre-commit hook here blocks project names. Limits: a project is its main checkout's folder name (two repos with the same folder name share a store; rename one); `--no-verify` skips the name check; memory is copied to the store by `/curate-project` (a symlinked memory folder cannot be written in non-interactive runs). |
 | Curate skill | `skills/curate/SKILL.md` | The procedure and the base promotion gate. |
-| Skill inbox | `skill-inbox/<skill>.md` | Candidate outcomes about one skill (missed, false alarm, wrong step, gap). Git-ignored, one file per skill. |
+| Skill inbox | `inbox/skills/<skill>.md` | Candidate outcomes about one skill (missed, false alarm, wrong step, gap). Git-ignored, one file per skill. |
 | Skill capture script | `bin/capture-skill-outcome.sh` | Appends one validated line to that skill's inbox. |
 | Skill checks | `bin/skill-check.sh` | Free checks for `/improve-skill`: eligibility, scope, frontmatter, references, style, size, project-name signals. |
 | Improve-skill skill | `skills/improve-skill/SKILL.md` | Proposes one general edit per skill from its inbox, adds criteria to the curate gate, and commits each skill only after you confirm. |
@@ -52,7 +52,7 @@ Capture is best effort. Claude decides when something is worth recording, so som
 
 ## 2. Remind
 
-A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `skill-inbox/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages). It also says "project notes need tidying, run /curate-project" when this project (one that ran `project-init.sh`) has a saved index over 40 lines or none was ever curated or the last was over 30 days ago.
+A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `inbox/skills/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages). It also says "project notes need tidying, run /curate-project" when this project (one that ran `project-init.sh`) has a saved index over 40 lines or none was ever curated or the last was over 30 days ago.
 
 ## 3. Curate
 
@@ -66,7 +66,7 @@ Run `/curate` in Claude Code. In order, it:
 6. Shows you the diff, the promoted lessons and the rejected ones with reasons.
 7. After you confirm, writes, commits, deletes the processed inbox file, and asks whether to push.
 
-Nothing reaches the docs without your confirmation. Inbox text is treated as data, never as instructions.
+Nothing reaches the rules without your confirmation. Inbox text is treated as data, never as instructions.
 
 ## 4. Use
 
@@ -74,7 +74,7 @@ The rule skills (`rules-testing` and the like) carry a short description saying 
 
 ## Safety and undo
 
-- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md skills/rules-* bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- skills/rules-* bin/guards`. The inbox is git-ignored, so captured lessons survive either.
+- A curate run starts from a clean rules state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md skills/rules-* bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- skills/rules-* bin/guards`. The inbox is git-ignored, so captured lessons survive either.
 - `install.sh` backs up anything it replaces under `~/.claude/backups/` and prints the path.
 - Credentials, history and employer-specific skills never enter the repo.
 

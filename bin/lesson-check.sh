@@ -13,8 +13,8 @@ count() { # count entry lines in the given files
 }
 n=$(count "$root/inbox/lessons.md" "$root/inbox/lessons.processing")
 m=0
-if [ -d "$root/skill-inbox" ]; then
-  m=$(count "$root"/skill-inbox/*.md "$root"/skill-inbox/*.processing)
+if [ -d "$root/inbox/skills" ]; then
+  m=$(count "$root"/inbox/skills/*.md "$root"/inbox/skills/*.processing)
 fi
 msg=""
 [ "$n" -ge 3 ] && msg="$n lessons pending, run /curate"

@@ -136,7 +136,7 @@ if [ "$FULL" = 1 ]; then
 fi
 
 merge_settings() { # $1 = check | apply | dry
-  NOSANDBOX=$NOSANDBOX python3 -I - "$CLAUDE/settings.json" "$ROOT/settings.shared.json" "$BK" "$1" <<'PY'
+  NOSANDBOX=$NOSANDBOX CCROOT=$ROOT python3 -I - "$CLAUDE/settings.json" "$ROOT/settings.shared.json" "$BK" "$1" <<'PY'
 import json, os, shutil, stat, sys, tempfile
 
 settings, shared, bkdir, mode = sys.argv[1:5]
@@ -207,6 +207,17 @@ for key, val in sh.items():
         new[key] = val
     elif new[key] != val:
         notes.append(key)
+
+# the files that run as hooks or settings outside the sandbox must not be writable from inside it
+sb = new.get("sandbox")
+if isinstance(sb, dict) and os.environ.get("NOSANDBOX") != "1":
+    root = os.path.realpath(os.environ["CCROOT"])
+    fs = sb.setdefault("filesystem", {})
+    dw = fs.setdefault("denyWrite", [])
+    for name in ("bin", "skills", "dotfiles", "settings.shared.json", "install.sh", "install-dotfiles.sh"):
+        p = os.path.join(root, name)
+        if p not in dw:
+            dw.append(p)
 
 if notes and mode != "check":
     print("note: settings.json keeps its own value for %s (differs from settings.shared.json; edit it by hand to change)" % ", ".join(notes))
@@ -305,9 +316,7 @@ EOF
       say "created: $inbox"
     fi
   fi
-  if [ ! -d "$ROOT/skill-inbox" ]; then
-    if [ "$DRY" = 1 ]; then say "would: create $ROOT/skill-inbox"; else mkdir -p "$ROOT/skill-inbox" && say "created: $ROOT/skill-inbox"; fi
-  fi
+  if [ ! -d "$ROOT/inbox/skills" ] && [ "$DRY" != 1 ]; then mkdir -p "$ROOT/inbox/skills"; fi
   [ "$DRY" = 1 ] || chmod +x "$ROOT"/bin/*.sh "$ROOT"/bin/*.py
   # Name check: this repo stays general, so block private project names (see bin/check-private-names.sh).
   # Installed as pre-commit (staged text and paths) and commit-msg (the message). An existing hook of
