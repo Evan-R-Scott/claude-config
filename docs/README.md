@@ -66,7 +66,7 @@ Dates are UTC and inclusive. The figures are list-price estimates, not a bill, a
 
 ## Tests
 
-`tests/guards.sh` checks the guards against sample tool calls, and `tests/install.sh` checks the installer and `work-clean.sh` in a throwaway home, and `tests/scripts.sh` checks the capture scripts, `--no-sandbox` and `install-dotfiles.sh` (`sh tests/guards.sh`, `sh tests/install.sh`, `sh tests/scripts.sh`); CI runs all three on every push. The tests stay in the repo clone: the installer never copies or links them into `~/.claude`. New guard cases are written by an agent that has not seen the guard code (see `/curate`).
+`tests/guards.sh` checks the guards against sample tool calls, and `tests/install.sh` checks the installer and `work-clean.sh` in a throwaway home, and `tests/scripts.sh` checks the capture scripts, `--no-sandbox` and `install-dotfiles.sh`, and `tests/bin.sh` checks the session hooks, the private-name gate and the project scripts (`sh tests/<name>.sh`); CI runs all four on every push. The tests stay in the repo clone: the installer never copies or links them into `~/.claude`. New guard cases are written by an agent that has not seen the guard code (see `/curate`).
 
 Tip: `~/.claude` links into this clone, so whichever branch is checked out is your live global config. Keep the clone on `main` and develop in a worktree (`git worktree add ../claude-config-dev -b <task>`), then merge.
 
