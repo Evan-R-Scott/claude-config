@@ -53,7 +53,7 @@ For every entry that passes the gate, first ask: can a script check this mechani
 
 ## 4. Merge
 
-- Merge only into the topic rule skills: `skills/rules-workflow/SKILL.md`, `rules-testing`, `rules-communication`, and any this skill adds (keep each one's frontmatter; its description decides when it loads). `docs/README.md` and `docs/guide/` are for people and are never merge targets.
+- Merge only into the topic rule skills (never `rules-work-files`, which is hand-maintained): `skills/rules-workflow/SKILL.md`, `rules-testing`, `rules-communication`, and any this skill adds (keep each one's frontmatter; its description decides when it loads). `docs/README.md` and `docs/guide/` are for people and are never merge targets.
 - Pick the right topic rule skill; add a new rules-* skill only when none fits, with a description saying when it applies.
 - Rewrite in place: merge duplicates, resolve contradictions by rewriting the rule (never keep both; when an entry contradicts a rule, show both in the confirmation and let the user pick which stands), prune rules that are obsolete or too specific. No dates, no changelog lines.
 - Each topic rule skill stays at or under 80 lines, each rule one or two sentences with its reason. Over the cap: first merge duplicates, then look for a natural split into a more granular rules-* skill (with its own description) and split when one exists; do not drop a rule that still earns its place just to fit; do prune what is obsolete, wrong, or already done by a capable model without being told, and re-check existing rules against that bar on every run, not only new ones. If no good split exists, tell the user instead of cutting.

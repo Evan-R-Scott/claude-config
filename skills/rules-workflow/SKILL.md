@@ -32,7 +32,7 @@ Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate;
 
 - Delegate wide codebase sweeps and log analysis to subagents; do not delegate a lookup you can run in a few calls. Why: it keeps the main context clean without paying for needless handoffs.
 - Match the model to the difficulty: give routine search or check agents a cheaper model when their definition sets none, and leave a definition's own model alone. Why: an unset model inherits the main one.
-- Hand work to subagents as files under `~/claude-work/<project>/<task>/`, pass absolute paths and take back a path plus a few lines. Layout: `~/.claude/docs/work-files.md`. Why: files survive /compact and cost fewer tokens than regenerated text.
+- Hand work to subagents as files under `~/claude-work/<project>/<task>/`, pass absolute paths and take back a path plus a few lines. Layout: `~/.claude/skills/rules-work-files/SKILL.md`. Why: files survive /compact and cost fewer tokens than regenerated text.
 - Run independent jobs in parallel with unbuffered output, and stop each agent or job once its result is in or superseded. Why: independent jobs finish in about the time of the slowest.
 - Use git worktrees when they help parallel work, and name every branch and worktree folder after its task (a short slug), never with words like claude, agent or worktree. Why: teammates read branch names and PR titles as ordinary task names.
 
