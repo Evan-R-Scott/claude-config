@@ -160,7 +160,7 @@ if exists:
 new = json.loads(json.dumps(cur))
 notes = []
 root = os.path.realpath(os.environ["CCROOT"])
-DENY = [os.path.join(root, n) for n in ("bin", "skills", "dotfiles", "settings.shared.json", "install.sh", "install-dotfiles.sh")]
+DENY = [os.path.join(root, n) for n in ("bin", "skills", "dotfiles", "vendor", ".git", "CLAUDE.md", "settings.shared.json", "install.sh", "install-dotfiles.sh")]
 ALLOW = [os.path.join(root, "inbox")]
 
 def strip_added(sb):
