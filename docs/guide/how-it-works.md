@@ -27,7 +27,7 @@ the rule skills load when their description matches the step
 | Piece | Where | Job |
 |---|---|---|
 | `CLAUDE.md` | repo root, linked to `~/.claude/CLAUDE.md` | Always-loaded rules, the capture rule. Kept lean. |
-| Rule skills | `skills/rules-workflow`, `rules-testing`, `rules-communication` | General lessons, each capped at 80 lines, rewritten in place. Claude loads one when its description matches the step. |
+| Rule skills | `skills/rules-*` (workflow, testing, communication, and any curate splits off) | General lessons, each capped at 80 lines, rewritten in place. Claude loads one when its description matches the step. |
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending, or when this project's saved notes need tidying. |
@@ -39,7 +39,7 @@ the rule skills load when their description matches the step
 | Skill capture script | `bin/capture-skill-outcome.sh` | Appends one validated line to that skill's inbox. |
 | Skill checks | `bin/skill-check.sh` | Free checks for `/improve-skill`: eligibility, scope, frontmatter, references, style, size, project-name signals. |
 | Improve-skill skill | `skills/improve-skill/SKILL.md` | Proposes one general edit per skill from its inbox, adds criteria to the curate gate, and commits each skill only after you confirm. |
-| Work files | `docs/work-files.md`, `bin/work-check.sh`, `bin/work-clean.sh` | Where agent plans, reviews and handoffs live (`~/claude-work`, not in git), the hook that lists active tasks, and the cleanup script. |
+| Work files | `skills/rules-work-files`, `bin/work-check.sh`, `bin/work-clean.sh` | Where agent plans, reviews and handoffs live (`~/claude-work`, not in git), the hook that lists active tasks, and the cleanup script. |
 | Installer | `install.sh` | Links these into `~/.claude` and merges the shared settings. |
 
 `docs/README.md` and this guide are for people. `/curate` never merges lessons into them.
@@ -80,7 +80,7 @@ The rule skills (`rules-testing` and the like) carry a short description saying 
 
 ## Working files
 
-Separate from the learning loop: plans, reviews, findings and handoffs for the current task live in `~/claude-work/<project>/<task>/`, outside every repo. Agents pass each other file paths instead of pasted text. A session-start hook lists the project's active tasks, and `bin/work-clean.sh` deletes finished or idle ones after you read its dry run. Nothing there is promoted to the rules automatically. See [work-files.md](../work-files.md).
+Separate from the learning loop: plans, reviews, findings and handoffs for the current task live in `~/claude-work/<project>/<task>/`, outside every repo. Agents pass each other file paths instead of pasted text. A session-start hook lists the project's active tasks, and `bin/work-clean.sh` deletes finished or idle ones after you read its dry run. Nothing there is promoted to the rules automatically. See [rules-work-files](../../skills/rules-work-files/SKILL.md).
 
 ## Limits
 

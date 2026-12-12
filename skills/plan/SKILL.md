@@ -96,6 +96,6 @@ Always present: Summary, Implementation Steps, Testing and Validation, Documenta
 
 ## Step 7: Present and wait for approval
 
-Write the plan to `~/claude-work/<project>/<task>/plan-<n>.md` (layout in `~/.claude/docs/work-files.md`; the user's named file wins). For a non-trivial plan have a fresh agent on the strongest model review it, given only the goal and the plan path, and revise it. Show the user the summary, the open questions and the path, not the whole plan. Ask whether to proceed or revise (if you cannot ask, list the open questions instead and stop). Do not start implementation until the user explicitly approves. If the user requests changes: revise relevant sections, re-run affected web searches if the change materially alters the design, present updated plan.
+Write the plan to `~/claude-work/<project>/<task>/plan-<n>.md` (layout in `~/.claude/skills/rules-work-files/SKILL.md`; the user's named file wins). For a non-trivial plan have a fresh agent on the strongest model review it, given only the goal and the plan path, and revise it. Show the user the summary, the open questions and the path, not the whole plan. Ask whether to proceed or revise (if you cannot ask, list the open questions instead and stop). Do not start implementation until the user explicitly approves. If the user requests changes: revise relevant sections, re-run affected web searches if the change materially alters the design, present updated plan.
 
 ---

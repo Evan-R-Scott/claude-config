@@ -7,7 +7,7 @@
 # A task is <project>/<task>/ holding a state.md with a line "status: active|done|abandoned"
 # in its first 10 lines. Eligible: done or abandoned (any age), or no file changed in 14 days.
 # Folders without a valid state.md, names outside [a-z0-9-], symlinks and _shared are never touched.
-# See docs/work-files.md.
+# See skills/rules-work-files/SKILL.md.
 
 mode=list
 case ${1:-} in

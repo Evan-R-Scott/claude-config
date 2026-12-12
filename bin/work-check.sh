@@ -1,7 +1,7 @@
 #!/bin/sh
 # SessionStart hook: tell the model where working files live, which tasks of this project are active,
 # and when finished or idle tasks are waiting for cleanup. Plain text on stdout; silent when idle.
-# See docs/work-files.md.
+# See skills/rules-work-files/SKILL.md.
 clean=$(dirname -- "$0")/work-clean.sh
 [ -x "$clean" ] || exit 0
 active=$("$clean" --active 2>/dev/null)

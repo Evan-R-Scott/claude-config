@@ -1,6 +1,11 @@
+---
+name: rules-work-files
+description: "Where agent working files live and what they contain: layout, state.md, handoff and cleanup rules. Use before handing work to a subagent or another session, or before writing a plan, review, finding or handoff that more than one session will read."
+---
+
 # Work files
 
-Hand-maintained, not a /curate target. Read this before handing work to a subagent or another session, or before writing a plan, review, finding or handoff that more than one session will read.
+Hand-maintained, not a /curate target. Applies when handing work to a subagent or another session, or or when writing a plan, review, finding or handoff that more than one session will read.
 
 Working files are data for the current task, not configuration. They live in `~/claude-work`, outside every repository and outside `~/.claude`, so they are never committed or synced. Lessons that apply everywhere go through the learning loop instead.
 

@@ -30,7 +30,7 @@ Keep terminal output minimal. No narrating routine steps or restating plans and 
 
 ## Work files
 
-Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text. Layout and rules: `~/.claude/docs/work-files.md`.
+Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text. Layout and rules: the `rules-work-files` skill.
 
 ## Learning loop
 
