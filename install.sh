@@ -4,6 +4,7 @@
 #   ./install.sh plan review     only the named skills (and what they require); symlinks only
 #   ./install.sh --list          list skills, what each does and what it requires
 #   ./install.sh --dry-run ...   print what would happen, change nothing
+#   ./install.sh --no-sandbox    full install without adding the sandbox settings (they are on by default)
 #   ./install.sh --update        pull the latest of vendored skills (git submodules); nothing else changes
 # Needs: sh. The full install also needs python3 (settings merge).
 
@@ -12,6 +13,7 @@ CLAUDE="$HOME/.claude"
 TS=$(date +%Y%m%d-%H%M%S)
 BK="$CLAUDE/backups/claude-config-$TS"
 DRY=0
+NOSANDBOX=0
 LIST=0
 UPDATE=0
 NAMES=""
@@ -20,6 +22,7 @@ for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
     --list) LIST=1 ;;
+    --no-sandbox) NOSANDBOX=1 ;;
     --update) UPDATE=1 ;;
     -h|--help) awk 'NR == 1 { next } /^#/ { print; next } { exit }' "$0"; exit 0 ;;
     -*) echo "unknown option: $a" >&2; exit 2 ;;
@@ -133,7 +136,7 @@ if [ "$FULL" = 1 ]; then
 fi
 
 merge_settings() { # $1 = check | apply | dry
-  python3 -I - "$CLAUDE/settings.json" "$ROOT/settings.shared.json" "$BK" "$1" <<'PY'
+  NOSANDBOX=$NOSANDBOX python3 -I - "$CLAUDE/settings.json" "$ROOT/settings.shared.json" "$BK" "$1" <<'PY'
 import json, os, shutil, stat, sys, tempfile
 
 settings, shared, bkdir, mode = sys.argv[1:5]
@@ -158,6 +161,8 @@ new = json.loads(json.dumps(cur))
 notes = []
 
 for key, val in sh.items():
+    if key == "sandbox" and os.environ.get("NOSANDBOX") == "1":
+        continue
     if key == "permissions" and isinstance(val, dict):
         perms = new.setdefault("permissions", {})
         for lk, items in val.items():
