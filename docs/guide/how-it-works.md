@@ -27,7 +27,7 @@ CLAUDE.md "Read on demand" list sends future sessions to the right doc before th
 | Piece | Where | Job |
 |---|---|---|
 | `CLAUDE.md` | repo root, linked to `~/.claude/CLAUDE.md` | Always-loaded rules, the "Read on demand" list, the capture rule. Kept lean. |
-| Topic docs | `docs/workflow.md`, `testing.md`, `communication.md`, `git.md` | General lessons, each capped at 80 lines, rewritten in place. Read before the matching action. |
+| Topic docs | `docs/workflow.md`, `testing.md`, `communication.md` | General lessons, each capped at 80 lines, rewritten in place. Read before the matching action. |
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending, or when this project's saved notes need tidying. |

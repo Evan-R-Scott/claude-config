@@ -124,7 +124,7 @@ if [ "$rc" -eq 0 ]; then ok "$c"; else fail "$c" "exit $rc: $(tail -3 "$OUT" | t
 c="full install links CLAUDE.md, docs, bin and every skill into ~/.claude"
 miss=
 [ -L "$HOME/.claude/CLAUDE.md" ] && links_to_repo CLAUDE.md || miss="$miss CLAUDE.md"
-for p in docs/workflow.md docs/testing.md docs/communication.md docs/git.md docs/work-files.md \
+for p in docs/workflow.md docs/testing.md docs/communication.md docs/work-files.md \
   bin/work-clean.sh bin/work-check.sh bin/capture-lesson.sh bin/capture-skill-outcome.sh \
   bin/lesson-check.sh bin/guard.py bin/statusline.py bin/cost-report.py; do
   links_to_repo "$p" || miss="$miss $p"

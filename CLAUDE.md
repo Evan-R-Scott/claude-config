@@ -12,6 +12,9 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 - Never add an agent name as co-author, or a "Generated with Claude Code" line, to commits or PR descriptions.
 - Never manually modify CHANGELOG.md or files marked auto-generated.
+- Merge a pull request with rebase, never squash (`gh pr merge <n> --rebase --delete-branch`), and only after the user's explicit yes with the required checks green. Why: each commit lands as written, and a merge is outward-facing and hard to undo.
+- Write every commit message as the final one, commit in small logical blocks, and clean the branch history (fixups, reverts of your own work) before merging; never squash or amend a branch into one large commit. Why: a rebase merge cannot hide a messy commit.
+- Before pushing or opening a pull request, run review loops on the local changes until you are satisfied, so others only see reviewed work. Why: a finding that arrives after the checks passed forces a slow re-run.
 
 ## Always
 
@@ -32,7 +35,6 @@ Read the file BEFORE the action, not after.
 - Making a technical or design decision, planning, delegating, reviewing or finishing work, or revising a file the user also edits: `~/.claude/docs/workflow.md`
 - Fixing a bug, writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
 - Writing or editing a README, docs, a CLAUDE.md or a skill (skills in `~/.claude/skills` are general, never company or project specific; see the rule in that doc): `~/.claude/docs/communication.md`
-- Committing, opening or merging a pull request, or cleaning a branch's commits before one: `~/.claude/docs/git.md`
 
 ## Work files
 
