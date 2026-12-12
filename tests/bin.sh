@@ -22,7 +22,7 @@ unset CLAUDE_CONFIG_DIR GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 G() { git -c user.name=test -c user.email=test@example.com -c core.hooksPath=/dev/null "$@"; }
 # Start from empty inboxes and a clean tree in the copy (skill-check compares against git). A
 # worktree's .git is a file pointing into the real repo; give the copy its own repo instead.
-rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/skill-inbox"
+rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/inbox/skills"
 [ -d "$R/.git" ] || { rm -f "$R/.git" && git init -q "$R"; } || exit 1
 G -C "$R" add -A >/dev/null 2>&1
 G -C "$R" commit -qm 'test base' >/dev/null 2>&1
@@ -304,7 +304,7 @@ lesson 'Only one | why: one'
 run "$LC"
 m=$(msgof)
 if [ "$rc" -eq 0 ] && [ "$m" = "3 skill outcomes pending, run /improve-skill" ]; then ok "$c"; else fail "$c" "exit $rc: $m"; fi
-rm -rf "$R/skill-inbox" "$R/inbox/lessons.md"
+rm -rf "$R/inbox/skills" "$R/inbox/lessons.md"
 
 c="lesson-check says project notes need tidying for an initialized project with an index over 40 lines"
 mkrepo Proj

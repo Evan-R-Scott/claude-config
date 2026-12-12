@@ -14,7 +14,7 @@ Reads go through Atlassian's official `acli` when it is installed and logged in.
 ## Setup (once per machine)
 
 - Reads: `acli confluence auth login --web`, or `acli confluence auth login --site <site>.atlassian.net --email <email> --token < token.txt` (the token file is read from stdin so it never appears on a command line or in history; token from https://id.atlassian.com/manage-profile/security/api-tokens, without scopes).
-- Search, edit, create: put the login in `~/.atlassian/confluence.properties` with `server=`, `user=` and `password=` (an API token, ideally Confluence-only), one per line, `chmod 600`. No token goes into the environment, so Claude's shell never carries it.
+- Search, edit, create: put the login in `~/.atlassian/confluence.properties` with `server=`, `user=` and `password=` (an API token, ideally Confluence-only), one per line, `chmod 600`. No token goes into the environment, so Claude's shell does not inherit it. The file itself is readable by Claude's tools, so keep it Confluence-only and revocable.
 - With neither, offer read-only help with `acli`, and show this setup for anything else. Never ask the user to paste a token into the conversation.
 
 ## Credentials in commands

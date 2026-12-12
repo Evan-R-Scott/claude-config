@@ -64,7 +64,7 @@ scan() {
 if [ "$SCAN" = 1 ]; then scan; exit $?; fi
 
 if [ "$HOOK" = 1 ]; then
-  [ -d "$ROOT/.git" ] || die "$ROOT is not a git repo"
+  git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1 || die "$ROOT is not a git repo"
   hp=$(git -C "$ROOT" rev-parse --git-path hooks); case $hp in /*) ;; *) hp=$ROOT/$hp ;; esac
   hook="$hp/pre-commit"
   if [ "$DRY" = 1 ]; then say "would: write $hook"; exit 0; fi

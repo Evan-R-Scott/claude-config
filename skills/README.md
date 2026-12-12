@@ -9,7 +9,7 @@ Everything in this folder is a general skill meant to work across projects and c
 
 ## Improving skills
 
-- Outcomes about a skill are captured with `bin/capture-skill-outcome.sh` into `skill-inbox/<skill>.md` (git-ignored) and applied by `/improve-skill`, which shows a diff per skill and waits for confirmation. Edits must be general rules that hold across task types, not fixes for one case.
+- Outcomes about a skill are captured with `bin/capture-skill-outcome.sh` into `inbox/skills/<skill>.md` (git-ignored) and applied by `/improve-skill`, which shows a diff per skill and waits for confirmation. Edits must be general rules that hold across task types, not fixes for one case.
 - A skill can opt out of `/improve-skill` with `improvable: false` under its `metadata:` block in the frontmatter, next to `version`. The exact form only: LF line endings and no trailing comment on that line. A symlinked (vendored) skill is never improved.
 
 ## Naming tells the two kinds apart

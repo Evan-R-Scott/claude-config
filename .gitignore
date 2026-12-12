@@ -2,6 +2,5 @@
 *Zone.Identifier
 .zshrc.local
 *.local
-skill-inbox/
 inbox/
 __pycache__/
