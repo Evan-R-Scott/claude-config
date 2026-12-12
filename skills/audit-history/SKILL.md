@@ -19,7 +19,7 @@ Find ROOT as in `/curate` step 0 (the repo behind the `~/.claude/CLAUDE.md` syml
 
 Run `python3 -I <this skill's folder>/extract.py <work>/msgs [--since D]`. Default `--since`: the date in `~/claude-work/<project>/_shared/history-audit-last` if it exists, else all history. Tell the user in one line what was covered and what was not: temp and scratch projects, subagent transcripts, assistant replies and tool output, other machines and the cloud, and anything Claude Code already deleted (it removes old transcripts after a retention period, 30 days by default, so audit at least monthly). Stop if there are no messages. Say how many chunk files there are (one strongest-model agent each) before launching.
 
-## 2. Mine (parallel, Opus)
+## 2. Mine (parallel, Sonnet)
 
 One agent per chunk, all in one message. Brief each with: the chunk path; `ROOT/CLAUDE.md` and `ROOT/docs/*.md` to read, and the name and description line of each skill in `ROOT/skills/*/SKILL.md`; the goal (corrections, repeated asks, frustration, restated preferences, things a skill or doc should already have handled); the output kinds (a rule for a named doc, or an edit to a named skill); the bar (the promotion gate in `ROOT/skills/curate/SKILL.md` step 3 and `ROOT/skills/README.md`: general, holds for two different kinds of task, nothing already covered, few and high value, zero is valid); and the output path `<work>/mine-<n>.md` with a `based_on:` line, each candidate as target, rule text, reason, evidence (session tag plus paraphrase), recurrence. Do not seed them with candidate lessons of your own.
 

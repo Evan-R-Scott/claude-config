@@ -16,7 +16,7 @@ words=$(
     n=$(basename "$d")
     case $n in _*|"$self") continue ;; esac
     [ ${#n} -ge 4 ] && printf '%s\n' "$n"
-  done
+  done | norm
   [ -f "$store/private-words.txt" ] && tr -d '\r' < "$store/private-words.txt" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | grep -Ev '^(#|!|$)' | norm
 )
 exempt=$([ -f "$store/private-words.txt" ] && tr -d '\r' < "$store/private-words.txt" | sed -n 's/^[[:space:]]*![[:space:]]*//p; ' | sed 's/[[:space:]]*$//' | norm)

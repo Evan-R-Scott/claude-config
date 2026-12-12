@@ -57,7 +57,7 @@
         ]
       },
       {
-        "matcher": "startup|resume|clear|compact",
+        "matcher": "startup|resume|clear|compact|fork",
         "hooks": [
           {
             "type": "command",
@@ -84,5 +84,33 @@
     "commit": "",
     "pr": "",
     "sessionUrl": false
+  },
+  "sandbox": {
+    "enabled": true,
+    "excludedCommands": [
+      "git *"
+    ],
+    "filesystem": {
+      "allowRead": [
+        "~/.config/gh",
+        "~/.config/acli"
+      ],
+      "allowWrite": [
+        "~/claude-work"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "*.github.com",
+        "*.githubusercontent.com",
+        "*.atlassian.com",
+        "*.atlassian.net",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "registry.npmjs.org"
+      ]
+    }
   }
 }
