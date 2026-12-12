@@ -9,11 +9,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+      - name: Install zsh
+        run: sudo apt-get install -y zsh
       - name: Syntax checks
         run: |
           for f in bin/*.sh bin/guards/*.sh install.sh install-dotfiles.sh tests/*.sh; do sh -n "$f"; done
+          for f in dotfiles/zshrc dotfiles/zshenv; do zsh -n "$f"; done
           python3 -m py_compile bin/*.py skills/*/*.py
       - name: Guard tests
         run: sh tests/guards.sh
       - name: Installer and cleanup tests
         run: sh tests/install.sh
+      - name: Script tests
+        run: sh tests/scripts.sh
