@@ -159,6 +159,20 @@ if exists:
 
 new = json.loads(json.dumps(cur))
 notes = []
+root = os.path.realpath(os.environ["CCROOT"])
+DENY = [os.path.join(root, n) for n in ("bin", "skills", "dotfiles", "settings.shared.json", "install.sh", "install-dotfiles.sh")]
+ALLOW = [os.path.join(root, "inbox")]
+
+def strip_added(sb):
+    # the sandbox block without what the installer itself adds below
+    sb = json.loads(json.dumps(sb))
+    fs = sb.get("filesystem", {}) if isinstance(sb, dict) else {}
+    for k, added in (("denyWrite", DENY), ("allowWrite", ALLOW)):
+        if k in fs:
+            fs[k] = [x for x in fs[k] if x not in added]
+            if not fs[k]:
+                del fs[k]
+    return sb
 
 for key, val in sh.items():
     if key == "sandbox" and os.environ.get("NOSANDBOX") == "1":
@@ -205,19 +219,18 @@ for key, val in sh.items():
                             same = [entry]
     elif key not in new:
         new[key] = val
+    elif key == "sandbox" and strip_added(new[key]) == val:
+        pass
     elif new[key] != val:
         notes.append(key)
 
-# the files that run as hooks or settings outside the sandbox must not be writable from inside it
+# the files that run as hooks or settings outside the sandbox must not be writable from inside it; the inbox (plain data) is writable so /curate can move it
 sb = new.get("sandbox")
 if isinstance(sb, dict) and os.environ.get("NOSANDBOX") != "1":
-    root = os.path.realpath(os.environ["CCROOT"])
     fs = sb.setdefault("filesystem", {})
-    dw = fs.setdefault("denyWrite", [])
-    for name in ("bin", "skills", "dotfiles", "settings.shared.json", "install.sh", "install-dotfiles.sh"):
-        p = os.path.join(root, name)
-        if p not in dw:
-            dw.append(p)
+    for k, added in (("denyWrite", DENY), ("allowWrite", ALLOW)):
+        lst = fs.setdefault(k, [])
+        lst.extend(p for p in added if p not in lst)
 
 if notes and mode != "check":
     print("note: settings.json keeps its own value for %s (differs from settings.shared.json; edit it by hand to change)" % ", ".join(notes))

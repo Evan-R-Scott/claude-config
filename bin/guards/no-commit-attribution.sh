@@ -7,7 +7,7 @@
 text=$(cat)
 start='(^|[;&|({]|[[:space:]](then|do|else)[[:space:]])[[:space:]]*'
 wrap='((env|command|time|sudo|nohup|exec|nice)( +-[^ ]+)*|timeout( +-[^ ]+( +[A-Z]+)?)* +[0-9.]+[smhd]?|[A-Za-z_][A-Za-z0-9_]*=[^ ]*) +'
-cmd='((git [^;&|]*commit|gh pr (create|edit|comment|merge|review))( |$)|gh api [^;&|]*(body=|--input))'
+cmd='(([^ ]*/)?(git [^;&|]*commit|gh pr (create|edit|comment|merge|review))( |$)|([^ ]*/)?gh api [^;&|]*(body=|--input))'
 printf '%s' "$text" | grep -qE "$start($wrap)*$cmd" || exit 0
 if printf '%s' "$text" | grep -qiE 'noreply@anthropic\.com|generated with \[?claude code|co-authored-by: *(claude|copilot|cursor|codex|gemini|aider|devin)'; then
   echo "Blocked: remove the agent co-author / Generated with line from the commit or PR text." >&2

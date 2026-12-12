@@ -12,7 +12,6 @@
       "Read(~/claude-work/**)",
       "Read(~/claude-projects/**)",
       "Bash(~/.claude/bin/work-clean.sh)",
-      "Bash(~/.claude/bin/cost-report.py *)",
       "WebSearch"
     ],
     "deny": [
@@ -34,11 +33,9 @@
     ],
     "ask": [
       "Bash(gh pr merge *)",
-      "Bash(git push)",
       "Bash(git push *)",
       "Bash(git -C * push *)",
-      "Bash(git -c * push *)",
-      "Bash(gh pr merge)"
+      "Bash(git -c * push *)"
     ]
   },
   "hooks": {

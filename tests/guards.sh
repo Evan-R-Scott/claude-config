@@ -208,6 +208,18 @@ add("grep: co-author phrase in git log output", "0", bash('git log --format=%B -
 add("grep: Generated md phrase, fixed string", "0", bash("grep -rF '" + GEN_MD2 + "' docs/"))
 add("cd x && grep: co-author phrase", "0", bash('cd x && grep -rn "' + CO + '" .'))
 
+# ---- Rule 2: git or gh invoked by absolute path ----
+add("abs path: /usr/bin/git commit -m with co-author", "2", bash("/usr/bin/git commit" + M))
+add("abs path: /usr/bin/git -C dir commit", "2", bash("/usr/bin/git -C dir commit" + M))
+add("abs path: /usr/bin/gh pr create --body with co-author", "2",
+    bash('/usr/bin/gh pr create --title "Fix" --body "Fix.\n\n' + CO + '"'))
+add("abs path: /usr/bin/gh api pulls -f body with co-author", "2",
+    bash('/usr/bin/gh api repos/o/r/pulls -f title="Fix" -f head=b -f base=main -f body="Fix.\n\n' + CO + '"'))
+add("abs path: timeout 60 /usr/bin/git commit", "2", bash("timeout 60 /usr/bin/git commit" + M))
+add("abs path clean: /usr/bin/git commit -m clean", "0", bash('/usr/bin/git commit -m "clean"'))
+add("abs path: /usr/bin/git log piped to grep for co-author", "0", bash('/usr/bin/git log | grep "' + CO + '"'))
+add("abs path: echo of /usr/bin/git commit with co-author", "0", bash('echo "/usr/bin/git commit ' + CO + '"'))
+
 # ---- Other tools: not covered by either rule ----
 add("Read: path with em dash", "0", call("Read", {"file_path": work + "/a " + EM + " b.md"}))
 add("Grep tool: em dash pattern", "0", call("Grep", {"pattern": EM, "path": work}))
