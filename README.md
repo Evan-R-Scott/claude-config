@@ -22,16 +22,7 @@ Both scripts take `--dry-run` to preview and change nothing.
 
 ## Keeping it up to date
 
-Claude captures lessons by itself. Only these are manual:
-
-| When | Do |
-|---|---|
-| A session starts with "N lessons pending, run /curate" | Run `/curate` in Claude Code, read the diff, confirm, answer yes to "push now?" |
-| A session starts with "N skill outcomes pending, run /improve-skill" | Run `/improve-skill` in Claude Code, read each skill's diff and checks, confirm or skip, answer yes to "push now?" |
-| A session starts with "N tasks eligible for cleanup" | Run `~/.claude/bin/work-clean.sh`, read the list, then add `--apply` |
-| The status line shows a high context percentage, or you want to know if a rule or setting cut cost | `/clear` between unrelated tasks; to measure, run `/cost-check` (see [docs/README.md](docs/README.md#session-cost)) |
-| On another laptop, to get the latest | `git -C ~/claude-config pull --recurse-submodules` (re-run `./install.sh` if new skills were added) |
-| You want the latest of a vendored skill (`owasp-security`) | `./install.sh --update`, then skim what it prints |
+Claude captures lessons by itself. The few manual steps (`/curate`, `/improve-skill`, cleanup, updating another laptop) are in the routine table in [docs/README.md](docs/README.md#maintenance-routine).
 
 ## Learn more
 
