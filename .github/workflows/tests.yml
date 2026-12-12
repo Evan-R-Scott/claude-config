@@ -10,7 +10,7 @@ jobs:
         with:
           submodules: true
       - name: Install zsh
-        run: sudo apt-get install -y zsh
+        run: sudo apt-get update && sudo apt-get install -y zsh
       - name: Syntax checks
         run: |
           for f in bin/*.sh bin/guards/*.sh install.sh install-dotfiles.sh tests/*.sh; do sh -n "$f"; done

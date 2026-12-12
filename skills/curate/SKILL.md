@@ -1,6 +1,6 @@
 ---
 name: curate
-description: "Merge captured lessons from the inbox into the global docs, keeping them small, generalizable and free of contradictions. ONLY when asked to curate lessons. Always shows a diff and waits for confirmation before writing. Usage: /curate"
+description: "Merge captured lessons from the inbox into the global rule skills (`skills/rules-*`), keeping them small, generalizable and free of contradictions. ONLY when asked to curate lessons. Always shows a diff and waits for confirmation before writing. Usage: /curate"
 disable-model-invocation: true
 metadata:
   version: "1.0.1"
