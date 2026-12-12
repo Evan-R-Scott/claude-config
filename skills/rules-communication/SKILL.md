@@ -14,5 +14,3 @@ Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate;
 - Prefer help and list output that generates itself from the source of truth (frontmatter, header comments) over hand-written tables in a README. Why: hand-written lists go stale and mislead readers.
 - When a change adds, removes or alters something a person must do to install, configure, deploy or maintain the work (a command, setting, variable, dependency, permission or manual step), update the setup docs in the same change, listing only what is required. Why: steps kept only in the session are lost, and the user has to ask each time whether they are documented.
 - When asked to improve the user's own text, keep its length, count, structure and voice, change only what was asked, match their surrounding text, and offer one tight version. Why: rewrites that grow or restructure the text get rejected and restarted, when the user wanted a better version of theirs.
-
-Skills in `~/.claude/skills` are general, never company or project specific.
