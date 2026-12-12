@@ -52,7 +52,7 @@ Capture is best effort. Claude decides when something is worth recording, so som
 
 ## 2. Remind
 
-A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `skill-inbox/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages). It also says "project notes need tidying, run /curate-project" when this project (one that ran `project-init.sh`) has a saved index over 40 lines or none was curated for 30 days.
+A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It counts inbox entries and, at 3 or more, shows "N lessons pending, run /curate". At fewer than 3 it stays silent. It does the same for skill outcomes: at 3 or more in `skill-inbox/` it shows "N skill outcomes pending, run /improve-skill" (separate counts, separate messages). It also says "project notes need tidying, run /curate-project" when this project (one that ran `project-init.sh`) has a saved index over 40 lines or none was ever curated or the last was over 30 days ago.
 
 ## 3. Curate
 
