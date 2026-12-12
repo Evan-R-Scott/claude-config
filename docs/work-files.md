@@ -9,7 +9,7 @@ Working files are data for the current task, not configuration. They live in `~/
 ```
 ~/claude-work/
   <project>/          the main checkout's name, lowercase, characters outside a-z 0-9 - become "-"
-    _shared/          project-wide material that outlives tasks (scope anchors, standing briefs); never cleaned (review reports are the exception: `/review` writes them to `~/.claude/review-reports/`)
+    _shared/          project-wide material that outlives tasks (scope anchors, standing briefs); never cleaned
     <task>/           a short slug of a-z 0-9 - only; create the project folder with `mkdir -p`, then the task folder with plain `mkdir` (no -p), which fails if it exists so two sessions cannot share a slug
       state.md        written by the session that owns the task
       <kind>-<n>.md   one file per output: plan, review, findings, handoff, brief, notes, or another kind

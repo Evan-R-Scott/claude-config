@@ -11,7 +11,7 @@ metadata:
 
 One review for any technical work. You resolve the target, run the review in an Opus subagent (a missed flaw or simplification costs more than the tokens) so the heavy reading stays out of this conversation, show the full report, and, for a pull request, handle posting. This skill only knows how to review (`references/`: the engine, one lens per kind of file, the report format). How to get the content out of your local changes (git or svn), a pull request or plain paths lives in the `source-*` skills, so adding a source (for example Mercurial or a URL) is one new skill and one row in this table.
 
-**When this skill is overkill:** for a small trusted change in your own working copy (about 50 lines or fewer), a plain careful review (read the diff, run the tests) found the same defects at about half the cost in our trials. Use `/review` when you want the proven findings (mutation checks, executed reproductions), the untouched-tree guarantee and the saved report, or when the target is a pull request, an outside contributor's work, or large.
+**When this skill is overkill:** for a small trusted change in your own working copy (about 50 lines or fewer), a plain review by a fresh Opus agent (read the diff, run the tests) is enough; never review your own change in the context that wrote it. Use `/review` when you want the proven findings (mutation checks, executed reproductions), the untouched-tree guarantee and the saved report, or when the target is a pull request, an outside contributor's work, or large.
 
 ## 1. Resolve the target from the arguments
 
