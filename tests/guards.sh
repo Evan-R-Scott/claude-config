@@ -138,6 +138,76 @@ add("Write: file shows co-author trailer example", "0", write("Example trailer:\
 add("Edit: new_string quotes Generated phrase", "0", edit("old rule", 'Never add a "' + GEN + '" line.'))
 add("MultiEdit: new_string quotes co-author phrase", "0", multiedit([{"old_string": "x", "new_string": "Do not add " + CO}]))
 
+# ---- Rule 2: wrapped or prefixed commit / PR commands, violations ----
+M = ' -m "Fix parser" -m "' + CO + '"'
+add("wrapped commit: timeout 60", "2", bash("timeout 60 git commit" + M))
+add("wrapped commit: timeout with signal option", "2", bash("timeout -s KILL 60 git commit" + M))
+add("wrapped commit: command builtin", "2", bash("command git commit" + M))
+add("wrapped commit: env VAR=x, Generated line", "2", bash('env GIT_EDITOR=true git commit -m "Fix" -m "' + GEN + '"'))
+add("wrapped commit: time", "2", bash("time git commit" + M))
+add("wrapped commit: brace group", "2", bash("{ git commit" + M + "; }"))
+add("wrapped commit: subshell", "2", bash("(git commit" + M + ")"))
+add("wrapped commit: if/then/fi", "2", bash("if true; then git commit" + M + "; fi"))
+add("wrapped commit: for loop", "2", bash("for i in 1; do git commit" + M + "; done"))
+add("wrapped commit: cd x && commit", "2", bash("cd x && git commit" + M))
+add("wrapped commit: after ; separator", "2", bash("git add -A; git commit" + M))
+add("wrapped commit: git -C dir, Generated md line", "2", bash('git -C dir commit -m "Fix" -m "' + GEN_MD + '"'))
+add("wrapped commit: git -c key=value", "2", bash("git -c user.name=me commit" + M))
+add("wrapped commit: sudo", "2", bash("sudo git commit" + M))
+add("wrapped commit: nohup", "2", bash("nohup git commit" + M))
+add("known limit: code inside bash -c is not parsed", "0", bash("bash -c 'git commit" + M + "'"))
+add("wrapped commit: timeout + heredoc -F -", "2",
+    bash("timeout 60 git commit -F - <<'EOF'\nFix parser\n\n" + CO + "\nEOF"))
+add("wrapped commit: brace group + $(cat heredoc)", "2",
+    bash("{ git commit -m \"$(cat <<'EOF'\nFix parser\n\n" + GEN_MD + "\nEOF\n)\"; }"))
+add("wrapped commit: if/then + unquoted heredoc", "2",
+    bash("if true; then git commit -F - <<EOF\nFix parser\n\n" + CO + "\nEOF\nfi"))
+add("commit: GitHub Copilot co-author", "2",
+    bash('git commit -m "Fix" -m "Co-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"'))
+add("commit: Cursor Agent co-author", "2",
+    bash('git commit -m "Fix" -m "Co-authored-by: Cursor Agent <cursoragent@cursor.com>"'))
+add("gh api: create PR, -f body with co-author", "2",
+    bash('gh api repos/o/r/pulls -f title="Fix" -f head=b -f base=main -f body="Fix.\n\n' + CO + '"'))
+add("gh api: create PR, -F body with Generated line", "2",
+    bash('gh api repos/o/r/pulls -F title="Fix" -F head=b -F base=main -F body="' + GEN + '"'))
+add("gh api: create PR, --raw-field body", "2",
+    bash('gh api repos/o/r/pulls --raw-field title=Fix --raw-field head=b --raw-field base=main --raw-field body="' + GEN_MD + '"'))
+add("gh api: edit PR, -X PATCH -f body", "2",
+    bash('gh api -X PATCH repos/o/r/pulls/42 -f body="Updated.\n\n' + CO + '"'))
+add("gh api: create PR, --input heredoc JSON body", "2",
+    bash("gh api repos/o/r/pulls --input - <<'EOF'\n" +
+         json.dumps({"title": "Fix", "head": "b", "base": "main", "body": "Fix.\n\n" + GEN}) + "\nEOF"))
+add("wrapped pr create: timeout", "2", bash('timeout 60 gh pr create --title "Fix" --body "' + GEN + '"'))
+add("wrapped pr edit: brace group", "2", bash('{ gh pr edit 42 --body "Updated.\n\n' + CO + '"; }'))
+
+# ---- Rule 2: wrapped commands with clean text, and trailer text outside a commit, allowed ----
+C = ' -m "Fix parser"'
+add("wrapped clean: timeout 60", "0", bash("timeout 60 git commit" + C))
+add("wrapped clean: command builtin", "0", bash("command git commit" + C))
+add("wrapped clean: env VAR=x", "0", bash("env GIT_EDITOR=true git commit" + C))
+add("wrapped clean: time", "0", bash("time git commit" + C))
+add("wrapped clean: brace group", "0", bash("{ git commit" + C + "; }"))
+add("wrapped clean: if/then/fi", "0", bash("if true; then git commit" + C + "; fi"))
+add("wrapped clean: for loop", "0", bash("for i in 1; do git commit" + C + "; done"))
+add("wrapped clean: cd x && commit", "0", bash("cd x && git commit" + C))
+add("wrapped clean: git -C dir", "0", bash("git -C dir commit" + C))
+add("wrapped clean: sudo", "0", bash("sudo git commit" + C))
+add("wrapped clean: nohup", "0", bash("nohup git commit" + C))
+add("wrapped clean: timeout + heredoc", "0", bash("timeout 60 git commit -F - <<'EOF'\nFix parser\n\nHandle empty input.\nEOF"))
+add("wrapped clean: human co-author in brace group", "0",
+    bash('{ git commit -m "Fix" -m "Co-authored-by: Jane Doe <jane@example.com>"; }'))
+add("gh api clean: create PR, -f body", "0",
+    bash('gh api repos/o/r/pulls -f title="Fix" -f head=b -f base=main -f body="## Summary\n- fix"'))
+add("gh api: list PRs piped to grep for co-author", "0",
+    bash('gh api repos/o/r/pulls | grep "' + CO + '"'))
+add("echo: Generated phrase into a file", "0", bash('echo "' + GEN + '" > notes.txt'))
+add("echo: text that quotes a git commit with co-author", "0", bash("echo 'git commit -m \"Fix\" -m \"" + CO + "\"'"))
+add("printf: co-author phrase", "0", bash("printf '%s\\n' '" + CO + "'"))
+add("cat heredoc: co-author phrase", "0", bash("cat <<'EOF'\n" + CO + "\nEOF"))
+add("grep: co-author phrase in git log output", "0", bash('git log --format=%B -n 20 | grep -c "' + CO + '"'))
+add("grep: Generated md phrase, fixed string", "0", bash("grep -rF '" + GEN_MD2 + "' docs/"))
+add("cd x && grep: co-author phrase", "0", bash('cd x && grep -rn "' + CO + '" .'))
+
 # ---- Other tools: not covered by either rule ----
 add("Read: path with em dash", "0", call("Read", {"file_path": work + "/a " + EM + " b.md"}))
 add("Grep tool: em dash pattern", "0", call("Grep", {"pattern": EM, "path": work}))

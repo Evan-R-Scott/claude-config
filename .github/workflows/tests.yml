@@ -22,3 +22,5 @@ jobs:
         run: sh tests/install.sh
       - name: Script tests
         run: sh tests/scripts.sh
+      - name: Bin script tests
+        run: sh tests/bin.sh
