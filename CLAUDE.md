@@ -30,11 +30,12 @@ Keep terminal output minimal. No narrating routine steps or restating plans and 
 
 ## Read on demand
 
-Read the file BEFORE the action, not after.
+Open the file before the step, not after: skipping it means missing rules written for exactly that step.
 
-- Making a technical or design decision, planning, delegating, reviewing or finishing work, or revising a file the user also edits: `~/.claude/docs/workflow.md`
-- Fixing a bug, writing or running tests, handling a lint or test failure, committing, opening a PR or calling work done: `~/.claude/docs/testing.md`
-- Writing or editing a README, docs, a CLAUDE.md or a skill (skills in `~/.claude/skills` are general, never company or project specific; see the rule in that doc): `~/.claude/docs/communication.md`
+- Before making a design decision, writing a plan, delegating to a subagent or reviewing: read `~/.claude/docs/workflow.md`.
+- Before wrapping up a task, or revising a file the user also edits: read `~/.claude/docs/workflow.md`.
+- Before fixing a bug, running tests, handling a lint or test failure, or telling the user work is done: read `~/.claude/docs/testing.md`.
+- Before writing or editing a README, docs, a CLAUDE.md or a skill: read `~/.claude/docs/communication.md` (skills in `~/.claude/skills` are general, never company or project specific).
 
 ## Work files
 
