@@ -30,8 +30,7 @@ Keep terminal output minimal. No narrating routine steps or restating plans and 
 
 ## Work files
 
-Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text. Layout and rules: the `rules-work-files` skill.
-
+Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text.
 ## Learning loop
 
 - When the user corrects your approach or states a durable preference, or a non-obvious approach worked after a failure, record one general lesson: `~/.claude/bin/capture-lesson.sh -- '<rule> | why: <reason>'`. Use single quotes (write a literal single quote as '\''). One line, no project, repo, host, ticket or path names, at most 2 per session. State the lesson as a general class of situation, not the tool or system where it happened (swap in another tool and it should still be true); a tool-specific fact belongs in that project's own docs, not here. If unsure, capture when general. Project-specific lessons and answers never go here: save them to that project's auto memory (mark a mistake a script could catch `guard candidate`), and the user runs `/curate-project` to enforce and tidy them.
