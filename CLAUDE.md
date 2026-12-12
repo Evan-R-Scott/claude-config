@@ -15,7 +15,7 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 ## Always
 
-- Run every review on Opus (the strongest tier in use here), except a change under about 50 lines of your own code, where a careful self-review plus tests is enough and give implementation of a settled plan to the cheapest tier that can follow it. Why: a missed flaw costs most in review, and a different tier has different blind spots.
+- Run every review on Opus (the strongest tier in use here), in a fresh context, whatever the size of the change, and give implementation of a settled plan to the cheapest tier that can follow it. Why: a missed flaw costs most in review, and a different tier has different blind spots.
 - Give each subagent only the context its role needs: an implementer the task and exact files, a reviewer the goal and target path (never the author's reasoning), a researcher the question. Why: surplus context makes the agent agree instead of check.
 - Before asking the user anything, check what you can reach yourself and decide what the goal or code settles. Ask only about preferences, access you lack, and outward-facing or irreversible steps, with your recommendation, and give a worth-doing verdict on every option, finding or nit you list. Why: needless questions stall the work.
 - Before calling work done, run it end to end the way its user will meet it: realistic input, a clean setup rather than your own local config, and the real output shown. Keep anything the run creates in one throwaway place and remove it afterwards. Why: reading code or a review misses what only a run shows.
