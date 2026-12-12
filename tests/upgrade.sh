@@ -84,6 +84,7 @@ elif mode == "shared":
     want = json.load(open(args[0])).get("sandbox")
     got = json.loads(json.dumps(s.get("sandbox")))
     got.get("filesystem", {}).pop("denyWrite", None)
+    got["filesystem"]["allowWrite"] = [x for x in got["filesystem"].get("allowWrite", []) if not x.endswith("/inbox")]
     if got != want:
         errs.append("sandbox block differs from the shared one apart from denyWrite")
 print("; ".join(errs))
@@ -99,6 +100,9 @@ c="full install into an empty HOME protects the repo's bin, skills, dotfiles, sh
 if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc: $(tail -3 "$OUT" | tr '\n' ' ')"
 elif sandbox_ok protected "$R"; then ok "$c"; else fail "$c" "$why"; fi
 
+c="first full install into an empty HOME prints no 'note:' line"
+if grep -q '^note:' "$OUT"; then fail "$c" "$(grep '^note:' "$OUT" | head -3 | tr '\n' ' ')"; else ok "$c"; fi
+
 c="second full install leaves settings.json unchanged (no duplicate denyWrite entries)"
 cp "$(settings)" "$WORK/settings.first" 2>/dev/null
 inst
@@ -106,6 +110,43 @@ if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc on second run"
 elif ! cmp -s "$WORK/settings.first" "$(settings)"; then fail "$c" "settings.json changed on second run"
 elif ! sandbox_ok protected "$R"; then fail "$c" "$why"
 else ok "$c"; fi
+
+c="second full install prints no 'note:' line and says 'settings: unchanged'"
+if grep -q '^note:' "$OUT"; then fail "$c" "$(grep '^note:' "$OUT" | head -3 | tr '\n' ' ')"
+elif ! grep -q 'settings: unchanged' "$OUT"; then fail "$c" "no 'settings: unchanged' line"
+else ok "$c"; fi
+
+c="allowWrite holds the repo's inbox folder exactly once after two installs, beside ~/claude-work"
+why=$(python3 - "$(settings)" "$R/inbox" <<'EOF'
+import json, sys
+s = json.load(open(sys.argv[1]))
+allow = ((s.get("sandbox") or {}).get("filesystem") or {}).get("allowWrite") or []
+errs = []
+if allow.count(sys.argv[2]) != 1:
+    errs.append("%s appears %d times" % (sys.argv[2], allow.count(sys.argv[2])))
+if "~/claude-work" not in allow:
+    errs.append("~/claude-work missing")
+print("; ".join(errs) + (" in %s" % allow if errs else ""))
+EOF
+)
+if [ -z "$why" ]; then ok "$c"; else fail "$c" "$why"; fi
+
+c="permissions: no allow rule runs cost-report.py; ask holds exactly the four push and merge rules among git/gh"
+why=$(python3 - "$(settings)" <<'EOF'
+import json, sys
+p = json.load(open(sys.argv[1])).get("permissions") or {}
+errs = []
+cost = [a for a in p.get("allow") or [] if "cost-report.py" in a]
+if cost:
+    errs.append("allow has %s" % cost)
+want = ["Bash(gh pr merge *)", "Bash(git -C * push *)", "Bash(git -c * push *)", "Bash(git push *)"]
+got = sorted(a for a in p.get("ask") or [] if a.startswith(("Bash(git ", "Bash(gh ")))
+if got != want:
+    errs.append("ask git/gh rules are %s" % got)
+print("; ".join(errs))
+EOF
+)
+if [ -z "$why" ]; then ok "$c"; else fail "$c" "$why"; fi
 
 # ------------------------------------------------------------------------ C. skill links
 
@@ -150,6 +191,16 @@ inst
 if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc"
 elif sandbox_ok keeps "$R" /srv/user-protected "~/user-scratch" /srv/user-data; then ok "$c"
 else fail "$c" "$why"; fi
+endhome
+
+c="a user's own different sandbox block makes the install print a 'note:' line about sandbox"
+newhome
+mkdir -p "$HOME/.claude"
+echo '{"sandbox": {"enabled": true, "filesystem": {"allowWrite": ["/srv/user-only"]}}}' >"$(settings)"
+inst
+if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc"
+elif grep '^note:' "$OUT" | grep -q sandbox; then ok "$c"
+else fail "$c" "no 'note:' line mentions sandbox: $(grep '^note:' "$OUT" | tr '\n' ' ')"; fi
 endhome
 
 c="settings.json without a sandbox key gets the full shared sandbox block plus denyWrite"

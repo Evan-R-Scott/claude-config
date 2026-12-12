@@ -11,7 +11,7 @@ skill prevents that with a fixed scope written down before round 1.
 
 ## 1. Write the scope anchor (before round 1, and never edit it)
 
-Save it to `~/claude-work/<project>/_shared/scope-<task>.md` (layout in `skills/rules-work-files/SKILL.md`) and put its text in every reviewer prompt. It holds:
+Save it to `~/claude-work/<project>/_shared/scope-<task>.md` (layout in the `rules-work-files` skill when installed) and put its text in every reviewer prompt. It holds:
 
 - **Purpose:** one or two sentences: what the change is for, in the user's words.
 - **Target:** the exact files, folders or diff under review (the same `/review` arguments every round).

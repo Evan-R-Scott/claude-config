@@ -93,7 +93,9 @@ for p in sys.argv[2:]:
         elif k == "sandbox":
             got = json.loads(json.dumps(res.get(k)))
             if isinstance(got, dict):
-                got.get("filesystem", {}).pop("denyWrite", None)  # added by the installer for the repo's own files
+                fsx = got.get("filesystem", {})
+                fsx.pop("denyWrite", None)  # added by the installer for the repo's own files
+                fsx["allowWrite"] = [x for x in fsx.get("allowWrite", []) if not x.endswith("/inbox")]
             if got != v:
                 errs.append("key %s differs" % k)
         elif res.get(k) != v:
