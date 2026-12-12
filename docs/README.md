@@ -7,7 +7,7 @@ Read this to maintain the learning loop, set up a new laptop, or undo a curation
 - While you work, Claude records general lessons with `bin/capture-lesson.sh` into `inbox/lessons.md` (local to each machine, not in git). A start-of-session reminder appears when 3 or more are pending.
 - Likewise, Claude records skill outcomes (a skill missed something, flagged wrongly, gave a wrong step or lacked an instruction) with `bin/capture-skill-outcome.sh` into `skill-inbox/<skill>.md` (local, not in git). Run `/improve-skill` to turn them into general edits of the skills: it shows each skill's diff and checks, and writes and commits one skill at a time only after you confirm. It takes no arguments; skip a skill at its prompt.
 - Run `/curate` to merge them into the rule skills. It shows a diff and writes lessons only after you confirm (before that it only pulls and commits a checkpoint of your own uncommitted edits to the docs). The promotion gate is defined in `skills/curate/SKILL.md`.
-- A session start also says when this project's notes need tidying (over 40 index lines or 30 days since the last curate). Project-specific lessons never enter this repo: they go to the project's auto memory and a private store (`~/claude-projects`); run `/curate-project` in a project to tidy them and turn checkable mistakes into project guards.
+- A session start also says when this project's notes need tidying (over 40 index lines, never curated, or 30 days since the last curate). Project-specific lessons never enter this repo: they go to the project's auto memory and a private store (`~/claude-projects`); run `/curate-project` in a project to tidy them and turn checkable mistakes into project guards.
 
 ## Maintenance routine
 
