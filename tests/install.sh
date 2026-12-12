@@ -11,7 +11,9 @@ SRC=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P) || exit 1
 WORK=$(mktemp -d) || exit 1
 trap 'rm -rf "$WORK"' EXIT
 trap 'exit 1' HUP INT TERM
-cp -a "$SRC" "$WORK/repo" || exit 1
+# A sandboxed session shows protected-name placeholders in the repo root that cannot be copied; skip them.
+mkdir "$WORK/repo" && cp -a "$SRC/." "$WORK/repo" 2>/dev/null
+[ -f "$WORK/repo/install.sh" ] || exit 1
 R=$WORK/repo
 OUT=$WORK/out
 unset CLAUDE_CONFIG_DIR
