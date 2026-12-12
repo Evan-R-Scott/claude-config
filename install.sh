@@ -283,6 +283,14 @@ for s in $RESOLVED; do
   link "$ROOT/skills/$s" "$CLAUDE/skills/$s"
 done
 
+# drop skill links left dangling by a skill this repo removed or renamed
+for l in "$CLAUDE"/skills/*; do
+  [ -L "$l" ] && [ ! -e "$l" ] || continue
+  case "$(readlink "$l")" in "$ROOT"/skills/*)
+    if [ "$DRY" = 1 ]; then say "would: remove dangling link $l"; else rm -f "$l" && say "removed dangling link: $l"; fi ;;
+  esac
+done
+
 if [ "$FULL" = 1 ]; then
   inbox="$ROOT/docs/_inbox.md"
   if [ ! -f "$inbox" ]; then
