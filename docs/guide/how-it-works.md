@@ -16,18 +16,18 @@ capture-lesson.sh  -->  docs/_inbox.md          (local to this laptop, not in gi
 session start shows "N lessons pending, run /curate"
         |
         v
-/curate: promotion gate -> script-checkable lessons become guards, the rest merge into topic docs -> you review the diff -> commit -> push
+/curate: promotion gate -> script-checkable lessons become guards, the rest merge into the rule skills -> you review the diff -> commit -> push
         |
         v
-CLAUDE.md "Read on demand" list sends future sessions to the right doc before they act
+the rule skills load when their description matches the step
 ```
 
 ## The pieces
 
 | Piece | Where | Job |
 |---|---|---|
-| `CLAUDE.md` | repo root, linked to `~/.claude/CLAUDE.md` | Always-loaded rules, the "Read on demand" list, the capture rule. Kept lean. |
-| Topic docs | `docs/workflow.md`, `testing.md`, `communication.md` | General lessons, each capped at 80 lines, rewritten in place. Read before the matching action. |
+| `CLAUDE.md` | repo root, linked to `~/.claude/CLAUDE.md` | Always-loaded rules, the capture rule. Kept lean. |
+| Rule skills | `skills/rules-workflow`, `rules-testing`, `rules-communication` | General lessons, each capped at 80 lines, rewritten in place. Claude loads one when its description matches the step. |
 | Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending, or when this project's saved notes need tidying. |
@@ -62,7 +62,7 @@ Run `/curate` in Claude Code. In order, it:
 2. Moves the inbox aside to `docs/_inbox.processing`, so lessons captured during the run go to a fresh inbox and none are lost. A leftover file from an interrupted run is processed first.
 3. Pulls the latest if a remote exists and the tree is clean (a dirty tree skips the pull), and commits a checkpoint of your own uncommitted edits to the docs, if any, so the run can be undone cleanly.
 4. Applies the promotion gate to each entry. The gate is defined in `skills/curate/SKILL.md`: a lesson is kept only if it is a rule with a reason, is not tied to a project, would apply in another repo or language, and is not already obvious from the code.
-5. Merges the kept lessons into the right topic doc: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each doc stays under 80 lines by merging duplicates or, when a doc is full of still-useful rules, splitting it into more granular docs rather than deleting.
+5. Merges the kept lessons into the right rule skill: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each doc stays under 80 lines by merging duplicates or, when a doc is full of still-useful rules, splitting it into more granular docs rather than deleting.
 6. Shows you the diff, the promoted lessons and the rejected ones with reasons.
 7. After you confirm, writes, commits, deletes the processed inbox file, and asks whether to push.
 

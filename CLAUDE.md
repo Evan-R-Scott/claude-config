@@ -28,15 +28,6 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 
 Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked. Never print the contents of shell rc or config files that may hold credentials; list variable names only, so tokens never land in the conversation.
 
-## Read on demand
-
-Open the file before the step, not after: skipping it means missing rules written for exactly that step.
-
-- Before making a design decision, writing a plan, delegating to a subagent or reviewing: read `~/.claude/docs/workflow.md`.
-- Before wrapping up a task, or revising a file the user also edits: read `~/.claude/docs/workflow.md`.
-- Before fixing a bug, running tests, handling a lint or test failure, or telling the user work is done: read `~/.claude/docs/testing.md`.
-- Before writing or editing a README, docs, a CLAUDE.md or a skill: read `~/.claude/docs/communication.md` (skills in `~/.claude/skills` are general, never company or project specific).
-
 ## Work files
 
 Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text. Layout and rules: `~/.claude/docs/work-files.md`.

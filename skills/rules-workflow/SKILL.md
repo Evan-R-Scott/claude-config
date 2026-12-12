@@ -1,3 +1,8 @@
+---
+name: rules-workflow
+description: "Rules for design decisions, writing a plan, delegating to subagents, reviewing, wrapping up a task, and revising a file the user also edits. Use before any of those steps."
+---
+
 # Workflow
 
 Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate; no dates or changelog.

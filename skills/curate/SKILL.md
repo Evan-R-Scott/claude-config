@@ -9,7 +9,7 @@ metadata:
 
 # Curate
 
-Merge candidate lessons from `docs/_inbox.md` into the topic docs. The user confirms a diff before anything is written.
+Merge candidate lessons from `docs/_inbox.md` into the topic rule skills (`skills/rules-*`). The user confirms a diff before anything is written.
 
 ## 0. Find the repo (stop if it is wrong)
 
@@ -25,7 +25,7 @@ Merge candidate lessons from `docs/_inbox.md` into the topic docs. The user conf
 
 ## 2. Prepare
 
-- Checkpoint commit of the user's own uncommitted edits to CLAUDE.md, `docs/` and `bin/guards/` (skip when `git -C ROOT status --porcelain -- CLAUDE.md docs bin/guards` prints nothing, which also covers new untracked files; never abort on "nothing to commit"): `git -C ROOT add CLAUDE.md docs bin/guards` then `git -C ROOT commit -m "Checkpoint before curate" -- CLAUDE.md docs bin/guards` (the pathspec keeps any other staged work in the clone out of the commit). This keeps the curate commit to curate's own changes, so undo by revert is clean.
+- Checkpoint commit of the user's own uncommitted edits to CLAUDE.md, `docs/`, `skills/rules-*` and `bin/guards/` (skip when `git -C ROOT status --porcelain -- CLAUDE.md docs skills/rules-* bin/guards` prints nothing, which also covers new untracked files; never abort on "nothing to commit"): `git -C ROOT add CLAUDE.md docs skills/rules-* bin/guards` then `git -C ROOT commit -m "Checkpoint before curate" -- CLAUDE.md docs skills/rules-* bin/guards` (the pathspec keeps any other staged work in the clone out of the commit). This keeps the curate commit to curate's own changes, so undo by revert is clean.
 - Then, if a remote exists and `git -C ROOT status --porcelain` prints nothing: `git -C ROOT pull --rebase`. On a conflict stop, show it and leave the inbox as it is (`.processing` is picked up next run). The checkpoint and the pull are the only commits before the user confirms (skip the pull and say so when the tree has other changes; if the checkpoint commit fails, for example no git identity, stop and show the error).
 
 ## 3. Promotion gate (the base gate; /improve-skill adds criteria for skills)
@@ -45,28 +45,28 @@ Entries that fail are listed with the failing criterion and discarded. An entry 
 
 For every entry that passes the gate, first ask: can a script check this mechanically (a tool call, file content or command that is wrong)? If yes, the fix is a guard, not a doc line:
 - Write the guard in the scratchpad first, never straight into `bin/guards/`: the hook reads that folder live, so an untested guard can misfire on every tool call. See the header of `bin/guard.py` for its inputs and the exit-10 block signal; the existing guards are the pattern. Test it with `GUARD_TOOL=<tool> GUARD_PATH=<path> sh <guard> < <input file>` for a passing input (expect exit 0) and a failing one (expect exit 10) (a literal bad string inside a command is blocked by the live hook, so feed inputs from a file), then copy it into `bin/guards/`.
-- Do not also add the rule to a topic doc. Remove any existing doc line the guard now replaces.
-- Only rules that need judgment (design choices, how to communicate, when to ask) go to a topic doc.
+- Do not also add the rule to a topic rule skill. Remove any existing doc line the guard now replaces.
+- Only rules that need judgment (design choices, how to communicate, when to ask) go to a topic rule skill.
 - A guard sees only the text of Bash, Write, Edit, MultiEdit and NotebookEdit calls, and other write paths (a script writing a file, `sed -i`) get past it. When the rule matters on those paths too, keep the doc line next to the guard.
 - Show each new guard in full in the step 5 confirmation.
 - For each new guard, have a fresh agent that has not seen the guard's code write its test cases into `tests/guards.sh` from the rule text alone, run them, and triage each failure as a guard bug or a wrong test; never write the tests yourself.
 
 ## 4. Merge
 
-- Merge only into topic docs: `docs/workflow.md`, `testing.md`, `communication.md`, and any this skill adds. `docs/README.md` and `docs/guide/` are for people and are never merge targets.
-- Pick the right topic doc; add a new topic doc only when none fits and add its trigger to the "Read on demand" list in CLAUDE.md.
+- Merge only into the topic rule skills: `skills/rules-workflow/SKILL.md`, `rules-testing`, `rules-communication`, and any this skill adds (keep each one's frontmatter; its description decides when it loads). `docs/README.md` and `docs/guide/` are for people and are never merge targets.
+- Pick the right topic rule skill; add a new rules-* skill only when none fits, with a description saying when it applies.
 - Rewrite in place: merge duplicates, resolve contradictions by rewriting the rule (never keep both; when an entry contradicts a rule, show both in the confirmation and let the user pick which stands), prune rules that are obsolete or too specific. No dates, no changelog lines.
-- Each topic doc stays at or under 80 lines, each rule one or two sentences with its reason. Over the cap: first merge duplicates, then look for a natural split into a more granular topic doc (with its trigger in CLAUDE.md) and split when one exists; do not drop a rule that still earns its place just to fit; do prune what is obsolete, wrong, or already done by a capable model without being told, and re-check existing rules against that bar on every run, not only new ones. If no good split exists, tell the user instead of cutting.
-- CLAUDE.md stays lean (about 60 lines). Do not add lessons to it; only keep its trigger list in step with the docs.
+- Each topic rule skill stays at or under 80 lines, each rule one or two sentences with its reason. Over the cap: first merge duplicates, then look for a natural split into a more granular rules-* skill (with its own description) and split when one exists; do not drop a rule that still earns its place just to fit; do prune what is obsolete, wrong, or already done by a capable model without being told, and re-check existing rules against that bar on every run, not only new ones. If no good split exists, tell the user instead of cutting.
+- CLAUDE.md stays lean (about 60 lines). Do not add lessons to it.
 - Never use the em dash character; use a hyphen.
 
 ## 5. Confirm, write, finish
 
-- Show: the diff (`git -C ROOT diff -- CLAUDE.md docs bin/guards` for edits, plus every `??` file in `git -C ROOT status --porcelain -- CLAUDE.md docs bin/guards` printed in full, since a diff omits new files; the step 4 edits are in the tree but uncommitted), the promoted entries and where they went, the rejected entries with reasons.
-- Commit only after the user confirms; on a no, or when nobody can confirm (a non-interactive run), run the Undo command for an unfinished run and leave `_inbox.processing` for the next run. To commit: `git -C ROOT add CLAUDE.md docs bin/guards` and, only if `git -C ROOT status --porcelain -- CLAUDE.md docs bin/guards` shows changes, commit (`git -C ROOT commit -m "Curate lessons" -- CLAUDE.md docs bin/guards`, no co-author or generated-with lines) and delete `ROOT/docs/_inbox.processing`.
+- Show: the diff (`git -C ROOT diff -- CLAUDE.md docs skills/rules-* bin/guards` for edits, plus every `??` file in `git -C ROOT status --porcelain -- CLAUDE.md docs skills/rules-* bin/guards` printed in full, since a diff omits new files; the step 4 edits are in the tree but uncommitted), the promoted entries and where they went, the rejected entries with reasons.
+- Commit only after the user confirms; on a no, or when nobody can confirm (a non-interactive run), run the Undo command for an unfinished run and leave `_inbox.processing` for the next run. To commit: `git -C ROOT add CLAUDE.md docs skills/rules-* bin/guards` and, only if `git -C ROOT status --porcelain -- CLAUDE.md docs skills/rules-* bin/guards` shows changes, commit (`git -C ROOT commit -m "Curate lessons" -- CLAUDE.md docs skills/rules-* bin/guards`, no co-author or generated-with lines) and delete `ROOT/docs/_inbox.processing`.
 - Ask "push now?" and push only on yes.
 
 ## Undo
 
-- Unfinished run (not yet committed, or the user declined or could not confirm): `git -C ROOT checkout -- CLAUDE.md docs bin/guards` and delete any file this run created (`git -C ROOT clean -f -- docs bin/guards`). The inbox files are git-ignored, so captured lessons survive.
+- Unfinished run (not yet committed, or the user declined or could not confirm): `git -C ROOT checkout -- CLAUDE.md docs skills/rules-* bin/guards` and delete any file this run created (`git -C ROOT clean -f -- docs skills/rules-* bin/guards`). The inbox files are git-ignored, so captured lessons survive.
 - Finished run: `git -C ROOT revert <curate commit>`.

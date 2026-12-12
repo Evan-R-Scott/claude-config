@@ -1,3 +1,8 @@
+---
+name: rules-testing
+description: "Rules for fixing a bug, running tests, handling a lint or test failure, and telling the user work is done. Use before any of those steps."
+---
+
 # Testing
 
 Cap: 80 lines. Short rules, each with its reason. Rewritten in place by /curate; no dates or changelog.
