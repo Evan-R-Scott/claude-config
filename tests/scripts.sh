@@ -18,7 +18,7 @@ mkdir "$WORK/repo" && cp -a "$SRC/." "$WORK/repo" 2>/dev/null
 R=$WORK/repo
 OUT=$WORK/out
 # Start from empty inboxes (the copy may carry this machine's pending entries).
-rm -rf "$R/docs/_inbox.md" "$R/docs/_inbox.processing" "$R/skill-inbox"
+rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/skill-inbox"
 unset CLAUDE_CONFIG_DIR WSL_DISTRO_NAME WSL_INTEROP WSLENV
 mkdir "$WORK/stub"
 for t in cmd.exe powershell.exe pwsh.exe wslpath wslvar wslview; do
@@ -81,11 +81,11 @@ print("same" if a == b else "differ: " + ", ".join(sorted(k for k in set(a) | se
   "$HOME/.claude/settings.json" "$WORK/nosandbox.json" 2>&1)
 if [ "$v" = same ]; then ok "$c"; else fail "$c" "$v"; fi
 
-c="capture-lesson via the installed ~/.claude/bin link writes to the repo's docs/_inbox.md"
+c="capture-lesson via the installed ~/.claude/bin link writes to the repo's inbox/lessons.md"
 run "$HOME/.claude/bin/capture-lesson.sh" -- 'installed link rule | why: installed path'
-if [ "$rc" -eq 0 ] && grep -qF 'installed link rule | why: installed path' "$R/docs/_inbox.md" 2>/dev/null; then ok "$c"
+if [ "$rc" -eq 0 ] && grep -qF 'installed link rule | why: installed path' "$R/inbox/lessons.md" 2>/dev/null; then ok "$c"
 else fail "$c" "exit $rc: $(head -2 "$OUT" | tr '\n' ' ')"; fi
-rm -f "$R/docs/_inbox.md"
+rm -f "$R/inbox/lessons.md"
 endhome
 
 # ------------------------------------------------------------ install.sh stale skill links
@@ -131,9 +131,9 @@ endhome
 # ------------------------------------------------------------ capture-lesson.sh
 
 newhome
-I=$R/docs/_inbox.md
+I=$R/inbox/lessons.md
 rm -f "$I" # the full installs above create it
-c="capture-lesson creates docs/_inbox.md and appends the lesson as one line"
+c="capture-lesson creates inbox/lessons.md and appends the lesson as one line"
 lesson -- 'Rule one | why: reason one'
 if [ "$rc" -ne 0 ]; then fail "$c" "exit $rc: $(head -2 "$OUT" | tr '\n' ' ')"
 elif [ "$(grep -vc '^#' "$I")" -ne 1 ]; then fail "$c" "file has $(grep -vc '^#' "$I") entry lines"

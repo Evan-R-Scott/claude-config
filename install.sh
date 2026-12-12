@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install this config into ~/.claude using symlinks.
-#   ./install.sh                 full install (CLAUDE.md, docs, bin, every skill, shared settings)
+#   ./install.sh                 full install (CLAUDE.md, bin, every skill, shared settings)
 #   ./install.sh plan review     only the named skills (and what they require); symlinks only
 #   ./install.sh --list          list skills, what each does and what it requires
 #   ./install.sh --dry-run ...   print what would happen, change nothing
@@ -269,7 +269,6 @@ link() { # $1 = source (absolute), $2 = destination
 
 if [ "$FULL" = 1 ]; then
   link "$ROOT/CLAUDE.md" "$CLAUDE/CLAUDE.md"
-  link "$ROOT/docs" "$CLAUDE/docs"
   link "$ROOT/bin" "$CLAUDE/bin"
 fi
 
@@ -292,7 +291,8 @@ for l in "$CLAUDE"/skills/*; do
 done
 
 if [ "$FULL" = 1 ]; then
-  inbox="$ROOT/docs/_inbox.md"
+  inbox="$ROOT/inbox/lessons.md"
+  [ "$DRY" = 1 ] || mkdir -p "$ROOT/inbox"
   if [ ! -f "$inbox" ]; then
     if [ "$DRY" = 1 ]; then
       say "would: create $inbox"

@@ -11,7 +11,7 @@ count() { # count entry lines in the given files
   done
   echo "$t"
 }
-n=$(count "$root/docs/_inbox.md" "$root/docs/_inbox.processing")
+n=$(count "$root/inbox/lessons.md" "$root/inbox/lessons.processing")
 m=0
 if [ -d "$root/skill-inbox" ]; then
   m=$(count "$root"/skill-inbox/*.md "$root"/skill-inbox/*.processing)

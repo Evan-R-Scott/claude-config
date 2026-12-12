@@ -121,7 +121,7 @@ inst
 c="full install into an empty HOME exits 0"
 if [ "$rc" -eq 0 ]; then ok "$c"; else fail "$c" "exit $rc: $(tail -3 "$OUT" | tr '\n' ' ')"; fi
 
-c="full install links CLAUDE.md, docs, bin and every skill into ~/.claude"
+c="full install links CLAUDE.md, bin and every skill into ~/.claude"
 miss=
 [ -L "$HOME/.claude/CLAUDE.md" ] && links_to_repo CLAUDE.md || miss="$miss CLAUDE.md"
 for p in skills/rules-work-files/SKILL.md \
