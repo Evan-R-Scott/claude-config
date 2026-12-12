@@ -10,7 +10,7 @@ Claude notices lessons while you work and files them in an inbox. When enough pi
 you correct Claude or state a preference
         |
         v
-capture-lesson.sh  -->  docs/_inbox.md          (local to this laptop, not in git)
+capture-lesson.sh  -->  inbox/lessons.md          (local to this laptop, not in git)
         |
         v   3 or more entries
 session start shows "N lessons pending, run /curate"
@@ -28,7 +28,7 @@ the rule skills load when their description matches the step
 |---|---|---|
 | `CLAUDE.md` | repo root, linked to `~/.claude/CLAUDE.md` | Always-loaded rules, the capture rule. Kept lean. |
 | Rule skills | `skills/rules-*` (workflow, testing, communication, and any curate splits off) | General lessons, each capped at 80 lines, rewritten in place. Claude loads one when its description matches the step. |
-| Inbox | `docs/_inbox.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
+| Inbox | `inbox/lessons.md` | Candidate lessons waiting for review. Git-ignored, so each laptop has its own. |
 | Capture script | `bin/capture-lesson.sh` | Appends one validated line to the inbox. |
 | Reminder hook | `bin/lesson-check.sh`, registered in `settings.shared.json` | Tells you at session start when 3 or more lessons are pending, or when this project's saved notes need tidying. |
 | Guards | `bin/guard.py`, `bin/guards/*.sh`, registered as a PreToolUse hook in `settings.shared.json` | Rules a script can check, enforced by blocking the tool call. A "Blocked:" message comes from a guard; delete its script to remove the rule. |
@@ -59,7 +59,7 @@ A `SessionStart` hook runs `bin/lesson-check.sh` when a session starts. It count
 Run `/curate` in Claude Code. In order, it:
 
 1. Finds the repo from the `~/.claude/CLAUDE.md` link and stops if that is not the claude-config repo.
-2. Moves the inbox aside to `docs/_inbox.processing`, so lessons captured during the run go to a fresh inbox and none are lost. A leftover file from an interrupted run is processed first.
+2. Moves the inbox aside to `inbox/lessons.processing`, so lessons captured during the run go to a fresh inbox and none are lost. A leftover file from an interrupted run is processed first.
 3. Pulls the latest if a remote exists and the tree is clean (a dirty tree skips the pull), and commits a checkpoint of your own uncommitted edits to the docs, if any, so the run can be undone cleanly.
 4. Applies the promotion gate to each entry. The gate is defined in `skills/curate/SKILL.md`: a lesson is kept only if it is a rule with a reason, is not tied to a project, would apply in another repo or language, and is not already obvious from the code.
 5. Merges the kept lessons into the right rule skill: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each rule skill stays under 80 lines by merging duplicates or, when one is full of still-useful rules, splitting it into more granular rule skills rather than deleting.
@@ -74,7 +74,7 @@ The rule skills (`rules-testing` and the like) carry a short description saying 
 
 ## Safety and undo
 
-- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md docs skills/rules-* bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- docs skills/rules-* bin/guards`. The inbox is git-ignored, so captured lessons survive either.
+- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md skills/rules-* bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- skills/rules-* bin/guards`. The inbox is git-ignored, so captured lessons survive either.
 - `install.sh` backs up anything it replaces under `~/.claude/backups/` and prints the path.
 - Credentials, history and employer-specific skills never enter the repo.
 

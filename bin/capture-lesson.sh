@@ -15,6 +15,7 @@ if [ "${#line}" -gt 500 ]; then
   echo "capture-lesson: lesson over 500 characters, nothing written" >&2
   exit 1
 fi
-inbox=$(dirname -- "$0")/../docs/_inbox.md
+inbox=$(dirname -- "$0")/../inbox/lessons.md
+mkdir -p -- "$(dirname -- "$inbox")" || exit 1
 [ -s "$inbox" ] && [ "$(tail -c 1 "$inbox" | wc -l)" -eq 0 ] && echo >> "$inbox"
 printf -- '- %s\n' "$line" >> "$inbox"
