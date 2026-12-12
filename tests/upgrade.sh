@@ -71,7 +71,7 @@ for name, l in (("denyWrite", deny), ("allowWrite", allow)):
     if len(l) != len(set(l)):
         errs.append("duplicate entry in %s" % name)
 root = args.pop(0)
-for p in ("bin", "skills", "dotfiles", "settings.shared.json", "install.sh", "install-dotfiles.sh"):
+for p in ("bin", "skills", "dotfiles", "vendor", ".git", "CLAUDE.md", "settings.shared.json", "install.sh", "install-dotfiles.sh"):
     if root + "/" + p not in deny:
         errs.append("denyWrite lacks %s/%s" % (root, p))
 if mode == "keeps":
