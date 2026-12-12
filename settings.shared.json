@@ -39,6 +39,11 @@
       "Bash(git push * --force*)",
       "Bash(git push * -f*)",
       "Bash(git push * +*)",
+      "Bash(git push --delete*)",
+      "Bash(git push * --delete*)",
+      "Bash(git push * :*)",
+      "Bash(git push --mirror*)",
+      "Bash(git push * --mirror*)",
       "Bash(git -C * push *)",
       "Bash(git -c * push *)",
       "Bash(gh pr merge)"
@@ -96,18 +101,11 @@
     ],
     "filesystem": {
       "allowWrite": [
-        "~/claude-work",
-        "~/claude-projects"
+        "~/claude-work"
       ]
     },
     "network": {
       "allowedDomains": [
-        "github.com",
-        "api.github.com",
-        "*.github.com",
-        "*.githubusercontent.com",
-        "*.atlassian.com",
-        "*.atlassian.net",
         "pypi.org",
         "files.pythonhosted.org",
         "registry.npmjs.org"

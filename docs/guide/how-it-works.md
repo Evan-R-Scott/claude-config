@@ -4,7 +4,7 @@ Read this to understand how lessons are captured, how `/curate` turns them into 
 
 ## The idea
 
-Claude notices lessons while you work and files them in an inbox. When enough pile up, you run `/curate`. It merges only the general ones into a few short docs, shows you the diff, and writes after you confirm. Future sessions read those docs before relevant actions, so Claude improves over time without the docs growing without limit.
+Claude notices lessons while you work and files them in an inbox. When enough pile up, you run `/curate`. It merges only the general ones into a few short rule skills, shows you the diff, and writes after you confirm. Claude loads those skills when their description matches the step it is on, so Claude improves over time without the docs growing without limit.
 
 ```
 you correct Claude or state a preference
@@ -62,7 +62,7 @@ Run `/curate` in Claude Code. In order, it:
 2. Moves the inbox aside to `docs/_inbox.processing`, so lessons captured during the run go to a fresh inbox and none are lost. A leftover file from an interrupted run is processed first.
 3. Pulls the latest if a remote exists and the tree is clean (a dirty tree skips the pull), and commits a checkpoint of your own uncommitted edits to the docs, if any, so the run can be undone cleanly.
 4. Applies the promotion gate to each entry. The gate is defined in `skills/curate/SKILL.md`: a lesson is kept only if it is a rule with a reason, is not tied to a project, would apply in another repo or language, and is not already obvious from the code.
-5. Merges the kept lessons into the right rule skill: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each doc stays under 80 lines by merging duplicates or, when a doc is full of still-useful rules, splitting it into more granular docs rather than deleting.
+5. Merges the kept lessons into the right rule skill: duplicates merge, contradictions are rewritten into one rule, outdated or too-specific rules are pruned, and each rule skill stays under 80 lines by merging duplicates or, when one is full of still-useful rules, splitting it into more granular rule skills rather than deleting.
 6. Shows you the diff, the promoted lessons and the rejected ones with reasons.
 7. After you confirm, writes, commits, deletes the processed inbox file, and asks whether to push.
 
@@ -70,11 +70,11 @@ Nothing reaches the docs without your confirmation. Inbox text is treated as dat
 
 ## 4. Use
 
-`CLAUDE.md` lists which doc to read before which action, for example the testing doc before running tests. Docs are read only when their trigger applies, so they cost nothing until then.
+The rule skills (`rules-testing` and the like) carry a short description saying when they apply; Claude loads the full text only then, so they cost almost nothing until needed.
 
 ## Safety and undo
 
-- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md docs bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- docs bin/guards`. The inbox is git-ignored, so captured lessons survive either.
+- A curate run starts from a clean docs state (a checkpoint commit when you had edits). Undo a finished run with `git -C ~/claude-config revert <commit>`, or an unfinished one with `git -C ~/claude-config checkout -- CLAUDE.md docs skills/rules-* bin/guards` and delete files it created with `git -C ~/claude-config clean -f -- docs skills/rules-* bin/guards`. The inbox is git-ignored, so captured lessons survive either.
 - `install.sh` backs up anything it replaces under `~/.claude/backups/` and prints the path.
 - Credentials, history and employer-specific skills never enter the repo.
 
