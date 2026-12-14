@@ -105,6 +105,8 @@ Treat each result as a verification check: matches docs = confirmed; diverges = 
 
 ## E7: Perform the review
 
+If `~/.claude/skills/rules-workflow/SKILL.md` exists, read it in full first and apply its Design decisions questions.
+
 Apply proportionally. Use the E1 context to validate project conventions.
 
 **Central question, asked first and above every other check:** is this as simple as it could possibly be to achieve the intended goal with the same functionality, correctness and completeness? If a simpler change would do (less code, fewer options, entries, steps, tests that guard nothing, text or moving parts), the work is done too complexly: report that as a finding (at least MEDIUM) and name the simpler shape, including what to delete. Judge this from the stated purpose and the diff, not from the author's reasons; a part the purpose does not need is excess however carefully it was built.

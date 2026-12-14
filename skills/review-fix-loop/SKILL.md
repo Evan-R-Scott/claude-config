@@ -35,7 +35,7 @@ If the purpose is unclear, ask the user one question before round 1.
    - **Fix:** in scope and a real defect (verify it against the code first; reviewers are sometimes wrong).
    - **Reject:** wrong, or contradicted by the code. Say why in one line; do not fix it.
    - **Defer:** real but out of scope. Collect it for the final message; do not fix it here.
-3. **Fix** only the triaged findings, with the smallest change that resolves each, and fix the class of issue the finding names, not only the reported instance: check the fix against variations of the case (other names, other optional parts present or absent, another instance) so it does not just patch the example. No cleanup, no neighbouring edits, no new
+3. **Fix** (if `~/.claude/skills/rules-testing/SKILL.md` exists and you have not read it in this loop, read it in full first) only the triaged findings, with the smallest change that resolves each, and fix the class of issue the finding names, not only the reported instance: check the fix against variations of the case (other names, other optional parts present or absent, another instance) so it does not just patch the example. No cleanup, no neighbouring edits, no new
    scope. If a fix needs a decision that is the user's (an owner, a threshold, a design choice), stop and ask.
 4. **Check** what the repo's own checks cover (lint, tests, link check) before the next round.
 

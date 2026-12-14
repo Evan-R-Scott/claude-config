@@ -1,5 +1,6 @@
 ---
 name: plan
+model: opus
 description: "Read the task from recent session context, inspect the codebase, web-search docs and best practice, and produce a complete implementation plan with ordered steps, end-to-end testing/validation, and documentation change list. ONLY when the user asks for a plan; NOT to start implementing or for a quick question. Usage: /plan"
 metadata:
   version: "1.0.0"
@@ -74,6 +75,8 @@ Search official docs (not memory) only for decisions that depend on an external 
 
 In PR fix mode with no Implement verdicts, skip this step: there is nothing to design.
 
+Otherwise, if `~/.claude/skills/rules-workflow/SKILL.md` exists, read it in full first and apply its Design decisions questions.
+
 For each significant choice record the decision, the rationale (from Steps 2-4), the alternatives considered, and the tradeoffs that matter for it (correctness, simplicity, and scalability only where growth is a real concern). Check against the code: conventions followed, interfaces to interoperate with, tests that need updating, anything working that this change could break.
 
 **Simplicity pass (before writing):** for every step, option, file, test and document in the draft, ask whether the goal is still met without it; if so, cut it, or move it to a short "deferred, not needed now" list with the trigger that would make it needed. Keep what the edge cases and failure paths of the stated goal require, so the plan stays simple, correct and complete. Prefer reusing what exists to adding something new.
@@ -96,6 +99,6 @@ Always present: Summary, Implementation Steps, Testing and Validation, Documenta
 
 ## Step 7: Present and wait for approval
 
-Write the plan to `~/claude-work/<project>/<task>/plan-<n>.md` (layout in the `rules-work-files` skill when installed; the user's named file wins). For a non-trivial plan have a fresh agent on the strongest model review it, given only the goal and the plan path, and revise it. Show the user the summary, the open questions and the path, not the whole plan. Ask whether to proceed or revise (if you cannot ask, list the open questions instead and stop). Do not start implementation until the user explicitly approves. If the user requests changes: revise relevant sections, re-run affected web searches if the change materially alters the design, present updated plan.
+Write the plan to `~/claude-work/<project>/<task>/plan-<n>.md` (layout in the `rules-work-files` skill when installed; the user's named file wins). For a non-trivial plan have a fresh agent on the strongest model review it, given only the goal, the plan path and (if they exist) `~/.claude/skills/review/references/lens-plan.md` and `~/.claude/skills/rules-workflow/SKILL.md` to read in full, and revise it. Show the user the summary, the open questions and the path, not the whole plan. Ask whether to proceed or revise (if you cannot ask, list the open questions instead and stop). Do not start implementation until the user explicitly approves. If the user requests changes: revise relevant sections, re-run affected web searches if the change materially alters the design, present updated plan.
 
 ---
