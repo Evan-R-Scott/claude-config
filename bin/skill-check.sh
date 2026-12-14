@@ -1,6 +1,5 @@
 #!/bin/sh
-# Free, deterministic checks for /improve-skill. Works for any skill; knows nothing about one.
-#   skill-check.sh eligible <skill>            exit 0 if the skill may be improved, else reason on stderr, exit 1
+# Free, deterministic checks for skill edits made by /curate. Works for any skill; knows nothing about one.
 #   skill-check.sh snapshot <file>             write a content snapshot of every dirty path in the repo
 #   skill-check.sh check <skill> <snapshot>    run the checks on the applied tree; one result line each
 # Result lines: PASS, FLAG (advisory, shown to the user) or FAIL (blocks). Exit 1 if any FAIL.
@@ -28,14 +27,6 @@ eligible() {
   [ -L "$d" ] && { echo "refused: $n is a symlink (vendored or linked skill)" >&2; return 1; }
   [ -d "$d" ] || { echo "refused: no skill folder $n" >&2; return 1; }
   [ -f "$d/SKILL.md" ] || { echo "refused: $n has no SKILL.md" >&2; return 1; }
-  if fm "$d/SKILL.md" | awk '
-      /^metadata:[[:space:]]*$/ { inmeta = 1; next }
-      inmeta && /^[^[:space:]]/ { inmeta = 0 }
-      inmeta && /^[[:space:]]+improvable:[[:space:]]*"?false"?[[:space:]]*$/ { found = 1 }
-      END { exit !found }'; then
-    echo "refused: $n opts out (metadata.improvable: false)" >&2
-    return 1
-  fi
   return 0
 }
 
@@ -139,8 +130,7 @@ check() {
 }
 
 case "$1" in
-  eligible) [ $# -eq 2 ] || { echo "usage: skill-check.sh eligible <skill>" >&2; exit 2; }; eligible "$2"; exit $? ;;
   snapshot) [ $# -eq 2 ] || { echo "usage: skill-check.sh snapshot <file>" >&2; exit 2; }; snapshot > "$2"; exit $? ;;
   check) [ $# -eq 3 ] || { echo "usage: skill-check.sh check <skill> <snapshot>" >&2; exit 2; }; check "$2" "$3"; exit $fail ;;
-  *) echo "usage: skill-check.sh eligible <skill> | snapshot <file> | check <skill> <snapshot>" >&2; exit 2 ;;
+  *) echo "usage: skill-check.sh snapshot <file> | check <skill> <snapshot>" >&2; exit 2 ;;
 esac

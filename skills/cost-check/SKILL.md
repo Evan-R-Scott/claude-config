@@ -1,6 +1,7 @@
 ---
 name: cost-check
 description: "Estimate whether Claude Code sessions are costly and what drives it, from local transcripts (indicators, costliest sessions, trend), then suggest only measured fixes. ONLY when asked about session cost, token use or whether a rule or setting helped; NOT for a bill or plan limits (use /usage). Usage: /cost-check [days, default 7]"
+disable-model-invocation: true
 metadata:
   version: "1.1.0"
   category: tooling

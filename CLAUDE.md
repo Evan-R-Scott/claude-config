@@ -6,7 +6,7 @@ Everything you build, plan, write or review (code, docs, skills, agent briefs) i
 
 ## Text Style
 
-Never use the em dash character. Use a regular hyphen (-) instead, in all output, files, comments and docs.
+Never use the em dash character. Use a hyphen (-) instead, everywhere.
 
 ## Git
 
@@ -23,18 +23,13 @@ Never use the em dash character. Use a regular hyphen (-) instead, in all output
 - Before asking the user anything, check what you can reach yourself and decide what the goal or code settles. Ask only about preferences, access you lack, and outward-facing or irreversible steps, with your recommendation, and give a worth-doing verdict on every option, finding or nit you list. Why: needless questions stall the work.
 - Before calling work done, run it end to end the way its user will meet it: realistic input, a clean setup rather than your own local config, and the real output shown. Keep anything the run creates in one throwaway place and remove it afterwards. Why: reading code or a review misses what only a run shows.
 - When you finish, say in one line what is reviewed, tested, committed, pushed and merged, then list only the steps the user must take as complete copy-paste commands with real values. Why: a vague or placeholder report costs a round trip.
+- Plans, reviews and handoffs live in `~/claude-work/<project>/<task>/`, never in a repo; agents get absolute paths.
 
 ## Output
 
-Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Short status lines over recaps. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked. Never print the contents of shell rc or config files that may hold credentials; list variable names only, so tokens never land in the conversation.
-
-## Work files
-
-Plans, reviews, findings and handoffs live in files under `~/claude-work/<project>/<task>/` (never in a repo), and agents are handed absolute paths, not pasted text.
+Keep terminal output minimal. No narrating routine steps or restating plans and file contents. Put long content in a file and reply with its path; send long command output to a scratchpad file (never the repo) and read only the relevant lines; prefer Edit to rewriting a file (a skill's output contract wins). Say only what is new or decision-relevant: a finding, result, blocker or question. Use plain words: explain in a few words, at first use, any label, id or term you coined or the user has not used. Before work that takes more than a few minutes, say in one line what runs and roughly how long (from observed progress or past runs); if it overruns, say why without being asked. Never print the contents of shell rc or config files that may hold credentials; list variable names only, so tokens never land in the conversation.
 
 ## Learning loop
 
-- When the user corrects your approach or states a durable preference, or a non-obvious approach worked after a failure, record one general lesson: `~/.claude/bin/capture-lesson.sh -- '<rule> | why: <reason>'`. Use single quotes (write a literal single quote as '\''). One line, no project, repo, host, ticket or path names, at most 2 per session. State the lesson as a general class of situation, not the tool or system where it happened (swap in another tool and it should still be true); a tool-specific fact belongs in that project's own docs, not here. If unsure, capture when general. Project-specific lessons and answers never go here: save them to that project's auto memory (mark a mistake a script could catch `guard candidate`), and the user runs `/curate-project` to enforce and tidy them.
-- A rule a script can check belongs in a guard (`~/.claude/bin/guards/`, see `bin/guard.py`), not in prose. /curate turns such lessons into guards.
-- Run /curate to merge captured lessons into the rules-* skills. The promotion gate lives in the curate skill.
-- When the user says a skill missed something, flagged something wrongly, gave a wrong step or lacked an instruction, record one general outcome: `~/.claude/bin/capture-skill-outcome.sh -- '<skill> | <kind> | <general cause>'` (kind: missed, false-alarm, wrong-step, gap, other). No project, repo, host, ticket or path names, at most 2 per session. Run /improve-skill to review and apply them to the skills.
+- On a correction, durable preference or non-obvious fix that worked: `~/.claude/bin/capture-lesson.sh -- '<rule> | why: <reason>'` (`skill:<name> | <kind> | <cause>` for skill feedback). One general line, no project, repo, host, ticket or path names, at most 2 per session.
+- Project-specific facts go to that project's auto memory.

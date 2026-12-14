@@ -7,10 +7,8 @@
   "permissions": {
     "allow": [
       "Bash(~/.claude/bin/capture-lesson.sh *)",
-      "Bash(~/.claude/bin/capture-skill-outcome.sh *)",
       "Edit(~/claude-work/**)",
       "Read(~/claude-work/**)",
-      "Read(~/claude-projects/**)",
       "Bash(~/.claude/bin/work-clean.sh)",
       "WebSearch"
     ],
@@ -86,8 +84,7 @@
       "git *",
       "gh *",
       "acli *",
-      "~/.claude/bin/capture-lesson.sh *",
-      "~/.claude/bin/capture-skill-outcome.sh *"
+      "~/.claude/bin/capture-lesson.sh *"
     ],
     "filesystem": {
       "allowWrite": [

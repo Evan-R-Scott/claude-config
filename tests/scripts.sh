@@ -1,6 +1,6 @@
 #!/bin/sh
 # Black-box tests for install.sh (--no-sandbox, stale skill links), bin/capture-lesson.sh,
-# bin/capture-skill-outcome.sh and install-dotfiles.sh, written from their documented behavior
+# and install-dotfiles.sh, written from their documented behavior
 # (usage text, docs/README.md, dotfiles/README.md) and observed runs, not from their source.
 # Run from any directory: sh tests/scripts.sh
 # Needs: python3, git. Everything runs on a temporary copy of this checkout with a throwaway
@@ -18,7 +18,7 @@ mkdir "$WORK/repo" && cp -a "$SRC/." "$WORK/repo" 2>/dev/null
 R=$WORK/repo
 OUT=$WORK/out
 # Start from empty inboxes (the copy may carry this machine's pending entries).
-rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/inbox/skills"
+rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing"
 unset CLAUDE_CONFIG_DIR WSL_DISTRO_NAME WSL_INTEROP WSLENV
 mkdir "$WORK/stub"
 for t in cmd.exe powershell.exe pwsh.exe wslpath wslvar wslview; do
@@ -43,7 +43,6 @@ endhome() { rm -rf "$H"; H=; }
 run() { (cd "$HOME" && "$@") </dev/null >"$OUT" 2>&1; rc=$?; }
 inst() { run "$R/install.sh" "$@"; }
 lesson() { run "$R/bin/capture-lesson.sh" "$@"; }
-outcome() { run "$R/bin/capture-skill-outcome.sh" "$@"; }
 dots() { run "$R/install-dotfiles.sh" --no-deps "$@"; }
 
 # Listing of every path under a folder (default HOME) with file checksums and link targets.
@@ -176,36 +175,23 @@ if [ "$rc" -eq 0 ] && [ "$(lines "$I")" -eq $((k + 1)) ] && tail -1 "$I" | grep 
 then ok "$c"; else fail "$c" "exit $rc, added $(($(lines "$I") - k)) lines"; fi
 endhome
 
-# ------------------------------------------------------------ capture-skill-outcome.sh
+# ------------------------------------------------------------ capture-lesson.sh skill: entries
 
 newhome
-O=$R/inbox/skills
-c="capture-skill-outcome creates inbox/skills/<skill>.md and appends the entry"
-outcome -- 'review | gap | lacked a step for X'
-if [ "$rc" -eq 0 ] && [ "$(lines "$O/review.md")" -eq 1 ] && grep -qF 'review | gap | lacked a step for X' "$O/review.md"
-then ok "$c"; else fail "$c" "exit $rc: $(head -2 "$OUT" | tr '\n' ' ')"; fi
-
-c="capture-skill-outcome accepts every kind and appends each"
+I=$R/inbox/lessons.md
+rm -f "$I"
+c="capture-lesson accepts a skill: entry of every kind and appends each to the one inbox"
 bad=
 for k in missed false-alarm wrong-step gap other; do
-  outcome -- "plan | $k | cause for $k"
-  [ "$rc" -eq 0 ] && tail -1 "$O/plan.md" 2>/dev/null | grep -qF "plan | $k | cause for $k" || bad="$bad $k"
+  lesson -- "skill:plan | $k | cause for $k"
+  [ "$rc" -eq 0 ] && tail -1 "$I" 2>/dev/null | grep -qF "skill:plan | $k | cause for $k" || bad="$bad $k"
 done
-if [ -z "$bad" ] && [ "$(lines "$O/plan.md")" -eq 5 ]; then ok "$c"; else fail "$c" "not appended:$bad"; fi
+if [ -z "$bad" ] && [ "$(lines "$I")" -eq 5 ]; then ok "$c"; else fail "$c" "not appended:$bad"; fi
 
-c="capture-skill-outcome rejects bad kind, unknown skill, missing fields and no args, writing nothing"
-rejects outcome "$O/x" "-- 'review | bogus | x'" "-- 'review | GAP | x'" "-- 'no-such-skill | gap | x'" \
-  "-- 'review | gap'" "-- 'review | gap | '" "-- ' | gap | x'" "-- ''" "--" ""
+c="capture-lesson rejects a skill: entry with a bad kind or missing fields, writing nothing"
+rejects lesson "$I" "-- 'skill:plan | bogus | x'" "-- 'skill:plan | GAP | x'" "-- 'skill:plan | gap'" \
+  "-- 'skill:plan | gap | '" "-- 'skill:plan'" "-- 'skill:no-such-skill | gap | x'" "-- 'skill:owasp-security | gap | x'" "-- 'skill: | gap | x'" "-- 'skill:Plan X | gap | x'"
 if [ -z "$bad" ]; then ok "$c"; else fail "$c" "accepted:$bad"; fi
-
-c="capture-skill-outcome never writes outside inbox/skills/ for a skill name with path characters"
-touch "$WORK/marker"
-before=$(snapshot "$O")
-for s in '../review' '../../escaped' 'review/../review' '../docs/x' "$WORK/abs" '.' '..'; do
-  outcome -- "$s | gap | traversal"
-done
-new=$(find "$WORK" -newer "$WORK/marker" -type f ! -path "$OUT" ! -path "$WORK/marker" 2>/dev/null | head -3 | tr '\n' ' ')
-if [ -z "$new" ] && [ "$before" = "$(snapshot "$O")" ]; then ok "$c"; else fail "$c" "wrote: $new"; fi
 endhome
 
 # ------------------------------------------------------------ install-dotfiles.sh

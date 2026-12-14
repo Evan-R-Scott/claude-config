@@ -22,10 +22,9 @@ Both scripts take `--dry-run` to preview and change nothing.
 
 ## Keeping it up to date
 
-Claude captures lessons by itself. The few manual steps (`/curate`, `/improve-skill`, cleanup, updating another laptop with `git pull` then `./install.sh`) are in the routine table in [docs/README.md](docs/README.md#maintenance-routine).
+Claude captures lessons by itself. The few manual steps (`/curate`, cleanup, updating another laptop with `git pull` then `./install.sh`) are in the routine table in [docs/README.md](docs/README.md#maintenance-routine).
 
 ## Learn more
 
-- [docs/guide/how-it-works.md](docs/guide/how-it-works.md): how lessons are captured, curated and used.
-- [docs/README.md](docs/README.md): the full maintenance routine, undo steps, new-laptop setup and vendored skills.
+- [docs/README.md](docs/README.md): how lessons are captured and curated, the maintenance routine, undo steps, new-laptop setup and vendored skills.
 - [dotfiles/README.md](dotfiles/README.md): what the shell setup does and how secrets are kept out.

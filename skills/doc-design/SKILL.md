@@ -1,6 +1,6 @@
 ---
 name: doc-design
-description: "Write or restructure a high-level SYSTEM or ARCHITECTURE DESIGN document (what a system is, why it exists, its parts, key decisions, failure behavior) from a fixed template, as a Confluence page or a Markdown file. ONLY for system or architecture design docs. NOT for runbooks or how-tos (doc-runbook), onboarding, meeting notes, project plans, release notes, API or reference docs, post-mortems, ADRs, or an RFC or design for a single feature. Usage: /doc-design <topic | existing doc path or url>"
+description: "Write or restructure a high-level SYSTEM or ARCHITECTURE DESIGN doc (what it is, why, its parts, key decisions, failure behavior) from a fixed template, as a Confluence page or Markdown file. NOT for runbooks or how-tos (doc-runbook) or other doc types. Usage: /doc-design <topic | existing doc path or url>"
 metadata:
   version: "1.0.0"
   category: documentation

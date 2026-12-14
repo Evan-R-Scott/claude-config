@@ -1,6 +1,6 @@
 #!/bin/sh
 # Black-box tests for install.sh and bin/work-clean.sh, written only from their documented
-# behavior (script headers, docs/README.md, docs/guide/how-it-works.md).
+# behavior (script headers, docs/README.md).
 # Run from any directory: sh tests/install.sh
 # Needs: python3, GNU touch/date (Linux, WSL). install.sh runs from a temporary copy of this
 # checkout, so the checkout itself is never changed; the vendored submodule must already be
@@ -133,7 +133,7 @@ c="full install links CLAUDE.md, bin and every skill into ~/.claude"
 miss=
 [ -L "$HOME/.claude/CLAUDE.md" ] && links_to_repo CLAUDE.md || miss="$miss CLAUDE.md"
 for p in skills/rules-work-files/SKILL.md \
-  bin/work-clean.sh bin/work-check.sh bin/capture-lesson.sh bin/capture-skill-outcome.sh \
+  bin/work-clean.sh bin/work-check.sh bin/capture-lesson.sh \
   bin/lesson-check.sh bin/guard.py bin/statusline.py bin/cost-report.py; do
   links_to_repo "$p" || miss="$miss $p"
 done

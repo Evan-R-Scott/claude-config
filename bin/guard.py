@@ -9,9 +9,6 @@ Exit 10 is used because sh, grep and test exit 2 on their own errors, so a
 broken guard must never look like a block. Any other non-zero exit is a guard
 failure: it does not block, and the hook exits 1 so the user sees the error.
 To enforce a new rule, add a guard script; no settings change is needed.
-
-Project guards: if ~/claude-projects/<project>/guards exists (project named by
-bin/project-name.sh from the hook's cwd), its *.sh run the same way, with env GUARD_PROJECT.
 """
 import json, os, subprocess, sys, time
 
@@ -29,16 +26,6 @@ env = dict(os.environ, GUARD_TOOL=data.get("tool_name", ""),
            GUARD_PATH=inp.get("file_path") or inp.get("notebook_path") or "")
 here = os.path.dirname(os.path.realpath(__file__))
 dirs = [(os.path.join(here, "guards"), "")]
-store = os.path.expanduser("~/claude-projects")
-if os.path.isdir(store) and data.get("cwd"):
-    try:
-        p = subprocess.run(["sh", os.path.join(here, "project-name.sh"), data["cwd"]],
-                           capture_output=True, text=True, timeout=2).stdout.strip()
-    except subprocess.TimeoutExpired:
-        p = ""
-    if p:
-        env["GUARD_PROJECT"] = p
-        dirs.append((os.path.join(store, p, "guards"), p + ": "))
 blocked, notes = [], []
 for gdir, label in dirs:
     for name in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:

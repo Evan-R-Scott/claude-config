@@ -1,8 +1,7 @@
 #!/bin/sh
 # Black-box tests for bin/check-private-names.sh, bin/skill-check.sh, bin/lesson-check.sh,
-# bin/work-check.sh, bin/project-name.sh, bin/project-init.sh and install.sh's named install and
-# --list, written from their header comments, usage output, docs/README.md,
-# docs/guide/how-it-works.md, skills/rules-work-files/SKILL.md and observed runs, not their source.
+# bin/work-check.sh and install.sh's named install and --list, written from their header comments,
+# usage output, docs/README.md, skills/rules-work-files/SKILL.md and observed runs, not their source.
 # Run from any directory: sh tests/bin.sh
 # Needs: git, python3, GNU touch (Linux, WSL). Everything runs on a temporary copy of this checkout
 # (committed clean inside the copy) with a throwaway HOME under one mktemp -d folder, removed at
@@ -22,7 +21,7 @@ unset CLAUDE_CONFIG_DIR GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 G() { git -c user.name=test -c user.email=test@example.com -c core.hooksPath=/dev/null "$@"; }
 # Start from empty inboxes and a clean tree in the copy (skill-check compares against git). A
 # worktree's .git is a file pointing into the real repo; give the copy its own repo instead.
-rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing" "$R/inbox/skills"
+rm -rf "$R/inbox/lessons.md" "$R/inbox/lessons.processing"
 [ -d "$R/.git" ] || { rm -f "$R/.git" && git init -q "$R"; } || exit 1
 G -C "$R" add -A >/dev/null 2>&1
 G -C "$R" commit -qm 'test base' >/dev/null 2>&1
@@ -56,78 +55,13 @@ snapshot() {
 # A git repo with one commit at HOME/<name>.
 mkrepo() { mkdir -p "$HOME/$1" && G -C "$HOME/$1" init -q && G -C "$HOME/$1" commit -q --allow-empty -m init; }
 
-# ------------------------------------------------------------ project-name.sh
-
-newhome
-mkrepo My_Proj
-c="project-name prints the lowercased repo folder name with other characters as -"
-runin "$HOME/My_Proj" "$R/bin/project-name.sh"
-if [ "$rc" -eq 0 ] && [ "$(cat "$OUT")" = my-proj ]; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
-
-c="project-name gives a worktree its main checkout's name"
-G -C "$HOME/My_Proj" worktree add -q "$HOME/wt-other" >/dev/null 2>&1
-runin "$HOME/wt-other" "$R/bin/project-name.sh"
-if [ "$rc" -eq 0 ] && [ "$(cat "$OUT")" = my-proj ]; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
-
-c="project-name uses the folder name outside a repo (dir argument)"
-mkdir "$HOME/Plain Dir.v2"
-run "$R/bin/project-name.sh" "$HOME/Plain Dir.v2"
-if [ "$rc" -eq 0 ] && [ "$(cat "$OUT")" = plain-dir-v2 ]; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
-
-c="project-name fails with no output for a missing folder"
-run "$R/bin/project-name.sh" "$HOME/no-such-dir"
-if [ "$rc" -ne 0 ] && [ ! -s "$OUT" ]; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
-endhome
-
-# ------------------------------------------------------------ project-init.sh
-
-newhome
-mkrepo My_Proj
-S=$HOME/claude-projects
-c="project-init creates the store repo and <project>/{memory,guards,bin}"
-runin "$HOME/My_Proj" "$R/bin/project-init.sh"
-if [ "$rc" -eq 0 ] && [ -d "$S/.git" ] && [ -d "$S/my-proj/memory" ] && [ -d "$S/my-proj/guards" ] &&
-  [ -d "$S/my-proj/bin" ] && grep -q my-proj "$OUT"; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
-
-c="project-init rerun (also from a worktree) exits 0 and changes nothing in the store"
-before=$(snapshot "$S")
-runin "$HOME/My_Proj" "$R/bin/project-init.sh"
-rc1=$rc
-G -C "$HOME/My_Proj" worktree add -q "$HOME/wt-other" >/dev/null 2>&1
-runin "$HOME/wt-other" "$R/bin/project-init.sh"
-if [ "$rc1" -eq 0 ] && [ "$rc" -eq 0 ] && [ "$before" = "$(snapshot "$S")" ]; then ok "$c"
-else fail "$c" "exit $rc1/$rc, store: $(ls -A "$S" | tr '\n' ' ')"; fi
-
-c="project-init links a topic skill from _topics into ~/.claude/skills"
-mkdir -p "$S/_topics/topic-a" "$S/_topics/plan" "$HOME/.claude/skills/plan"
-printf -- '---\nname: topic-a\ndescription: x\n---\n' >"$S/_topics/topic-a/SKILL.md"
-echo mine >"$HOME/.claude/skills/plan/SKILL.md"
-runin "$HOME/My_Proj" "$R/bin/project-init.sh"
-if [ "$rc" -eq 0 ] && [ -L "$HOME/.claude/skills/topic-a" ] &&
-  [ "$(readlink -f "$HOME/.claude/skills/topic-a")" = "$(readlink -f "$S/_topics/topic-a")" ]; then ok "$c"
-else fail "$c" "exit $rc: $(first)"; fi
-
-c="project-init keeps an existing skill that has a topic's name"
-if [ ! -L "$HOME/.claude/skills/plan" ] && [ "$(cat "$HOME/.claude/skills/plan/SKILL.md")" = mine ]; then ok "$c"
-else fail "$c" "skills/plan replaced: $(ls -la "$HOME/.claude/skills" | tr '\n' ' ')"; fi
-endhome
-
-newhome
-mkrepo proj
-c="project-init fails when ~/claude-projects is a file, leaving it alone"
-echo keep >"$HOME/claude-projects"
-runin "$HOME/proj" "$R/bin/project-init.sh"
-if [ "$rc" -ne 0 ] && [ -f "$HOME/claude-projects" ] && [ "$(cat "$HOME/claude-projects")" = keep ]; then ok "$c"
-else fail "$c" "exit $rc: $(first)"; fi
-endhome
-
 # ------------------------------------------------------------ check-private-names.sh
 
 newhome
 S=$HOME/claude-projects
-# Projects: one real name, one under 4 characters, this repo copy's own name, and one exempted with "!".
-mkdir -p "$S/zephyrion" "$S/abc" "$S/$(basename "$R")" "$S/tables"
-printf 'hostalpha.example\nTKTX\n!tables\n' >"$S/private-words.txt"
+# Words: one real name, one under 4 characters, a host, a ticket prefix, and one word exempted with "!".
+mkdir -p "$S"
+printf 'zephyrion\nabc\nhostalpha.example\nTKTX\ntables\n!tables\n' >"$S/private-words.txt"
 CPN=$R/bin/check-private-names.sh
 # msg TEXT: run the hook in commit-msg mode on a message file holding TEXT.
 msg() { printf '%s\n' "$1" >"$WORK/msg"; run "$CPN" "$WORK/msg"; }
@@ -153,11 +87,11 @@ b1=$bad
 passed_all "zephyrionx and xzephyrion"
 if [ -z "$b1$bad" ]; then ok "$c"; else fail "$c" "wrong:$b1$bad"; fi
 
-c="check-private-names skips names under 4 characters, the repo's own name and !-exempted words"
-passed_all "abc is short" "$(basename "$R") itself" "tables are fine"
+c="check-private-names skips words under 4 characters and !-exempted words"
+passed_all "abc is short" "tables are fine"
 if [ -z "$bad" ]; then ok "$c"; else fail "$c" "blocked:$bad"; fi
 
-c="check-private-names is silent and passes when there is no store"
+c="check-private-names is silent and passes when there is no words file"
 mv "$S" "$HOME/moved-store"
 msg "Fix build for Zephyrion"
 if [ "$rc" -eq 0 ] && [ ! -s "$OUT" ]; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
@@ -204,21 +138,17 @@ has() { grep -q "^$1 $2:" "$OUT"; }
 
 c="skill-check with no or unknown arguments prints usage and exits nonzero"
 bad=
-for a in "" bogus eligible; do
+for a in "" bogus eligible; do  # eligible is no longer a mode
   run "$SC" $a
   [ "$rc" -ne 0 ] && grep -q usage "$OUT" || bad="$bad [$a: exit $rc]"
 done
 if [ -z "$bad" ]; then ok "$c"; else fail "$c" "$bad"; fi
 
-c="skill-check eligible accepts a repo skill"
-run "$SC" eligible plan
-if [ "$rc" -eq 0 ]; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
-
-c="skill-check eligible refuses a missing skill, a path-like name and a symlinked (vendored) skill, with a reason"
+c="skill-check check refuses a missing skill, a path-like name and a symlinked (vendored) skill"
 bad=
 for s in no-such-skill ../plan owasp-security; do
-  run "$SC" eligible "$s"
-  [ "$rc" -eq 1 ] && [ -s "$OUT" ] || bad="$bad [$s: exit $rc]"
+  run "$SC" check "$s" "$WORK/none"
+  [ "$rc" -eq 1 ] && grep -q '^FAIL' "$OUT" || bad="$bad [$s: exit $rc]"
 done
 if [ -z "$bad" ]; then ok "$c"; else fail "$c" "accepted:$bad"; fi
 
@@ -272,7 +202,6 @@ endhome
 newhome
 LC=$R/bin/lesson-check.sh
 lesson() { run "$R/bin/capture-lesson.sh" -- "$1"; }
-outcome() { run "$R/bin/capture-skill-outcome.sh" -- "$1"; }
 msgof() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["systemMessage"])' "$OUT" 2>&1; }
 
 c="lesson-check is silent with empty inboxes"
@@ -298,26 +227,13 @@ m=$(msgof)
 if [ "$rc" -eq 0 ] && [ "$m" = "4 lessons pending, run /curate" ]; then ok "$c"; else fail "$c" "exit $rc: $m"; fi
 rm -f "$R/inbox/lessons.md" "$R/inbox/lessons.processing"
 
-c="lesson-check reports 3 skill outcomes across skills, separately from lessons"
-outcome 'plan | gap | cause one' && outcome 'plan | missed | cause two' && outcome 'review | other | cause three'
-lesson 'Only one | why: one'
+c="lesson-check counts a skill: feedback entry like any lesson"
+rm -f "$R/inbox/lessons.md"
+run "$R/bin/capture-lesson.sh" -- 'skill:plan | gap | cause one' && lesson 'Two | why: two' && lesson 'Three | why: three'
 run "$LC"
 m=$(msgof)
-if [ "$rc" -eq 0 ] && [ "$m" = "3 skill outcomes pending, run /improve-skill" ]; then ok "$c"; else fail "$c" "exit $rc: $m"; fi
-rm -rf "$R/inbox/skills" "$R/inbox/lessons.md"
-
-c="lesson-check says project notes need tidying for an initialized project with an index over 40 lines"
-mkrepo Proj
-runin "$HOME/Proj" "$R/bin/project-init.sh"
-i=0; while [ "$i" -lt 41 ]; do echo "- note $i"; i=$((i + 1)); done >"$HOME/claude-projects/proj/memory/MEMORY.md"
-runin "$HOME/Proj" "$LC"
-m=$(msgof)
-case $m in *'over 40'*'/curate-project'*) ok "$c" ;; *) fail "$c" "exit $rc: $m" ;; esac
-
-c="lesson-check says nothing about project notes outside an initialized project"
-mkrepo Other
-runin "$HOME/Other" "$LC"
-if [ "$rc" -eq 0 ] && ! grep -q curate-project "$OUT"; then ok "$c"; else fail "$c" "exit $rc: $(first)"; fi
+if [ "$rc" -eq 0 ] && [ "$m" = "3 lessons pending, run /curate" ]; then ok "$c"; else fail "$c" "exit $rc: $m"; fi
+rm -f "$R/inbox/lessons.md"
 endhome
 
 # ------------------------------------------------------------ work-check.sh

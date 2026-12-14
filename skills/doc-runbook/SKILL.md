@@ -1,6 +1,6 @@
 ---
 name: doc-runbook
-description: "Write or restructure a RUNBOOK or HOW-TO document (runbook, playbook, SOP, on-call or alert response, how-do-I) from a fixed template, as a Confluence page or a Markdown file. ONLY for step-by-step, task-oriented docs. NOT for system or architecture design (doc-design), a README, onboarding or tutorial, meeting notes, plans, release notes, API or reference docs, post-mortems, or ADRs. Usage: /doc-runbook <task | existing doc path or url>"
+description: "Write or restructure a RUNBOOK or HOW-TO doc (runbook, playbook, SOP, on-call or alert response, how-do-I) from a fixed template, as a Confluence page or Markdown file. NOT for system or architecture design (doc-design) or other doc types. Usage: /doc-runbook <task | existing doc path or url>"
 metadata:
   version: "1.0.0"
   category: documentation

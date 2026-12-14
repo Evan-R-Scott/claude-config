@@ -324,12 +324,11 @@ if [ "$FULL" = 1 ]; then
       cat > "$inbox" <<'EOF'
 # Inbox: candidate lessons (git-ignored, local to this machine)
 # One lesson per line, appended by bin/capture-lesson.sh and merged by /curate.
-# An entry is a line that starts with a dash and a space, then: rule | why: reason
+# An entry is a line that starts with a dash and a space, then: rule | why: reason (or skill:<name> | <kind> | <cause>)
 EOF
       say "created: $inbox"
     fi
   fi
-  if [ ! -d "$ROOT/inbox/skills" ] && [ "$DRY" != 1 ]; then mkdir -p "$ROOT/inbox/skills"; fi
   [ "$DRY" = 1 ] || chmod +x "$ROOT"/bin/*.sh "$ROOT"/bin/*.py
   # Name check: this repo stays general, so block private project names (see bin/check-private-names.sh).
   # Installed as pre-commit (staged text and paths) and commit-msg (the message). An existing hook of
