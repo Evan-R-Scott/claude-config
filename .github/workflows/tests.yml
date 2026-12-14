@@ -15,7 +15,7 @@ jobs:
         run: |
           for f in bin/*.sh bin/guards/*.sh install.sh install-dotfiles.sh tests/*.sh; do sh -n "$f"; done
           for f in dotfiles/zshrc dotfiles/zshenv; do zsh -n "$f"; done
-          python3 -m py_compile bin/*.py skills/*/*.py
+          python3 -m py_compile bin/*.py $(find skills -maxdepth 2 -name '*.py')
       - name: Guard tests
         run: sh tests/guards.sh
       - name: Installer and cleanup tests
