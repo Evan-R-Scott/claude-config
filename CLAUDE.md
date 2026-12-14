@@ -14,6 +14,9 @@ Never use the em dash character. Use a hyphen (-) instead, everywhere.
 - Never manually modify CHANGELOG.md or files marked auto-generated.
 - Merge a pull request with rebase, never squash (`gh pr merge <n> --rebase --delete-branch`), and only after the user's explicit yes with the required checks green. Why: each commit lands as written, and a merge is outward-facing and hard to undo.
 - Write every commit message as the final one, commit in small logical blocks, and clean the branch history (fixups, reverts of your own work) before merging; never squash or amend a branch into one large commit. Why: a rebase merge cannot hide a messy commit.
+- Commit message (Git's SubmittingPatches, Beams, Google eng-practices): imperative, specific subject of 50 characters or fewer (72 max), no period; blank line; body wrapped at 72 that says why (the problem, why this approach, limits), not what the diff shows, and stands alone without links; issues in trailers (`Fixes: #n`). One logical change per commit with its tests; refactors apart from fixes. Use `type:` prefixes only if the repo does. A repo's own convention wins.
+- Pull request description: what changed and why with the user-visible impact, how it was tested (exact command and result), risks and known limits, `Closes #n`. Keep it small (about 100 lines is ideal, 1000 too big) and re-read it before merge.
+- After pushing to a shared branch, check its CI result before calling the work done. Why: a red build on main sat unnoticed for hours.
 - Before pushing or opening a pull request, run review loops on the local changes until you are satisfied, so others only see reviewed work. Why: a finding that arrives after the checks passed forces a slow re-run.
 
 ## Always
