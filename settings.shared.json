@@ -10,6 +10,14 @@
       "Edit(~/claude-work/**)",
       "Read(~/claude-work/**)",
       "Bash(~/.claude/bin/work-clean.sh)",
+      "Bash(git *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh run view *)",
+      "Bash(gh run list *)",
+      "Bash(gh auth status)",
       "WebSearch"
     ],
     "deny": [
